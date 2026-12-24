@@ -11,6 +11,14 @@
 - *串联与卫星重复*（互补）：Tandem Repeats Finder (TRF)、ULTRA、TRASH。存在着丝粒或长卫星重复时并入屏蔽结果；TRASH 还能对着丝粒阵列进行分类。
 - *无库屏蔽与建库（仅作对照）*（可替代）：WindowMasker、Red、Earl Grey。WindowMasker 和 Red 不用库直接屏蔽；Earl Grey 会自建库再屏蔽。三者都只用于和 A0 的屏蔽结果比较，在默认路径上不能替代 TE-Lib 的库。
 
+![EDTA library benchmark](../../figures/external/edta2019_fig6_benchmark_misclassification.jpg)
+
+*图：EDTA 流程的基准评测：水稻、玉米和果蝇中人工整理库与 EDTA 生成库的 TE 错误分类率。引自 Ou et al. 2019，《Genome Biology》，图 6，[doi:10.1186/s13059-019-1905-y](https://doi.org/10.1186/s13059-019-1905-y)，CC BY 4.0，未作修改。*
+
+![Repeat annotation at a gene locus](../../figures/external/GSA_03_S03_hite2024_fig7_smite_gene_locus_igv.jpg)
+
+*图：IGV 中一个小 MITE 插入水稻 Ghd2 基因 UTR 的位点，比较不同工具给出的 TE 边界。引自 Hu et al. 2024，《Nature Communications》，图 7，[doi:10.1038/s41467-024-49912-8](https://doi.org/10.1038/s41467-024-49912-8)，CC BY 4.0，未作修改。*
+
 
 | 工具 | 角色 | 用途 / 何时用 | 原始论文 | 实验室（通讯作者，机构） | 权威度（档位 · 被引） | 评价（出处） |
 |---|---|---|---|---|---|---|

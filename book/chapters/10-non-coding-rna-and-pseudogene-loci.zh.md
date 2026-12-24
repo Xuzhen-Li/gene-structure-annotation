@@ -12,6 +12,38 @@
 - *编码潜力（投票）*（互补）：CPC2、CPAT、LncFinder、FEELnc、PlantLncBoost、RNAsamba、PLEKv2。选两到三个，取一致的结果；PlantLncBoost 是用植物数据训练的。
 - *假基因*（可替代）：PseudoPipe、P-GRe、Shiu lab PseudogenePipeline。在蛋白编码基因集定稿后运行。
 
+![tRNAscan-SE score distributions](../../figures/external/trnascanse2_fig2_score_distributions.jpg)
+
+*图：tRNAscan-SE 2.0 与 1.3 预测的 tRNA 得分分布对比。引自 Chan et al. 2021，《Nucleic Acids Research》，图 2，[doi:10.1093/nar/gkab688](https://doi.org/10.1093/nar/gkab688)，CC BY 4.0，未作修改。*
+
+![tRNA cloverleaf structure](../../figures/external/GSA_10_S08_trna_cloverleaf_openstax.png)
+
+*图：携带氨基酸的 tRNA 三叶草二级结构及其三维折叠。图片：[Scheme of transfer RNA (tRNA) charged with an amino acid.png](https://commons.wikimedia.org/wiki/File:Scheme_of_transfer_RNA_(tRNA)_charged_with_an_amino_acid.png)，OpenStax，CC BY 4.0，来自 Wikimedia Commons。*
+
+![Rfam taxonomic distribution](../../figures/external/rfam15_fig1_taxonomic_distribution.jpg)
+
+*图：Rfam 15 序列库中细胞生物的分类分布。引自 Ontiveros-Palacios et al. 2025，《Nucleic Acids Research》，图 1，[doi:10.1093/nar/gkae1023](https://doi.org/10.1093/nar/gkae1023)，CC BY 4.0，未作修改。*
+
+![Types of long non-coding RNA](../../figures/external/SCH_GSA_07_lncrna_types.jpg)
+
+*图：长链非编码 RNA 按位置分类：基因间、内含子、正义、反义和双向。图片：[Types of long-noncoding.jpg](https://commons.wikimedia.org/wiki/File:Types_of_long-noncoding.jpg)，Juliane C. R. Fernandes et al., 2019，CC BY 4.0，来自 Wikimedia Commons。*
+
+![microRNA biogenesis](../../figures/external/SCH_GFA_01_mirna_biogenesis.png)
+
+*图：microRNA 的生成过程及其作用于靶 mRNA 的方式。图片：[MiRNA.svg](https://commons.wikimedia.org/wiki/File:MiRNA.svg)，Kelvinsong，CC BY 3.0，来自 Wikimedia Commons。*
+
+![DNA to protein or ncRNA](../../figures/external/SCH_GSA_08_dna_to_protein_or_ncrna.png)
+
+*图：DNA 转录为 mRNA 再翻译成蛋白，或转录为非编码 RNA；两条路径都产生有功能的产物。图片：[DNA to protein or ncRNA.svg](https://commons.wikimedia.org/wiki/File:DNA_to_protein_or_ncRNA.svg)，Thomas Shafee，CC BY 4.0，来自 Wikimedia Commons。*
+
+![Pseudogene formation](../../figures/external/GSA_10_S07_pseudogene_formation_ijms2016_fig1.jpg)
+
+*图：功能基因如何形成加工型、复制型和反转录转座型假基因。引自 Xiao et al. 2016，《International Journal of Molecular Sciences》，图 1，[doi:10.3390/ijms17121991](https://doi.org/10.3390/ijms17121991)，CC BY 4.0，未作修改。*
+
+![Alex Bateman](../../figures/external/P_alexbateman_ismb2013.jpg)
+
+*图：亚历克斯·贝特曼（Alex Bateman），EMBL-EBI 的 Pfam 和 Rfam 负责人。图片：[Alex Bateman ISMBECCB 2013.jpg](https://commons.wikimedia.org/wiki/File:Alex_Bateman_ISMBECCB_2013.jpg)，ismb，CC BY 2.0，来自 Wikimedia Commons。*
+
 
 | 工具 | 角色 | 用途 / 何时用 | 原始论文 | 实验室（通讯作者，机构） | 权威度（档位 · 被引） | 评价（出处） |
 |---|---|---|---|---|---|---|

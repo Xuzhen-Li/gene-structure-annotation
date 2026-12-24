@@ -12,6 +12,10 @@
 - BUSCO 重复率高可能是真实单倍型（S9）；不要只为降低重复率去掉单倍型。
 - TSEBRA 后基因数骤降时，先做 A5d 单外显子与多外显子比例检查，再接受合并结果。
 
+![Read-through chimeric RNA](../../figures/external/SCH_GSA_06_readthrough_chimeric_rna.png)
+
+*图：RNA 聚合酶越过一个基因的末端继续转录到下一个基因，形成嵌合的通读转录本。图片：[Read-through chimeric RNA formation.svg](https://commons.wikimedia.org/wiki/File:Read-through_chimeric_RNA_formation.svg)，KaterynaVa，CC0，来自 Wikimedia Commons。*
+
 ## 19.2 文献中的问题
 
 - **嵌合基因。** 相邻基因被合成一个模型，在植物注释中常见，并因后续工作沿用而持续存在；Helixer 等机器学习预测有助于发现（[doi:10.1186/s12864-025-11765-w](https://doi.org/10.1186/s12864-025-11765-w)）。
@@ -20,6 +24,14 @@
 - **小 RNA。** 许多植物 miRNA 注释可疑，原因是把 siRNA 当成了 miRNA；新标准要求重复实验和小 RNA 测序（[doi:10.1105/tpc.17.00851](https://doi.org/10.1105/tpc.17.00851)）。
 - **下游影响。** 不同注释来源给出的直系同源结果明显不同（[doi:10.1093/bioinformatics/btaf365](https://doi.org/10.1093/bioinformatics/btaf365)），所以要在 METHODS 中写明注释来源和版本。
 - **重复的单倍型片段。** 杂合区域可能被组装两次，破坏连续性并干扰注释（[doi:10.1093/bioinformatics/btaa025](https://doi.org/10.1093/bioinformatics/btaa025)）；应在组装质控阶段处理，而不是删基因。
+
+![Chimeric mis-annotation distribution](../../figures/external/chimeric2025_fig1_distribution.png)
+
+*图：RefSeq 参考注释中嵌合错误注释基因的分布，按无脊椎动物、植物和脊椎动物分组。引自 Bachler et al. 2025，《BMC Genomics》，图 1，[doi:10.1186/s12864-025-11765-w](https://doi.org/10.1186/s12864-025-11765-w)，CC BY 4.0，未作修改。*
+
+![OMArk on simulated proteomes](../../figures/external/omark2024_fig3_simulated_proteomes.jpg)
+
+*图：在模拟了不完整、错误序列、片段化和融合的蛋白组上，OMArk 的评估结果，完整度部分与 BUSCO 对照。引自 Nevers et al. 2025，《Nature Biotechnology》，图 3，[doi:10.1038/s41587-024-02147-w](https://doi.org/10.1038/s41587-024-02147-w)，CC BY 4.0，未作修改。*
 
 ## 19.3 质控清单
 

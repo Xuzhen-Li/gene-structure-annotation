@@ -21,6 +21,39 @@ Short-read and long-read RNA alignment, transcript assembly and ORF calling used
 
 *IsoQuant on real long RNA reads (Fig. 2). The source panel is short (719×189). Prjibelski et al. 2023, Nat. Biotechnol., Fig. 2, doi:10.1038/s41587-022-01565-y, PMC10344776, CC BY.*
 
+![SQANTI3 structural categories](../../figures/external/sqanti3_2024_fig1_structural_categories.png)
+
+*Figure. Overview of SQANTI3: workflow, the main structural categories FSM, ISM, NIC and NNC, their subcategories, and other QC evidence. From Pardo-Palacios et al. 2024, Nature Methods, Fig. 1, [doi:10.1038/s41592-024-02229-2](https://doi.org/10.1038/s41592-024-02229-2), CC BY 4.0, unchanged.*
+
+![Long-read annotation SQANTI3 categories](../../figures/external/longread_annot2025_fig2_sqanti_categories.jpg)
+
+*Figure. Long-read data in evidence-driven annotation: SQANTI3 structural categories, redundancy, and accuracy of gene predictions trained with different evidence. From Paniagua et al. 2025, Genome Research, Fig. 2, [doi:10.1101/gr.279864.124](https://doi.org/10.1101/gr.279864.124), CC BY 4.0, unchanged.*
+
+![Annotation performance versus reads](../../figures/external/longread_annot2025_fig3_performance_vs_reads.jpg)
+
+*Figure. Gene prediction performance against the fraction of PacBio reads sampled, comparing ab initio, evidence-based and evidence-driven strategies. From Paniagua et al. 2025, Genome Research, Fig. 3, [doi:10.1101/gr.279864.124](https://doi.org/10.1101/gr.279864.124), CC BY 4.0, unchanged.*
+
+![FLAIR transcript categories](../../figures/external/flair2019_fig6_transcript_structural_categories.jpg)
+
+*Figure. Structural categories, exon counts and lengths of transcripts identified by FLAIR from Nanopore data, compared with StringTie on Illumina data. From Soneson et al. 2019, Nature Communications, Fig. 6, [doi:10.1038/s41467-019-11272-z](https://doi.org/10.1038/s41467-019-11272-z), CC BY 4.0, unchanged.*
+
+![ggsashimi versus IGV](../../figures/external/ggsashimi2018_fig1_vs_igv.jpg)
+
+*Figure. Sashimi plots from ggsashimi and IGV for 12 ENCODE samples in three cell-type groups. From Garrido-Martín et al. 2018, PLoS Computational Biology, Fig. 1, [doi:10.1371/journal.pcbi.1006360](https://doi.org/10.1371/journal.pcbi.1006360), CC BY 4.0, unchanged.*
+
+![Alternative splicing isoforms](../../figures/external/SCH_GSA_04_alternative_splicing_isoforms.png)
+
+*Figure. Alternative splicing joins exons in different ways and so produces different isoforms and proteins from one gene. Image: “Alternative splicing.png” by Conidiobolus, CC0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Alternative_splicing.png).*
+
+![Splicing from DNA to protein](../../figures/external/SCH_GSA_05_alternative_splicing_dna_mrna_protein_converted.png)
+
+*Figure. From DNA to pre-mRNA, to mature mRNA after splicing, and to protein. Image: “DNA alternative splicing.gif” by National Human Genome Research Institute, public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:DNA_alternative_splicing.gif).*
+
+![Splice sites and spliceosomes](../../figures/external/GSA_04_S11_splice_sites_major_minor_spliceosome.jpg)
+
+*Figure. Splice-site sequences (5' splice site, branch site, 3' splice site) and how the major (U2) and minor (U12) spliceosomes recognize them. Image: “Minor spliceosome.jpg” by Sangak, public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Minor_spliceosome.jpg).*
+
+
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|
 | [HISAT2](https://github.com/DaehwanKimLab/hisat2) | default route (HISAT2 or STAR) | Spliced aligner for short RNA-seq reads (graph-based index). | [Nature Biotechnology 2019](https://doi.org/10.1038/s41587-019-0201-4) | Daehwan Kim (The University of Texas Southwestern Medical Center) | standard · 17059 | GitHub last push 2026-07 |

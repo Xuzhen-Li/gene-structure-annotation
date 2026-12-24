@@ -27,6 +27,15 @@ Checks on gene models and the proteins translated from them (A3, A5, last-mile 0
 
 *PSAURON scores on TAIR10 CDS (Fig. 5). Sommer, Zimin and Salzberg 2025, NAR Genom. Bioinform., Fig. 5, doi:10.1093/nargab/lqae189, PMC11704789, CC BY.*
 
+![OMArk on simulated proteomes](../../figures/external/omark2024_fig3_simulated_proteomes.jpg)
+
+*Figure. OMArk results on proteomes with simulated incompleteness, erroneous sequences, fragmentation and fusions, compared with BUSCO for completeness. From Nevers et al. 2025, Nature Biotechnology, Fig. 3, [doi:10.1038/s41587-024-02147-w](https://doi.org/10.1038/s41587-024-02147-w), CC BY 4.0, unchanged.*
+
+![Steven Salzberg](../../figures/external/P_salzberg_nhgri.jpg)
+
+*Figure. Steven Salzberg, who worked on gene finders and on tools for annotation QC and liftover. Image: “Steven Salzberg.jpg” by Maggie Bartlett, National Human Genome Research Institute, public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Steven_Salzberg.jpg).*
+
+
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|
 | [gffread / gffcompare](https://github.com/gpertea/gffread) | alternative | Extract CDS/proteins from GFF (gffread) and compare two annotations at base/exon/locus level (gffcompare). | [F1000Research 2020](https://doi.org/10.12688/f1000research.23297.2) | Mihaela Pertea (Johns Hopkins University) | standard · 2151 | GitHub last push 2026-11 |

@@ -11,6 +11,27 @@ DNA language-model gene predictors, used here as an S13 compare track unless a d
 - *Nucleotide-level segmenters* (alternatives): SegmentNT, Nucleotide Transformer v3 (NTv3), GENA-LM. Output per-base exon, intron and splice-site probabilities; useful as hints, not as final models.
 - *Foundation models (features only)* (complementary): AgroNT, PlantCaduceus, Evo 2. Plant-trained AgroNT and PlantCaduceus, plus cross-domain Evo 2: provide embeddings and variant effects, not gene models.
 
+![Helixer prediction process](../../figures/external/helixer2026_fig3_prediction_process.png)
+
+*Figure. How Helixer predicts gene models: per-base class and phase probabilities from convolutional and bidirectional LSTM layers are turned into gene models by an HMM. From Holst et al. 2026, Nature Methods, Fig. 3, [doi:10.1038/s41592-025-02939-1](https://doi.org/10.1038/s41592-025-02939-1), CC BY 4.0, unchanged.*
+
+![Tiberius CNN-LSTM architecture](../../figures/external/tiberius2024_fig1_cnn_lstm_architecture.jpg)
+
+*Figure. The CNN-LSTM architecture of Tiberius, ending in an HMM layer that outputs complete gene structures. From Gabriel et al. 2024, Bioinformatics, Fig. 1, [doi:10.1093/bioinformatics/btae685](https://doi.org/10.1093/bioinformatics/btae685), CC BY 4.0, unchanged.*
+
+![SegmentNT position bias](../../figures/external/segmentnt2026_fig2_position_bias_apoe.jpg)
+
+*Figure. SegmentNT exon probabilities across APOE depend on where a nucleotide sits in the input sequence. From Ebbert et al. 2026, Nucleic Acids Research, Fig. 2, [doi:10.1093/nar/gkag704](https://doi.org/10.1093/nar/gkag704), CC BY 4.0, unchanged.*
+
+![Helixer precision and recall](../../figures/external/helixer2026_fig2_pr_vertebrate_mammals.png)
+
+*Figure. Exon, gene and intron precision and recall of the HelixerPost vertebrate and mammal models and of Tiberius (with and without soft-masked input) in human, cattle and beluga whale. From Holst et al. 2026, Nature Methods, Fig. 2, [doi:10.1038/s41592-025-02939-1](https://doi.org/10.1038/s41592-025-02939-1), CC BY 4.0, unchanged.*
+
+![Tiberius accuracy and divergence](../../figures/external/tiberius2024_fig4_accuracy_vs_divergence.jpg)
+
+*Figure. Exon- and gene-level F1 of Tiberius for test species against their divergence time from mouse. From Gabriel et al. 2024, Bioinformatics, Fig. 4, [doi:10.1093/bioinformatics/btae685](https://doi.org/10.1093/bioinformatics/btae685), CC BY 4.0, unchanged.*
+
+
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|
 | [Carbon-A + Carbon Annotation Database (CADB)](https://huggingface.co/HuggingFaceBio/Carbon-A-1.2B) | alternative | 1.2B-parameter encoder predicting protein-coding genes from DNA across eukaryotes with per-gene confidence; CADB applies it to GenBank assemblies (566M loci). | [bioRxiv (Cold Spring Harbor Laboratory) 2026](https://doi.org/10.64898/2026.10.20.760448) | Qiuyi Li (Beijing Academy of Artificial Intelligence) | newer · 0 | Authors: “Across 42 benchmark genomes, Carbon-A achieves the highest overall nucleotide-, exon-, and gene-level F1 scores among the evaluated models.” |

@@ -11,6 +11,14 @@
 - 第 17 章讲可视化，第 18 章讲按数据情况选工具，第 19 章汇总常见问题和质控，第 20 章用 `examples/plant_sim/01_vitis_s1_s7/` 的葡萄教学例子走一遍。
 - 附录 A 是术语表。
 
+![Grapevine](../figures/external/P_vitis_airen_vine.jpg)
+
+*图：葡萄（Vitis vinifera ‘Airén’）植株，本书的教学实例物种。图片：[Airén vine.jpg](https://commons.wikimedia.org/wiki/File:Airén_vine.jpg)，BodegasAmbite，公有领域，来自 Wikimedia Commons。*
+
+![Apollo genome editor](../figures/external/GSA_12_S03_apollo_genome_editor_pcbi2019_fig1.jpg)
+
+*图：Apollo 基因组编辑器：导航区、编辑区、证据区以及信息面板。引自 Dunn et al. 2019，《PLoS Computational Biology》，图 1，[doi:10.1371/journal.pcbi.1006790](https://doi.org/10.1371/journal.pcbi.1006790)，CC BY 4.0，未作修改。*
+
 ## 出处与标注
 
 每个说法都引用带 DOI 的论文或本仓库中的文件。标为“作者摘要原句”的引文是工具作者在自己摘要中的说法，不是独立结果；独立结果来自 G3PO（[doi:10.1186/s12864-020-6707-9](https://doi.org/10.1186/s12864-020-6707-9)）、RGASP（[doi:10.1038/nmeth.2714](https://doi.org/10.1038/nmeth.2714)）和 LRGASP（[doi:10.1038/s41592-024-02298-3](https://doi.org/10.1038/s41592-024-02298-3)）这类评测论文。权威度和被引次数取自 OpenAlex（2026-11-25 取数）；被引多说明用的人多，不等于最准确。更细的仓库流程中文讲解见 [`docs/zh/`](../docs/zh/README.md)。
@@ -22,6 +30,18 @@
 
 # 第 1 章 概念与原理
 
+![ggsashimi versus IGV](../figures/external/ggsashimi2018_fig1_vs_igv.jpg)
+
+*图：ggsashimi 与 IGV 画出的 sashimi 图，12 个 ENCODE 样本分为三种细胞类型。引自 Garrido-Martín et al. 2018，《PLoS Computational Biology》，图 1，[doi:10.1371/journal.pcbi.1006360](https://doi.org/10.1371/journal.pcbi.1006360)，CC BY 4.0，未作修改。*
+
+![ggtranscript isoform plot](../figures/external/GSA_17_S04_ggtranscript_isoform_visualization_bioinf2022_fig1.jpg)
+
+*图：用 ggtranscript 绘制的转录本异构体结构。引自 Gustavsson et al. 2022，《Bioinformatics》，图 1，[doi:10.1093/bioinformatics/btac409](https://doi.org/10.1093/bioinformatics/btac409)，CC BY 4.0，未作修改。*
+
+![Alternative splicing isoforms](../figures/external/SCH_GSA_04_alternative_splicing_isoforms.png)
+
+*图：可变剪接以不同方式连接外显子，使同一个基因产生不同的异构体和蛋白。图片：[Alternative splicing.png](https://commons.wikimedia.org/wiki/File:Alternative_splicing.png)，Conidiobolus，CC0，来自 Wikimedia Commons。*
+
 ## 1.1 结构注释产出什么
 
 结构注释在组装好的基因组上找出基因，把坐标写成 GFF3，并给出预测蛋白（主页“概述”）。基因模型是分层的：一个基因有一个或多个转录本（mRNA），每个转录本由外显子、编码区（CDS）和非翻译区（UTR）组成。这些部件的名称来自 Sequence Ontology，它是描述基因组注释各部分的受控词表，使数据交换和自动推理成为可能（[doi:10.1186/gb-2005-6-5-r44](https://doi.org/10.1186/gb-2005-6-5-r44)）。功能层（GO、KEGG、名称）在姊妹仓库 gene-function-annotation 中处理（主页“概述”）。
@@ -30,9 +50,37 @@
 
 *图：基因模型是一个层级结构：一个基因，含一个或多个转录本（mRNA），外显子由 UTR 和 CDS 片段组成。下方表格把同一个模型写成 GFF3 行，用 `ID` 与 `Parent` 相连，并标出 CDS 的 phase。坐标为演示用，不是真实位点；示意图，为本仓库绘制。*
 
+![Eukaryotic gene structure](../figures/external/SCH_GSA_01_eukaryotic_gene_structure_annotated.png)
+
+*图：真核基因的组成部分：启动子、增强子、5' 和 3' UTR、外显子、内含子、可变剪接，以及它们编码的蛋白结构域。图片：[Gene structure eukaryote 2 annotated.svg](https://commons.wikimedia.org/wiki/File:Gene_structure_eukaryote_2_annotated.svg)，Thomas Shafee，CC BY 4.0，来自 Wikimedia Commons。*
+
+![Open reading frame](../figures/external/SCH_GSA_03_open_reading_frame_orf.png)
+
+*图：开放阅读框从起始到终止，图中分别画出 DNA 上和转录、剪接后 RNA 上的位置。图片：[DNA ORF.png](https://commons.wikimedia.org/wiki/File:DNA_ORF.png)，National Human Genome Research Institute，公有领域，来自 Wikimedia Commons。*
+
 ## 1.2 植物基因组为什么难
 
 植物基因组大、转座子多、常为多倍体，而注释软件大多在模式生物上开发，缺乏广泛的评测（[doi:10.1002/aps3.11533](https://doi.org/10.1002/aps3.11533)）。错误会扩散：对 30 个新近注释基因组的调查确认了 605 个嵌合基因模型（相邻基因被错误合并成一个），多数出现在无脊椎动物和植物中（[doi:10.1186/s12864-025-11765-w](https://doi.org/10.1186/s12864-025-11765-w)）。注释来源也会改变下游分析：同一批基因组用四种注释来源，得到的直系同源推断明显不同（[doi:10.1093/bioinformatics/btaf365](https://doi.org/10.1093/bioinformatics/btaf365)）。
+
+![Chimeric mis-annotation distribution](../figures/external/chimeric2025_fig1_distribution.png)
+
+*图：RefSeq 参考注释中嵌合错误注释基因的分布，按无脊椎动物、植物和脊椎动物分组。引自 Bachler et al. 2025，《BMC Genomics》，图 1，[doi:10.1186/s12864-025-11765-w](https://doi.org/10.1186/s12864-025-11765-w)，CC BY 4.0，未作修改。*
+
+![Read-through chimeric RNA](../figures/external/SCH_GSA_06_readthrough_chimeric_rna.png)
+
+*图：RNA 聚合酶越过一个基因的末端继续转录到下一个基因，形成嵌合的通读转录本。图片：[Read-through chimeric RNA formation.svg](https://commons.wikimedia.org/wiki/File:Read-through_chimeric_RNA_formation.svg)，KaterynaVa，CC0，来自 Wikimedia Commons。*
+
+![Frederick Sanger](../figures/external/P_sanger_nlm.jpg)
+
+*图：弗雷德里克·桑格（Frederick Sanger），蛋白质和 DNA 测序方法的开创者。图片：[Frederick Sanger2.jpg](https://commons.wikimedia.org/wiki/File:Frederick_Sanger2.jpg)，Unknown author, U.S. National Library of Medicine，公有领域，来自 Wikimedia Commons。*
+
+![Christiane Nüsslein-Volhard](../figures/external/P_nussleinvolhard_2018.jpg)
+
+*图：克里斯蒂安娜·纽斯林-沃尔哈德（Christiane Nüsslein-Volhard），她在模式生物中的遗传筛选影响了基因研究的方式。图片：[Presidential Lecture Series2- Dr. Christiane Nüsslein-Volhard (44327292594).jpg](https://commons.wikimedia.org/wiki/File:Presidential_Lecture_Series2-_Dr._Christiane_Nüsslein-Volhard_(44327292594).jpg)，OIST，CC BY 2.0，来自 Wikimedia Commons。*
+
+![JBrowse 2 grape versus peach dot plot](../figures/external/jbrowse2_fig3_grape_peach_dotplot.jpg)
+
+*图：JBrowse 2 中葡萄与桃全基因组比对的点图，以及放大的同线性视图。引自 Diesh et al. 2023，《Genome Biology》，图 3，[doi:10.1186/s13059-023-02914-z](https://doi.org/10.1186/s13059-023-02914-z)，CC BY 4.0，未作修改。*
 
 ## 1.3 证据的种类
 
@@ -42,9 +90,17 @@
 - **深度学习。** Helixer 和 Tiberius 把神经网络与隐马尔可夫模型结合。Helixer 提供真菌、植物、脊椎和无脊椎动物的预训练模型，不需要 RNA-seq（[doi:10.1038/s41592-025-02939-1](https://doi.org/10.1038/s41592-025-02939-1)）；Tiberius 在哺乳动物上训练和测试（[doi:10.1093/bioinformatics/btae685](https://doi.org/10.1093/bioinformatics/btae685)）。
 - **从近缘注释转移。** Liftoff 在同种或近缘物种的组装之间映射基因（[doi:10.1093/bioinformatics/btaa1016](https://doi.org/10.1093/bioinformatics/btaa1016)）；LiftOn 加入蛋白比对，可映射到更远的物种（[doi:10.1101/gr.279620.124](https://doi.org/10.1101/gr.279620.124)）。
 
+![DNA to protein or ncRNA](../figures/external/SCH_GSA_08_dna_to_protein_or_ncrna.png)
+
+*图：DNA 转录为 mRNA 再翻译成蛋白，或转录为非编码 RNA；两条路径都产生有功能的产物。图片：[DNA to protein or ncRNA.svg](https://commons.wikimedia.org/wiki/File:DNA_to_protein_or_ncRNA.svg)，Thomas Shafee，CC BY 4.0，来自 Wikimedia Commons。*
+
 ## 1.4 重复序列的 soft-mask
 
 不标记重复和转座子会产生假基因。soft-mask 把重复碱基写成小写，预测软件可以降低其权重而不删除序列。本仓库用 TE-Lib 构建的可信 TE 库做屏蔽；这一步只做 soft-mask，BRAKER 和 GALBA 前绝不 hard-mask；soft-mask 比例衡量的是与该库的相似程度，不是基因组的 TE 百分比（`examples/plant_sim/01_vitis_s1_s7/plan.md` 与 `env.snippet`）。
+
+![Unmasked versus masked genome](../figures/external/GSA_03_softmask_effect_aps2023_fig5_unmasked_vs_masked.jpg)
+
+*图：鹅掌楸未屏蔽与屏蔽基因组的转录本数对比，附 RNA reads、两种基因组上的预测和 LTR 元件轨道。引自 Vuruputoor et al. 2023，《Applications in Plant Sciences》，图 5，[doi:10.1002/aps3.11533](https://doi.org/10.1002/aps3.11533)，CC BY 4.0，未作修改。*
 
 ## 1.5 合并证据
 
@@ -78,6 +134,207 @@
 ![compleasm versus BUSCO](../docs/figures/catalog/08_compleasm_vs_busco.jpg)
 
 *同一批组装上 compleasm 与 BUSCO 的表现对比（图 1）。 Huang 与 Li 2023，《Bioinformatics》图 1，doi:10.1093/bioinformatics/btad595，PMC10558035，CC BY。*
+
+![Gene Myers](../figures/external/P_genemyers_ismb2014.jpg)
+
+*图：吉恩·迈尔斯（Gene Myers），序列比对和基因组组装算法的研究者。图片：[Gene Myers ISMB 2014.jpg](https://commons.wikimedia.org/wiki/File:Gene_Myers_ISMB_2014.jpg)，ismb，CC BY 2.0，来自 Wikimedia Commons。*
+
+![EDTA library benchmark](../figures/external/edta2019_fig6_benchmark_misclassification.jpg)
+
+*图：EDTA 流程的基准评测：水稻、玉米和果蝇中人工整理库与 EDTA 生成库的 TE 错误分类率。引自 Ou et al. 2019，《Genome Biology》，图 6，[doi:10.1186/s13059-019-1905-y](https://doi.org/10.1186/s13059-019-1905-y)，CC BY 4.0，未作修改。*
+
+![Repeat annotation at a gene locus](../figures/external/GSA_03_S03_hite2024_fig7_smite_gene_locus_igv.jpg)
+
+*图：IGV 中一个小 MITE 插入水稻 Ghd2 基因 UTR 的位点，比较不同工具给出的 TE 边界。引自 Hu et al. 2024，《Nature Communications》，图 7，[doi:10.1038/s41467-024-49912-8](https://doi.org/10.1038/s41467-024-49912-8)，CC BY 4.0，未作修改。*
+
+![SQANTI3 structural categories](../figures/external/sqanti3_2024_fig1_structural_categories.png)
+
+*图：SQANTI3 概览：流程、主要结构类别 FSM、ISM、NIC、NNC 及其子类别，以及质控用到的其他证据。引自 Pardo-Palacios et al. 2024，《Nature Methods》，图 1，[doi:10.1038/s41592-024-02229-2](https://doi.org/10.1038/s41592-024-02229-2)，CC BY 4.0，未作修改。*
+
+![Long-read annotation SQANTI3 categories](../figures/external/longread_annot2025_fig2_sqanti_categories.jpg)
+
+*图：长读长数据用于证据驱动注释：SQANTI3 结构类别分布、冗余度，以及不同证据训练出的基因预测准确度。引自 Paniagua et al. 2025，《Genome Research》，图 2，[doi:10.1101/gr.279864.124](https://doi.org/10.1101/gr.279864.124)，CC BY 4.0，未作修改。*
+
+![Annotation performance versus reads](../figures/external/longread_annot2025_fig3_performance_vs_reads.jpg)
+
+*图：基因预测性能随 PacBio 读数抽样比例的变化，比较从头预测、基于证据和证据驱动三种策略。引自 Paniagua et al. 2025，《Genome Research》，图 3，[doi:10.1101/gr.279864.124](https://doi.org/10.1101/gr.279864.124)，CC BY 4.0，未作修改。*
+
+![FLAIR transcript categories](../figures/external/flair2019_fig6_transcript_structural_categories.jpg)
+
+*图：FLAIR 从 Nanopore 数据识别的转录本的结构类别、外显子数和长度，并与 Illumina 数据的 StringTie 结果比较。引自 Soneson et al. 2019，《Nature Communications》，图 6，[doi:10.1038/s41467-019-11272-z](https://doi.org/10.1038/s41467-019-11272-z)，CC BY 4.0，未作修改。*
+
+![ggsashimi versus IGV](../figures/external/ggsashimi2018_fig1_vs_igv.jpg)
+
+*图：ggsashimi 与 IGV 画出的 sashimi 图，12 个 ENCODE 样本分为三种细胞类型。引自 Garrido-Martín et al. 2018，《PLoS Computational Biology》，图 1，[doi:10.1371/journal.pcbi.1006360](https://doi.org/10.1371/journal.pcbi.1006360)，CC BY 4.0，未作修改。*
+
+![Alternative splicing isoforms](../figures/external/SCH_GSA_04_alternative_splicing_isoforms.png)
+
+*图：可变剪接以不同方式连接外显子，使同一个基因产生不同的异构体和蛋白。图片：[Alternative splicing.png](https://commons.wikimedia.org/wiki/File:Alternative_splicing.png)，Conidiobolus，CC0，来自 Wikimedia Commons。*
+
+![Splicing from DNA to protein](../figures/external/SCH_GSA_05_alternative_splicing_dna_mrna_protein_converted.png)
+
+*图：从 DNA 到前体 mRNA，剪接后成为成熟 mRNA，再翻译成蛋白。图片：[DNA alternative splicing.gif](https://commons.wikimedia.org/wiki/File:DNA_alternative_splicing.gif)，National Human Genome Research Institute，公有领域，来自 Wikimedia Commons。*
+
+![Splice sites and spliceosomes](../figures/external/GSA_04_S11_splice_sites_major_minor_spliceosome.jpg)
+
+*图：剪接位点序列（5' 剪接位点、分支位点、3' 剪接位点），以及主流（U2）和次要（U12）剪接体如何识别它们。图片：[Minor spliceosome.jpg](https://commons.wikimedia.org/wiki/File:Minor_spliceosome.jpg)，Sangak，公有领域，来自 Wikimedia Commons。*
+
+![GALBA pipeline](../figures/external/galba2023_fig1_pipeline.png)
+
+*图：GALBA 流程：miniprot 把蛋白比对到基因组，miniprothint 给比对打分，AUGUSTUS 用这些蛋白证据训练并预测。引自 Brůna et al. 2023，《BMC Bioinformatics》，图 1，[doi:10.1186/s12859-023-05449-z](https://doi.org/10.1186/s12859-023-05449-z)，CC BY 4.0，未作修改。*
+
+![GALBA sensitivity and specificity](../figures/external/galba2023_fig3_sn_sp_small_genomes.png)
+
+*图：7 个小于 500 Mb 的基因组上，miniprot 比对、GALBA、BRAKER2 和 GeneMark 系列的基因水平灵敏度与特异度。引自 Brůna et al. 2023，《BMC Bioinformatics》，图 3，[doi:10.1186/s12859-023-05449-z](https://doi.org/10.1186/s12859-023-05449-z)，CC BY 4.0，未作修改。*
+
+![GeMoMa reference species](../figures/external/gemoma2018_fig3_sn_sp_reference_species.jpg)
+
+*图：以不同或多种果蝇近缘种作参考时，GeMoMa 在黑腹果蝇上的基因灵敏度与特异度。引自 Keilwagen et al. 2018，《BMC Bioinformatics》，图 3，[doi:10.1186/s12859-018-2203-5](https://doi.org/10.1186/s12859-018-2203-5)，CC BY 4.0，未作修改。*
+
+![Signals used in gene prediction](../figures/external/SCH_GSA_02_in_silico_gene_prediction.png)
+
+*图：计算机基因预测用到的信号：polyA 信号、编码潜力曲线，以及起始位点（ATG）和剪接位点（GT/AG）。图片：[In-silico gene prediction.svg](https://commons.wikimedia.org/wiki/File:In-silico_gene_prediction.svg)，HumanAlligator，CC BY 4.0，来自 Wikimedia Commons。*
+
+![Tiberius HMM states](../figures/external/tiberius2024_fig2_hmm_states.jpg)
+
+*图：Tiberius 所用 HMM 的状态及转移，编码状态按阅读框划分。引自 Gabriel et al. 2024，《Bioinformatics》，图 2，[doi:10.1093/bioinformatics/btae685](https://doi.org/10.1093/bioinformatics/btae685)，CC BY 4.0，未作修改。*
+
+![Profile hidden Markov model](../figures/external/SCH_GFA_04_profile_hmm.png)
+
+*图：profile 隐马尔可夫模型的状态：匹配、插入和删除。图片：[Profile Hidden Markov Model.png](https://commons.wikimedia.org/wiki/File:Profile_Hidden_Markov_Model.png)，Accelrys，CC BY 4.0，来自 Wikimedia Commons。*
+
+![Helixer precision and recall](../figures/external/helixer2026_fig2_pr_vertebrate_mammals.png)
+
+*图：HelixerPost 脊椎动物模型、哺乳动物模型与 Tiberius（含 soft-mask 输入）在人、牛和白鲸上的外显子、基因和内含子精确率与召回率。引自 Holst et al. 2026，《Nature Methods》，图 2，[doi:10.1038/s41592-025-02939-1](https://doi.org/10.1038/s41592-025-02939-1)，CC BY 4.0，未作修改。*
+
+![Tiberius accuracy and divergence](../figures/external/tiberius2024_fig4_accuracy_vs_divergence.jpg)
+
+*图：Tiberius 在各测试物种上的外显子和基因水平 F1，横轴为该物种与小鼠的分化时间。引自 Gabriel et al. 2024，《Bioinformatics》，图 4，[doi:10.1093/bioinformatics/btae685](https://doi.org/10.1093/bioinformatics/btae685)，CC BY 4.0，未作修改。*
+
+![Helixer prediction process](../figures/external/helixer2026_fig3_prediction_process.png)
+
+*图：Helixer 的预测过程：卷积层和双向 LSTM 逐碱基给出类别和相位概率，再由 HMM 整理成基因模型。引自 Holst et al. 2026，《Nature Methods》，图 3，[doi:10.1038/s41592-025-02939-1](https://doi.org/10.1038/s41592-025-02939-1)，CC BY 4.0，未作修改。*
+
+![Tiberius CNN-LSTM architecture](../figures/external/tiberius2024_fig1_cnn_lstm_architecture.jpg)
+
+*图：Tiberius 的 CNN-LSTM 结构，最后由 HMM 层给出完整的基因结构。引自 Gabriel et al. 2024，《Bioinformatics》，图 1，[doi:10.1093/bioinformatics/btae685](https://doi.org/10.1093/bioinformatics/btae685)，CC BY 4.0，未作修改。*
+
+![SegmentNT position bias](../figures/external/segmentnt2026_fig2_position_bias_apoe.jpg)
+
+*图：SegmentNT 对 APOE 给出的外显子概率，随核苷酸在输入序列中的位置而变化。引自 Ebbert et al. 2026，《Nucleic Acids Research》，图 2，[doi:10.1093/nar/gkag704](https://doi.org/10.1093/nar/gkag704)，CC BY 4.0，未作修改。*
+
+![Helixer precision and recall](../figures/external/helixer2026_fig2_pr_vertebrate_mammals.png)
+
+*图：HelixerPost 脊椎动物模型、哺乳动物模型与 Tiberius（含 soft-mask 输入）在人、牛和白鲸上的外显子、基因和内含子精确率与召回率。引自 Holst et al. 2026，《Nature Methods》，图 2，[doi:10.1038/s41592-025-02939-1](https://doi.org/10.1038/s41592-025-02939-1)，CC BY 4.0，未作修改。*
+
+![Tiberius accuracy and divergence](../figures/external/tiberius2024_fig4_accuracy_vs_divergence.jpg)
+
+*图：Tiberius 在各测试物种上的外显子和基因水平 F1，横轴为该物种与小鼠的分化时间。引自 Gabriel et al. 2024，《Bioinformatics》，图 4，[doi:10.1093/bioinformatics/btae685](https://doi.org/10.1093/bioinformatics/btae685)，CC BY 4.0，未作修改。*
+
+![LiftoffTools gene order dot plot](../figures/external/liftofftools_fig1_grch38_chm13_gene_order_dotplot.jpg)
+
+*图：LiftoffTools 点图：注释转移后 GRCh38 与 CHM13 上的基因顺序，颜色表示序列一致性。引自 Shumate 和 Salzberg，《LiftoffTools》，F1000Research，图 1，[doi:10.12688/f1000research.124059.2](https://doi.org/10.12688/f1000research.124059.2)，CC BY 4.0，未作修改。*
+
+![GeMoMa reference species](../figures/external/gemoma2018_fig3_sn_sp_reference_species.jpg)
+
+*图：以不同或多种果蝇近缘种作参考时，GeMoMa 在黑腹果蝇上的基因灵敏度与特异度。引自 Keilwagen et al. 2018，《BMC Bioinformatics》，图 3，[doi:10.1186/s12859-018-2203-5](https://doi.org/10.1186/s12859-018-2203-5)，CC BY 4.0，未作修改。*
+
+![GENESPACE synteny map](../figures/external/genespace2022_fig3_grass_riparian_synteny.jpg)
+
+*图：GENESPACE 在八个禾本科基因组间的同线性图，并给出玉米基因模型在各基因组中缺少同线性直系同源基因的比例。引自 Lovell et al. 2022，《eLife》，图 3，[doi:10.7554/eLife.78526](https://doi.org/10.7554/eLife.78526)，CC BY 4.0，未作修改。*
+
+![tRNAscan-SE score distributions](../figures/external/trnascanse2_fig2_score_distributions.jpg)
+
+*图：tRNAscan-SE 2.0 与 1.3 预测的 tRNA 得分分布对比。引自 Chan et al. 2021，《Nucleic Acids Research》，图 2，[doi:10.1093/nar/gkab688](https://doi.org/10.1093/nar/gkab688)，CC BY 4.0，未作修改。*
+
+![tRNA cloverleaf structure](../figures/external/GSA_10_S08_trna_cloverleaf_openstax.png)
+
+*图：携带氨基酸的 tRNA 三叶草二级结构及其三维折叠。图片：[Scheme of transfer RNA (tRNA) charged with an amino acid.png](https://commons.wikimedia.org/wiki/File:Scheme_of_transfer_RNA_(tRNA)_charged_with_an_amino_acid.png)，OpenStax，CC BY 4.0，来自 Wikimedia Commons。*
+
+![Rfam taxonomic distribution](../figures/external/rfam15_fig1_taxonomic_distribution.jpg)
+
+*图：Rfam 15 序列库中细胞生物的分类分布。引自 Ontiveros-Palacios et al. 2025，《Nucleic Acids Research》，图 1，[doi:10.1093/nar/gkae1023](https://doi.org/10.1093/nar/gkae1023)，CC BY 4.0，未作修改。*
+
+![Types of long non-coding RNA](../figures/external/SCH_GSA_07_lncrna_types.jpg)
+
+*图：长链非编码 RNA 按位置分类：基因间、内含子、正义、反义和双向。图片：[Types of long-noncoding.jpg](https://commons.wikimedia.org/wiki/File:Types_of_long-noncoding.jpg)，Juliane C. R. Fernandes et al., 2019，CC BY 4.0，来自 Wikimedia Commons。*
+
+![microRNA biogenesis](../figures/external/SCH_GFA_01_mirna_biogenesis.png)
+
+*图：microRNA 的生成过程及其作用于靶 mRNA 的方式。图片：[MiRNA.svg](https://commons.wikimedia.org/wiki/File:MiRNA.svg)，Kelvinsong，CC BY 3.0，来自 Wikimedia Commons。*
+
+![DNA to protein or ncRNA](../figures/external/SCH_GSA_08_dna_to_protein_or_ncrna.png)
+
+*图：DNA 转录为 mRNA 再翻译成蛋白，或转录为非编码 RNA；两条路径都产生有功能的产物。图片：[DNA to protein or ncRNA.svg](https://commons.wikimedia.org/wiki/File:DNA_to_protein_or_ncRNA.svg)，Thomas Shafee，CC BY 4.0，来自 Wikimedia Commons。*
+
+![Pseudogene formation](../figures/external/GSA_10_S07_pseudogene_formation_ijms2016_fig1.jpg)
+
+*图：功能基因如何形成加工型、复制型和反转录转座型假基因。引自 Xiao et al. 2016，《International Journal of Molecular Sciences》，图 1，[doi:10.3390/ijms17121991](https://doi.org/10.3390/ijms17121991)，CC BY 4.0，未作修改。*
+
+![Alex Bateman](../figures/external/P_alexbateman_ismb2013.jpg)
+
+*图：亚历克斯·贝特曼（Alex Bateman），EMBL-EBI 的 Pfam 和 Rfam 负责人。图片：[Alex Bateman ISMBECCB 2013.jpg](https://commons.wikimedia.org/wiki/File:Alex_Bateman_ISMBECCB_2013.jpg)，ismb，CC BY 2.0，来自 Wikimedia Commons。*
+
+![OMArk on simulated proteomes](../figures/external/omark2024_fig3_simulated_proteomes.jpg)
+
+*图：在模拟了不完整、错误序列、片段化和融合的蛋白组上，OMArk 的评估结果，完整度部分与 BUSCO 对照。引自 Nevers et al. 2025，《Nature Biotechnology》，图 3，[doi:10.1038/s41587-024-02147-w](https://doi.org/10.1038/s41587-024-02147-w)，CC BY 4.0，未作修改。*
+
+![Steven Salzberg](../figures/external/P_salzberg_nhgri.jpg)
+
+*图：史蒂文·萨尔茨伯格（Steven Salzberg），基因预测以及注释质控和注释转移工具的研究者。图片：[Steven Salzberg.jpg](https://commons.wikimedia.org/wiki/File:Steven_Salzberg.jpg)，Maggie Bartlett, National Human Genome Research Institute，公有领域，来自 Wikimedia Commons。*
+
+![JBrowse 2 grape versus peach dot plot](../figures/external/jbrowse2_fig3_grape_peach_dotplot.jpg)
+
+*图：JBrowse 2 中葡萄与桃全基因组比对的点图，以及放大的同线性视图。引自 Diesh et al. 2023，《Genome Biology》，图 3，[doi:10.1186/s13059-023-02914-z](https://doi.org/10.1186/s13059-023-02914-z)，CC BY 4.0，未作修改。*
+
+![Ensembl location view](../figures/external/ensembl2025_fig2_hk1_location_view.jpg)
+
+*图：Ensembl 人类 HK1 基因的位置视图，标出 MANE Select、MANE Plus Clinical 和 GENCODE Primary 转录本。引自 Dyer et al. 2025，《Nucleic Acids Research》，图 2，[doi:10.1093/nar/gkae1071](https://doi.org/10.1093/nar/gkae1071)，CC BY 4.0，未作修改。*
+
+![Apollo genome editor](../figures/external/GSA_12_S03_apollo_genome_editor_pcbi2019_fig1.jpg)
+
+*图：Apollo 基因组编辑器：导航区、编辑区、证据区以及信息面板。引自 Dunn et al. 2019，《PLoS Computational Biology》，图 1，[doi:10.1371/journal.pcbi.1006790](https://doi.org/10.1371/journal.pcbi.1006790)，CC BY 4.0，未作修改。*
+
+![Eukaryotic gene structure](../figures/external/SCH_GSA_01_eukaryotic_gene_structure_annotated.png)
+
+*图：真核基因的组成部分：启动子、增强子、5' 和 3' UTR、外显子、内含子、可变剪接，以及它们编码的蛋白结构域。图片：[Gene structure eukaryote 2 annotated.svg](https://commons.wikimedia.org/wiki/File:Gene_structure_eukaryote_2_annotated.svg)，Thomas Shafee，CC BY 4.0，来自 Wikimedia Commons。*
+
+![Rfam taxonomic distribution](../figures/external/rfam15_fig1_taxonomic_distribution.jpg)
+
+*图：Rfam 15 序列库中细胞生物的分类分布。引自 Ontiveros-Palacios et al. 2025，《Nucleic Acids Research》，图 1，[doi:10.1093/nar/gkae1023](https://doi.org/10.1093/nar/gkae1023)，CC BY 4.0，未作修改。*
+
+![Ensembl location view](../figures/external/ensembl2025_fig2_hk1_location_view.jpg)
+
+*图：Ensembl 人类 HK1 基因的位置视图，标出 MANE Select、MANE Plus Clinical 和 GENCODE Primary 转录本。引自 Dyer et al. 2025，《Nucleic Acids Research》，图 2，[doi:10.1093/nar/gkae1071](https://doi.org/10.1093/nar/gkae1071)，CC BY 4.0，未作修改。*
+
+![Alex Bateman](../figures/external/P_alexbateman_ismb2013.jpg)
+
+*图：亚历克斯·贝特曼（Alex Bateman），EMBL-EBI 的 Pfam 和 Rfam 负责人。图片：[Alex Bateman ISMBECCB 2013.jpg](https://commons.wikimedia.org/wiki/File:Alex_Bateman_ISMBECCB_2013.jpg)，ismb，CC BY 2.0，来自 Wikimedia Commons。*
+
+![Genome annotation workflow](../figures/external/GSA_15_S05_genome_annotation_workflow_biology2020_fig1.jpg)
+
+*图：计算基因组注释流程总览：从基因组序列到预测、可视化、功能注释和质控。引自 Ejigu 和 Jung 2020，《Biology》，图 1，[doi:10.3390/biology9090295](https://doi.org/10.3390/biology9090295)，CC BY 4.0，未作修改。*
+
+![Eukaryotic gene structure](../figures/external/SCH_GSA_01_eukaryotic_gene_structure_annotated.png)
+
+*图：真核基因的组成部分：启动子、增强子、5' 和 3' UTR、外显子、内含子、可变剪接，以及它们编码的蛋白结构域。图片：[Gene structure eukaryote 2 annotated.svg](https://commons.wikimedia.org/wiki/File:Gene_structure_eukaryote_2_annotated.svg)，Thomas Shafee，CC BY 4.0，来自 Wikimedia Commons。*
+
+![Michael Ashburner](../figures/external/P_ashburner_plos.jpg)
+
+*图：迈克尔·阿什伯纳（Michael Ashburner），基因本体（GO）的奠基人之一，也是序列本体（Sequence Ontology）论文的作者。图片：[Plos ashburner.jpg](https://commons.wikimedia.org/wiki/File:Plos_ashburner.jpg)，PLoS，CC BY 3.0，来自 Wikimedia Commons。*
+
+![Frederick Sanger](../figures/external/P_sanger_nlm.jpg)
+
+*图：弗雷德里克·桑格（Frederick Sanger），蛋白质和 DNA 测序方法的开创者。图片：[Frederick Sanger2.jpg](https://commons.wikimedia.org/wiki/File:Frederick_Sanger2.jpg)，Unknown author, U.S. National Library of Medicine，公有领域，来自 Wikimedia Commons。*
+
+![Christiane Nüsslein-Volhard](../figures/external/P_nussleinvolhard_2018.jpg)
+
+*图：克里斯蒂安娜·纽斯林-沃尔哈德（Christiane Nüsslein-Volhard），她在模式生物中的遗传筛选影响了基因研究的方式。图片：[Presidential Lecture Series2- Dr. Christiane Nüsslein-Volhard (44327292594).jpg](https://commons.wikimedia.org/wiki/File:Presidential_Lecture_Series2-_Dr._Christiane_Nüsslein-Volhard_(44327292594).jpg)，OIST，CC BY 2.0，来自 Wikimedia Commons。*
+
+![Chimeric mis-annotation example](../figures/external/GSA_16_S01_chimeric_misannotation_example_bmcgenomics2025_fig4.jpg)
+
+*图：嵌合错误注释示例：RefSeq 把两个基因合成一个模型，Helixer 预测为两个基因；图中附 RNA-seq 覆盖和预测结构。引自 Bachler et al. 2025，《BMC Genomics》，图 4，[doi:10.1186/s12864-025-11765-w](https://doi.org/10.1186/s12864-025-11765-w)，CC BY 4.0，未作修改。*
+
 
 | 工具 | 角色 | 用途 / 何时用 | 原始论文 | 实验室（通讯作者，机构） | 权威度（档位 · 被引） | 评价（出处） |
 |---|---|---|---|---|---|---|
@@ -690,6 +947,10 @@ GFF3 清理、格式校验与提交（last-mile 06、A6）。
 - BUSCO 重复率高可能是真实单倍型（S9）；不要只为降低重复率去掉单倍型。
 - TSEBRA 后基因数骤降时，先做 A5d 单外显子与多外显子比例检查，再接受合并结果。
 
+![Read-through chimeric RNA](../figures/external/SCH_GSA_06_readthrough_chimeric_rna.png)
+
+*图：RNA 聚合酶越过一个基因的末端继续转录到下一个基因，形成嵌合的通读转录本。图片：[Read-through chimeric RNA formation.svg](https://commons.wikimedia.org/wiki/File:Read-through_chimeric_RNA_formation.svg)，KaterynaVa，CC0，来自 Wikimedia Commons。*
+
 ## 19.2 文献中的问题
 
 - **嵌合基因。** 相邻基因被合成一个模型，在植物注释中常见，并因后续工作沿用而持续存在；Helixer 等机器学习预测有助于发现（[doi:10.1186/s12864-025-11765-w](https://doi.org/10.1186/s12864-025-11765-w)）。
@@ -698,6 +959,14 @@ GFF3 清理、格式校验与提交（last-mile 06、A6）。
 - **小 RNA。** 许多植物 miRNA 注释可疑，原因是把 siRNA 当成了 miRNA；新标准要求重复实验和小 RNA 测序（[doi:10.1105/tpc.17.00851](https://doi.org/10.1105/tpc.17.00851)）。
 - **下游影响。** 不同注释来源给出的直系同源结果明显不同（[doi:10.1093/bioinformatics/btaf365](https://doi.org/10.1093/bioinformatics/btaf365)），所以要在 METHODS 中写明注释来源和版本。
 - **重复的单倍型片段。** 杂合区域可能被组装两次，破坏连续性并干扰注释（[doi:10.1093/bioinformatics/btaa025](https://doi.org/10.1093/bioinformatics/btaa025)）；应在组装质控阶段处理，而不是删基因。
+
+![Chimeric mis-annotation distribution](../figures/external/chimeric2025_fig1_distribution.png)
+
+*图：RefSeq 参考注释中嵌合错误注释基因的分布，按无脊椎动物、植物和脊椎动物分组。引自 Bachler et al. 2025，《BMC Genomics》，图 1，[doi:10.1186/s12864-025-11765-w](https://doi.org/10.1186/s12864-025-11765-w)，CC BY 4.0，未作修改。*
+
+![OMArk on simulated proteomes](../figures/external/omark2024_fig3_simulated_proteomes.jpg)
+
+*图：在模拟了不完整、错误序列、片段化和融合的蛋白组上，OMArk 的评估结果，完整度部分与 BUSCO 对照。引自 Nevers et al. 2025，《Nature Biotechnology》，图 3，[doi:10.1038/s41587-024-02147-w](https://doi.org/10.1038/s41587-024-02147-w)，CC BY 4.0，未作修改。*
 
 ## 19.3 质控清单
 
@@ -722,6 +991,10 @@ GFF3 清理、格式校验与提交（last-mile 06、A6）。
 
 回答是：有 RNA 和蛋白，没有近缘人工注释，没有深度 Iso-Seq，不做 GPU 对比，也不用 EVM 组合，项目关注串联抗病基因窗口。于是流程工具选 S1 为主草稿，加上 S7 叠加层处理串联和抗病窗口，目标等级 L1。这与第 18 章一致：没有近缘参考时，用 RNA 加蛋白的 BRAKER 是默认（[doi:10.1101/gr.278090.123](https://doi.org/10.1101/gr.278090.123)）。
 
+![Grapevine](../figures/external/P_vitis_airen_vine.jpg)
+
+*图：葡萄（Vitis vinifera ‘Airén’）植株，本书的教学实例物种。图片：[Airén vine.jpg](https://commons.wikimedia.org/wiki/File:Airén_vine.jpg)，BodegasAmbite，公有领域，来自 Wikimedia Commons。*
+
 ## 20.2 各阶段
 
 | 序号 | 阶段 | 工具 | 要记录什么 | 为什么 |
@@ -738,6 +1011,10 @@ GFF3 清理、格式校验与提交（last-mile 06、A6）。
 | 10 至 12 | S7 叠加层 | families.tsv、`pipeline/02_priority_loci.py --families`、GSAman | 优先级表；人工校对窗口 | 串联 NLR 和 QTL 窗口需要人工校对（[doi:10.1016/j.xinn.2026.101471](https://doi.org/10.1016/j.xinn.2026.101471)） |
 | 13 | 发布 | gffread 校验、发布目录、METHODS | 发布标签和质控快照 | 门槛见 `docs/EVALUATION.md` |
 | 14 | A6 交接 | gene-function-annotation，F1 框架 | RELEASE_TAG 和蛋白 | 功能标签在姊妹仓库中添加 |
+
+![FLAIR transcript categories](../figures/external/flair2019_fig6_transcript_structural_categories.jpg)
+
+*图：FLAIR 从 Nanopore 数据识别的转录本的结构类别、外显子数和长度，并与 Illumina 数据的 StringTie 结果比较。引自 Soneson et al. 2019，《Nature Communications》，图 6，[doi:10.1038/s41467-019-11272-z](https://doi.org/10.1038/s41467-019-11272-z)，CC BY 4.0，未作修改。*
 
 ## 20.3 要点
 
@@ -765,3 +1042,7 @@ GFF3 清理、格式校验与提交（last-mile 06、A6）。
 | Sequence Ontology (SO) | 描述基因组注释各部分的受控词表。 | [doi:10.1186/gb-2005-6-5-r44](https://doi.org/10.1186/gb-2005-6-5-r44) |
 | TE | 转座元件；大型植物基因组的组装如今能跨越转座子，它们构成重复序列的主体。 | [doi:10.1186/s13059-019-1905-y](https://doi.org/10.1186/s13059-019-1905-y) |
 | UTR | mRNA 5 端或 3 端的非翻译区。 | [doi:10.1186/gb-2005-6-5-r44](https://doi.org/10.1186/gb-2005-6-5-r44) |
+
+![Eukaryotic gene structure](../figures/external/SCH_GSA_01_eukaryotic_gene_structure_annotated.png)
+
+*图：真核基因的组成部分：启动子、增强子、5' 和 3' UTR、外显子、内含子、可变剪接，以及它们编码的蛋白结构域。图片：[Gene structure eukaryote 2 annotated.svg](https://commons.wikimedia.org/wiki/File:Gene_structure_eukaryote_2_annotated.svg)，Thomas Shafee，CC BY 4.0，来自 Wikimedia Commons。*

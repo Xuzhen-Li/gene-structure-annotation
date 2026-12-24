@@ -11,6 +11,10 @@
 - *已知错误类型*（互补）：Chimeric mis-annotation survey、Annotation affects orthology (idea)。阐述基因模型错误如何传导至直系同源推断与功能分析。
 - *AI 辅助校对*（可替代）：GeneWhisperer、Human-AI collaborative annotation framework。目前仅停留在方案阶段；采用时必须保留人工签字确认。
 
+![Chimeric mis-annotation example](../../figures/external/GSA_16_S01_chimeric_misannotation_example_bmcgenomics2025_fig4.jpg)
+
+*图：嵌合错误注释示例：RefSeq 把两个基因合成一个模型，Helixer 预测为两个基因；图中附 RNA-seq 覆盖和预测结构。引自 Bachler et al. 2025，《BMC Genomics》，图 4，[doi:10.1186/s12864-025-11765-w](https://doi.org/10.1186/s12864-025-11765-w)，CC BY 4.0，未作修改。*
+
 
 | 工具 | 角色 | 用途 / 何时用 | 原始论文 | 实验室（通讯作者，机构） | 权威度（档位 · 被引） | 评价（出处） |
 |---|---|---|---|---|---|---|

@@ -11,6 +11,14 @@ This book is a study guide for structural annotation of plant genomes. It sits b
 - Chapter 17 covers visualization. Chapter 18 explains how to choose tools for a data situation, Chapter 19 collects pitfalls and quality checks, and Chapter 20 walks through the grapevine teaching example in `examples/plant_sim/01_vitis_s1_s7/`.
 - Appendix A is a glossary.
 
+![Grapevine](../figures/external/P_vitis_airen_vine.jpg)
+
+*Figure. A grapevine (Vitis vinifera ‘Airén’), the example species of this book. Image: “Airén vine.jpg” by BodegasAmbite, public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Airén_vine.jpg).*
+
+![Apollo genome editor](../figures/external/GSA_12_S03_apollo_genome_editor_pcbi2019_fig1.jpg)
+
+*Figure. The Apollo genome editor: navigation, editing and evidence areas and the information panels. From Dunn et al. 2019, PLoS Computational Biology, Fig. 1, [doi:10.1371/journal.pcbi.1006790](https://doi.org/10.1371/journal.pcbi.1006790), CC BY 4.0, unchanged.*
+
 ## Sources and how claims are marked
 
 Every statement cites a paper by DOI or a file in this repository. A quote marked “Authors:” is a claim the tool authors make in their own abstract, not an independent result; independent results come from benchmark papers such as G3PO ([doi:10.1186/s12864-020-6707-9](https://doi.org/10.1186/s12864-020-6707-9)), RGASP ([doi:10.1038/nmeth.2714](https://doi.org/10.1038/nmeth.2714)) and LRGASP ([doi:10.1038/s41592-024-02298-3](https://doi.org/10.1038/s41592-024-02298-3)). Tiers and citation counts come from OpenAlex and were retrieved on 2026-11-25; a high count means a tool is widely used, not that it is the most accurate. Chinese teaching notes that go deeper into the repository workflow are in [`docs/zh/`](../docs/zh/README.md).
@@ -22,6 +30,18 @@ Every statement cites a paper by DOI or a file in this repository. A quote marke
 
 # Chapter 1. Concepts and principles
 
+![ggsashimi versus IGV](../figures/external/ggsashimi2018_fig1_vs_igv.jpg)
+
+*Figure. Sashimi plots from ggsashimi and IGV for 12 ENCODE samples in three cell-type groups. From Garrido-Martín et al. 2018, PLoS Computational Biology, Fig. 1, [doi:10.1371/journal.pcbi.1006360](https://doi.org/10.1371/journal.pcbi.1006360), CC BY 4.0, unchanged.*
+
+![ggtranscript isoform plot](../figures/external/GSA_17_S04_ggtranscript_isoform_visualization_bioinf2022_fig1.jpg)
+
+*Figure. Transcript isoform structures drawn with ggtranscript. From Gustavsson et al. 2022, Bioinformatics, Fig. 1, [doi:10.1093/bioinformatics/btac409](https://doi.org/10.1093/bioinformatics/btac409), CC BY 4.0, unchanged.*
+
+![Alternative splicing isoforms](../figures/external/SCH_GSA_04_alternative_splicing_isoforms.png)
+
+*Figure. Alternative splicing joins exons in different ways and so produces different isoforms and proteins from one gene. Image: “Alternative splicing.png” by Conidiobolus, CC0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Alternative_splicing.png).*
+
 ## 1.1 What structural annotation produces
 
 Structural annotation finds genes on an assembled genome and writes their coordinates as GFF3, together with the predicted proteins (README, Overview). A gene model is a hierarchy: a gene contains one or more transcripts (mRNA), and each transcript is made of exons, coding sequence (CDS) and untranslated regions (UTR). The names of these parts come from the Sequence Ontology, a controlled vocabulary for the parts of a genomic annotation that makes data exchange and automated reasoning possible ([doi:10.1186/gb-2005-6-5-r44](https://doi.org/10.1186/gb-2005-6-5-r44)). Function (GO, KEGG, names) is a separate layer handled in the sibling repository gene-function-annotation (README, Overview).
@@ -30,9 +50,37 @@ Structural annotation finds genes on an assembled genome and writes their coordi
 
 *Figure. A gene model is a hierarchy: one gene, one or more transcripts (mRNA), and exons made of UTR and CDS parts. The table shows the same model as GFF3 rows linked by `ID` and `Parent`, with the CDS phase. Toy coordinates, not a real locus; schematic drawn for this repository.*
 
+![Eukaryotic gene structure](../figures/external/SCH_GSA_01_eukaryotic_gene_structure_annotated.png)
+
+*Figure. Parts of a eukaryotic gene: promoter, enhancers, 5' and 3' UTRs, exons, introns, alternative splicing and the protein domains they encode. Image: “Gene structure eukaryote 2 annotated.svg” by Thomas Shafee, CC BY 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Gene_structure_eukaryote_2_annotated.svg).*
+
+![Open reading frame](../figures/external/SCH_GSA_03_open_reading_frame_orf.png)
+
+*Figure. An open reading frame runs from a start to a stop, shown for DNA and for the RNA after transcription and splicing. Image: “DNA ORF.png” by National Human Genome Research Institute, public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:DNA_ORF.png).*
+
 ## 1.2 Why plant genomes are hard
 
 Plant genomes are large, rich in transposable elements and often polyploid, and annotation software is mostly developed on model organisms without broad benchmarks ([doi:10.1002/aps3.11533](https://doi.org/10.1002/aps3.11533)). Errors spread: a survey of 30 recently annotated genomes found 605 confirmed chimeric gene models, where adjacent genes were fused into one, most of them in invertebrates and plants ([doi:10.1186/s12864-025-11765-w](https://doi.org/10.1186/s12864-025-11765-w)). Annotation choices also change later analyses: four annotation sources for the same genomes gave markedly different orthology inferences ([doi:10.1093/bioinformatics/btaf365](https://doi.org/10.1093/bioinformatics/btaf365)).
+
+![Chimeric mis-annotation distribution](../figures/external/chimeric2025_fig1_distribution.png)
+
+*Figure. Distribution of chimeric mis-annotated genes in RefSeq reference annotations, grouped into invertebrates, plants and vertebrates. From Bachler et al. 2025, BMC Genomics, Fig. 1, [doi:10.1186/s12864-025-11765-w](https://doi.org/10.1186/s12864-025-11765-w), CC BY 4.0, unchanged.*
+
+![Read-through chimeric RNA](../figures/external/SCH_GSA_06_readthrough_chimeric_rna.png)
+
+*Figure. RNA polymerase reads through the end of one gene into the next, producing a chimeric read-through transcript. Image: “Read-through chimeric RNA formation.svg” by KaterynaVa, CC0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Read-through_chimeric_RNA_formation.svg).*
+
+![Frederick Sanger](../figures/external/P_sanger_nlm.jpg)
+
+*Figure. Frederick Sanger, who developed protein and DNA sequencing. Image: “Frederick Sanger2.jpg” by Unknown author, U.S. National Library of Medicine, public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Frederick_Sanger2.jpg).*
+
+![Christiane Nüsslein-Volhard](../figures/external/P_nussleinvolhard_2018.jpg)
+
+*Figure. Christiane Nüsslein-Volhard, whose genetic screens in a model organism shaped how genes are studied. Image: “Presidential Lecture Series2- Dr. Christiane Nüsslein-Volhard (44327292594).jpg” by OIST, CC BY 2.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Presidential_Lecture_Series2-_Dr._Christiane_Nüsslein-Volhard_(44327292594).jpg).*
+
+![JBrowse 2 grape versus peach dot plot](../figures/external/jbrowse2_fig3_grape_peach_dotplot.jpg)
+
+*Figure. JBrowse 2 dot plot of a grape versus peach whole-genome alignment, with a zoomed synteny view. From Diesh et al. 2023, Genome Biology, Fig. 3, [doi:10.1186/s13059-023-02914-z](https://doi.org/10.1186/s13059-023-02914-z), CC BY 4.0, unchanged.*
 
 ## 1.3 Kinds of evidence
 
@@ -42,9 +90,17 @@ Plant genomes are large, rich in transposable elements and often polyploid, and 
 - **Deep learning.** Helixer and Tiberius combine neural networks with a hidden Markov model. Helixer offers pretrained models for fungi, plants, vertebrates and invertebrates that need no RNA-seq ([doi:10.1038/s41592-025-02939-1](https://doi.org/10.1038/s41592-025-02939-1)); Tiberius was trained and tested on mammals ([doi:10.1093/bioinformatics/btae685](https://doi.org/10.1093/bioinformatics/btae685)).
 - **Transfer from a related annotation.** Liftoff maps genes between assemblies of the same or closely related species ([doi:10.1093/bioinformatics/btaa1016](https://doi.org/10.1093/bioinformatics/btaa1016)); LiftOn adds protein alignments to reach more distant species ([doi:10.1101/gr.279620.124](https://doi.org/10.1101/gr.279620.124)).
 
+![DNA to protein or ncRNA](../figures/external/SCH_GSA_08_dna_to_protein_or_ncrna.png)
+
+*Figure. DNA is transcribed to mRNA and translated to protein, or transcribed to a non-coding RNA; both routes give a functional product. Image: “DNA to protein or ncRNA.svg” by Thomas Shafee, CC BY 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:DNA_to_protein_or_ncRNA.svg).*
+
 ## 1.4 Soft-masking repeats
 
 Repeats and transposable elements produce false gene calls if they are left unmarked. Soft-masking writes repeat bases in lower case so that predictors can down-weight them without removing sequence. In this repository the mask uses a trusted TE library built in TE-Lib; the step soft-masks only and never hard-masks for BRAKER or GALBA, and the soft-masked fraction measures similarity to that library, not the TE percentage of the genome (`examples/plant_sim/01_vitis_s1_s7/plan.md` and `env.snippet`).
+
+![Unmasked versus masked genome](../figures/external/GSA_03_softmask_effect_aps2023_fig5_unmasked_vs_masked.jpg)
+
+*Figure. Transcript counts for the unmasked and masked Liriodendron genome, with tracks of RNA reads, predictions on both genomes and LTR elements. From Vuruputoor et al. 2023, Applications in Plant Sciences, Fig. 5, [doi:10.1002/aps3.11533](https://doi.org/10.1002/aps3.11533), CC BY 4.0, unchanged.*
 
 ## 1.5 Combining evidence
 
@@ -76,6 +132,207 @@ Tools that decide whether an assembly is ready to annotate, or that produce the 
 ![compleasm versus BUSCO](../docs/figures/catalog/08_compleasm_vs_busco.jpg)
 
 *compleasm compared with BUSCO on the same assemblies (Fig. 1). Huang and Li 2023, Bioinformatics, Fig. 1, doi:10.1093/bioinformatics/btad595, PMC10558035, CC BY.*
+
+![Gene Myers](../figures/external/P_genemyers_ismb2014.jpg)
+
+*Figure. Gene Myers, who worked on sequence alignment and genome assembly algorithms. Image: “Gene Myers ISMB 2014.jpg” by ismb, CC BY 2.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Gene_Myers_ISMB_2014.jpg).*
+
+![EDTA library benchmark](../figures/external/edta2019_fig6_benchmark_misclassification.jpg)
+
+*Figure. Benchmark of the EDTA pipeline: TE misclassification rates for curated versus EDTA-generated libraries in rice, maize and Drosophila. From Ou et al. 2019, Genome Biology, Fig. 6, [doi:10.1186/s13059-019-1905-y](https://doi.org/10.1186/s13059-019-1905-y), CC BY 4.0, unchanged.*
+
+![Repeat annotation at a gene locus](../figures/external/GSA_03_S03_hite2024_fig7_smite_gene_locus_igv.jpg)
+
+*Figure. IGV view of a small MITE insertion in the UTR of the rice Ghd2 gene, comparing TE boundaries called by different tools. From Hu et al. 2024, Nature Communications, Fig. 7, [doi:10.1038/s41467-024-49912-8](https://doi.org/10.1038/s41467-024-49912-8), CC BY 4.0, unchanged.*
+
+![SQANTI3 structural categories](../figures/external/sqanti3_2024_fig1_structural_categories.png)
+
+*Figure. Overview of SQANTI3: workflow, the main structural categories FSM, ISM, NIC and NNC, their subcategories, and other QC evidence. From Pardo-Palacios et al. 2024, Nature Methods, Fig. 1, [doi:10.1038/s41592-024-02229-2](https://doi.org/10.1038/s41592-024-02229-2), CC BY 4.0, unchanged.*
+
+![Long-read annotation SQANTI3 categories](../figures/external/longread_annot2025_fig2_sqanti_categories.jpg)
+
+*Figure. Long-read data in evidence-driven annotation: SQANTI3 structural categories, redundancy, and accuracy of gene predictions trained with different evidence. From Paniagua et al. 2025, Genome Research, Fig. 2, [doi:10.1101/gr.279864.124](https://doi.org/10.1101/gr.279864.124), CC BY 4.0, unchanged.*
+
+![Annotation performance versus reads](../figures/external/longread_annot2025_fig3_performance_vs_reads.jpg)
+
+*Figure. Gene prediction performance against the fraction of PacBio reads sampled, comparing ab initio, evidence-based and evidence-driven strategies. From Paniagua et al. 2025, Genome Research, Fig. 3, [doi:10.1101/gr.279864.124](https://doi.org/10.1101/gr.279864.124), CC BY 4.0, unchanged.*
+
+![FLAIR transcript categories](../figures/external/flair2019_fig6_transcript_structural_categories.jpg)
+
+*Figure. Structural categories, exon counts and lengths of transcripts identified by FLAIR from Nanopore data, compared with StringTie on Illumina data. From Soneson et al. 2019, Nature Communications, Fig. 6, [doi:10.1038/s41467-019-11272-z](https://doi.org/10.1038/s41467-019-11272-z), CC BY 4.0, unchanged.*
+
+![ggsashimi versus IGV](../figures/external/ggsashimi2018_fig1_vs_igv.jpg)
+
+*Figure. Sashimi plots from ggsashimi and IGV for 12 ENCODE samples in three cell-type groups. From Garrido-Martín et al. 2018, PLoS Computational Biology, Fig. 1, [doi:10.1371/journal.pcbi.1006360](https://doi.org/10.1371/journal.pcbi.1006360), CC BY 4.0, unchanged.*
+
+![Alternative splicing isoforms](../figures/external/SCH_GSA_04_alternative_splicing_isoforms.png)
+
+*Figure. Alternative splicing joins exons in different ways and so produces different isoforms and proteins from one gene. Image: “Alternative splicing.png” by Conidiobolus, CC0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Alternative_splicing.png).*
+
+![Splicing from DNA to protein](../figures/external/SCH_GSA_05_alternative_splicing_dna_mrna_protein_converted.png)
+
+*Figure. From DNA to pre-mRNA, to mature mRNA after splicing, and to protein. Image: “DNA alternative splicing.gif” by National Human Genome Research Institute, public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:DNA_alternative_splicing.gif).*
+
+![Splice sites and spliceosomes](../figures/external/GSA_04_S11_splice_sites_major_minor_spliceosome.jpg)
+
+*Figure. Splice-site sequences (5' splice site, branch site, 3' splice site) and how the major (U2) and minor (U12) spliceosomes recognize them. Image: “Minor spliceosome.jpg” by Sangak, public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Minor_spliceosome.jpg).*
+
+![GALBA pipeline](../figures/external/galba2023_fig1_pipeline.png)
+
+*Figure. The GALBA pipeline: miniprot aligns proteins to the genome, miniprothint scores the alignments, and AUGUSTUS is trained and run with this protein evidence. From Brůna et al. 2023, BMC Bioinformatics, Fig. 1, [doi:10.1186/s12859-023-05449-z](https://doi.org/10.1186/s12859-023-05449-z), CC BY 4.0, unchanged.*
+
+![GALBA sensitivity and specificity](../figures/external/galba2023_fig3_sn_sp_small_genomes.png)
+
+*Figure. Gene-level sensitivity and specificity of miniprot alignments, GALBA, BRAKER2 and GeneMark variants on seven genomes smaller than 500 Mb. From Brůna et al. 2023, BMC Bioinformatics, Fig. 3, [doi:10.1186/s12859-023-05449-z](https://doi.org/10.1186/s12859-023-05449-z), CC BY 4.0, unchanged.*
+
+![GeMoMa reference species](../figures/external/gemoma2018_fig3_sn_sp_reference_species.jpg)
+
+*Figure. Gene sensitivity and specificity of GeMoMa on D. melanogaster using different or multiple reference species. From Keilwagen et al. 2018, BMC Bioinformatics, Fig. 3, [doi:10.1186/s12859-018-2203-5](https://doi.org/10.1186/s12859-018-2203-5), CC BY 4.0, unchanged.*
+
+![Signals used in gene prediction](../figures/external/SCH_GSA_02_in_silico_gene_prediction.png)
+
+*Figure. Signals that computational gene prediction uses: the polyA signal, a coding-potential curve, and start (ATG) and splice (GT/AG) sites. Image: “In-silico gene prediction.svg” by HumanAlligator, CC BY 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:In-silico_gene_prediction.svg).*
+
+![Tiberius HMM states](../figures/external/tiberius2024_fig2_hmm_states.jpg)
+
+*Figure. States and transitions of the HMM used by Tiberius, with coding states split by reading frame. From Gabriel et al. 2024, Bioinformatics, Fig. 2, [doi:10.1093/bioinformatics/btae685](https://doi.org/10.1093/bioinformatics/btae685), CC BY 4.0, unchanged.*
+
+![Profile hidden Markov model](../figures/external/SCH_GFA_04_profile_hmm.png)
+
+*Figure. States of a profile hidden Markov model: match, insert and delete. Image: “Profile Hidden Markov Model.png” by Accelrys, CC BY 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Profile_Hidden_Markov_Model.png).*
+
+![Helixer precision and recall](../figures/external/helixer2026_fig2_pr_vertebrate_mammals.png)
+
+*Figure. Exon, gene and intron precision and recall of the HelixerPost vertebrate and mammal models and of Tiberius (with and without soft-masked input) in human, cattle and beluga whale. From Holst et al. 2026, Nature Methods, Fig. 2, [doi:10.1038/s41592-025-02939-1](https://doi.org/10.1038/s41592-025-02939-1), CC BY 4.0, unchanged.*
+
+![Tiberius accuracy and divergence](../figures/external/tiberius2024_fig4_accuracy_vs_divergence.jpg)
+
+*Figure. Exon- and gene-level F1 of Tiberius for test species against their divergence time from mouse. From Gabriel et al. 2024, Bioinformatics, Fig. 4, [doi:10.1093/bioinformatics/btae685](https://doi.org/10.1093/bioinformatics/btae685), CC BY 4.0, unchanged.*
+
+![Helixer prediction process](../figures/external/helixer2026_fig3_prediction_process.png)
+
+*Figure. How Helixer predicts gene models: per-base class and phase probabilities from convolutional and bidirectional LSTM layers are turned into gene models by an HMM. From Holst et al. 2026, Nature Methods, Fig. 3, [doi:10.1038/s41592-025-02939-1](https://doi.org/10.1038/s41592-025-02939-1), CC BY 4.0, unchanged.*
+
+![Tiberius CNN-LSTM architecture](../figures/external/tiberius2024_fig1_cnn_lstm_architecture.jpg)
+
+*Figure. The CNN-LSTM architecture of Tiberius, ending in an HMM layer that outputs complete gene structures. From Gabriel et al. 2024, Bioinformatics, Fig. 1, [doi:10.1093/bioinformatics/btae685](https://doi.org/10.1093/bioinformatics/btae685), CC BY 4.0, unchanged.*
+
+![SegmentNT position bias](../figures/external/segmentnt2026_fig2_position_bias_apoe.jpg)
+
+*Figure. SegmentNT exon probabilities across APOE depend on where a nucleotide sits in the input sequence. From Ebbert et al. 2026, Nucleic Acids Research, Fig. 2, [doi:10.1093/nar/gkag704](https://doi.org/10.1093/nar/gkag704), CC BY 4.0, unchanged.*
+
+![Helixer precision and recall](../figures/external/helixer2026_fig2_pr_vertebrate_mammals.png)
+
+*Figure. Exon, gene and intron precision and recall of the HelixerPost vertebrate and mammal models and of Tiberius (with and without soft-masked input) in human, cattle and beluga whale. From Holst et al. 2026, Nature Methods, Fig. 2, [doi:10.1038/s41592-025-02939-1](https://doi.org/10.1038/s41592-025-02939-1), CC BY 4.0, unchanged.*
+
+![Tiberius accuracy and divergence](../figures/external/tiberius2024_fig4_accuracy_vs_divergence.jpg)
+
+*Figure. Exon- and gene-level F1 of Tiberius for test species against their divergence time from mouse. From Gabriel et al. 2024, Bioinformatics, Fig. 4, [doi:10.1093/bioinformatics/btae685](https://doi.org/10.1093/bioinformatics/btae685), CC BY 4.0, unchanged.*
+
+![LiftoffTools gene order dot plot](../figures/external/liftofftools_fig1_grch38_chm13_gene_order_dotplot.jpg)
+
+*Figure. LiftoffTools dot plot of gene order in GRCh38 versus CHM13 after annotation liftover, coloured by sequence identity. From Shumate and Salzberg, LiftoffTools, F1000Research, Fig. 1, [doi:10.12688/f1000research.124059.2](https://doi.org/10.12688/f1000research.124059.2), CC BY 4.0, unchanged.*
+
+![GeMoMa reference species](../figures/external/gemoma2018_fig3_sn_sp_reference_species.jpg)
+
+*Figure. Gene sensitivity and specificity of GeMoMa on D. melanogaster using different or multiple reference species. From Keilwagen et al. 2018, BMC Bioinformatics, Fig. 3, [doi:10.1186/s12859-018-2203-5](https://doi.org/10.1186/s12859-018-2203-5), CC BY 4.0, unchanged.*
+
+![GENESPACE synteny map](../figures/external/genespace2022_fig3_grass_riparian_synteny.jpg)
+
+*Figure. GENESPACE riparian synteny map across eight grass genomes, with the share of maize gene models lacking syntenic orthologs. From Lovell et al. 2022, eLife, Fig. 3, [doi:10.7554/eLife.78526](https://doi.org/10.7554/eLife.78526), CC BY 4.0, unchanged.*
+
+![tRNAscan-SE score distributions](../figures/external/trnascanse2_fig2_score_distributions.jpg)
+
+*Figure. Score distributions of tRNA predictions from tRNAscan-SE 2.0 compared with version 1.3. From Chan et al. 2021, Nucleic Acids Research, Fig. 2, [doi:10.1093/nar/gkab688](https://doi.org/10.1093/nar/gkab688), CC BY 4.0, unchanged.*
+
+![tRNA cloverleaf structure](../figures/external/GSA_10_S08_trna_cloverleaf_openstax.png)
+
+*Figure. The cloverleaf secondary structure of a tRNA charged with an amino acid, and its three-dimensional fold. Image: “Scheme of transfer RNA (tRNA) charged with an amino acid.png” by OpenStax, CC BY 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Scheme_of_transfer_RNA_(tRNA)_charged_with_an_amino_acid.png).*
+
+![Rfam taxonomic distribution](../figures/external/rfam15_fig1_taxonomic_distribution.jpg)
+
+*Figure. Taxonomic distribution of cellular organisms in Rfamseq 15. From Ontiveros-Palacios et al. 2025, Nucleic Acids Research, Fig. 1, [doi:10.1093/nar/gkae1023](https://doi.org/10.1093/nar/gkae1023), CC BY 4.0, unchanged.*
+
+![Types of long non-coding RNA](../figures/external/SCH_GSA_07_lncrna_types.jpg)
+
+*Figure. Types of long non-coding RNA by position: intergenic, intronic, sense, antisense and bidirectional. Image: “Types of long-noncoding.jpg” by Juliane C. R. Fernandes et al., 2019, CC BY 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Types_of_long-noncoding.jpg).*
+
+![microRNA biogenesis](../figures/external/SCH_GFA_01_mirna_biogenesis.png)
+
+*Figure. How microRNAs are made and how they act on target mRNAs. Image: “MiRNA.svg” by Kelvinsong, CC BY 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:MiRNA.svg).*
+
+![DNA to protein or ncRNA](../figures/external/SCH_GSA_08_dna_to_protein_or_ncrna.png)
+
+*Figure. DNA is transcribed to mRNA and translated to protein, or transcribed to a non-coding RNA; both routes give a functional product. Image: “DNA to protein or ncRNA.svg” by Thomas Shafee, CC BY 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:DNA_to_protein_or_ncRNA.svg).*
+
+![Pseudogene formation](../figures/external/GSA_10_S07_pseudogene_formation_ijms2016_fig1.jpg)
+
+*Figure. How processed, duplicated and retrotransposed pseudogenes arise from a functional gene. From Xiao et al. 2016, International Journal of Molecular Sciences, Fig. 1, [doi:10.3390/ijms17121991](https://doi.org/10.3390/ijms17121991), CC BY 4.0, unchanged.*
+
+![Alex Bateman](../figures/external/P_alexbateman_ismb2013.jpg)
+
+*Figure. Alex Bateman, who leads Pfam and Rfam at EMBL-EBI. Image: “Alex Bateman ISMBECCB 2013.jpg” by ismb, CC BY 2.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Alex_Bateman_ISMBECCB_2013.jpg).*
+
+![OMArk on simulated proteomes](../figures/external/omark2024_fig3_simulated_proteomes.jpg)
+
+*Figure. OMArk results on proteomes with simulated incompleteness, erroneous sequences, fragmentation and fusions, compared with BUSCO for completeness. From Nevers et al. 2025, Nature Biotechnology, Fig. 3, [doi:10.1038/s41587-024-02147-w](https://doi.org/10.1038/s41587-024-02147-w), CC BY 4.0, unchanged.*
+
+![Steven Salzberg](../figures/external/P_salzberg_nhgri.jpg)
+
+*Figure. Steven Salzberg, who worked on gene finders and on tools for annotation QC and liftover. Image: “Steven Salzberg.jpg” by Maggie Bartlett, National Human Genome Research Institute, public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Steven_Salzberg.jpg).*
+
+![JBrowse 2 grape versus peach dot plot](../figures/external/jbrowse2_fig3_grape_peach_dotplot.jpg)
+
+*Figure. JBrowse 2 dot plot of a grape versus peach whole-genome alignment, with a zoomed synteny view. From Diesh et al. 2023, Genome Biology, Fig. 3, [doi:10.1186/s13059-023-02914-z](https://doi.org/10.1186/s13059-023-02914-z), CC BY 4.0, unchanged.*
+
+![Ensembl location view](../figures/external/ensembl2025_fig2_hk1_location_view.jpg)
+
+*Figure. Ensembl location view of the human HK1 gene showing MANE Select, MANE Plus Clinical and GENCODE Primary transcripts. From Dyer et al. 2025, Nucleic Acids Research, Fig. 2, [doi:10.1093/nar/gkae1071](https://doi.org/10.1093/nar/gkae1071), CC BY 4.0, unchanged.*
+
+![Apollo genome editor](../figures/external/GSA_12_S03_apollo_genome_editor_pcbi2019_fig1.jpg)
+
+*Figure. The Apollo genome editor: navigation, editing and evidence areas and the information panels. From Dunn et al. 2019, PLoS Computational Biology, Fig. 1, [doi:10.1371/journal.pcbi.1006790](https://doi.org/10.1371/journal.pcbi.1006790), CC BY 4.0, unchanged.*
+
+![Eukaryotic gene structure](../figures/external/SCH_GSA_01_eukaryotic_gene_structure_annotated.png)
+
+*Figure. Parts of a eukaryotic gene: promoter, enhancers, 5' and 3' UTRs, exons, introns, alternative splicing and the protein domains they encode. Image: “Gene structure eukaryote 2 annotated.svg” by Thomas Shafee, CC BY 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Gene_structure_eukaryote_2_annotated.svg).*
+
+![Rfam taxonomic distribution](../figures/external/rfam15_fig1_taxonomic_distribution.jpg)
+
+*Figure. Taxonomic distribution of cellular organisms in Rfamseq 15. From Ontiveros-Palacios et al. 2025, Nucleic Acids Research, Fig. 1, [doi:10.1093/nar/gkae1023](https://doi.org/10.1093/nar/gkae1023), CC BY 4.0, unchanged.*
+
+![Ensembl location view](../figures/external/ensembl2025_fig2_hk1_location_view.jpg)
+
+*Figure. Ensembl location view of the human HK1 gene showing MANE Select, MANE Plus Clinical and GENCODE Primary transcripts. From Dyer et al. 2025, Nucleic Acids Research, Fig. 2, [doi:10.1093/nar/gkae1071](https://doi.org/10.1093/nar/gkae1071), CC BY 4.0, unchanged.*
+
+![Alex Bateman](../figures/external/P_alexbateman_ismb2013.jpg)
+
+*Figure. Alex Bateman, who leads Pfam and Rfam at EMBL-EBI. Image: “Alex Bateman ISMBECCB 2013.jpg” by ismb, CC BY 2.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Alex_Bateman_ISMBECCB_2013.jpg).*
+
+![Genome annotation workflow](../figures/external/GSA_15_S05_genome_annotation_workflow_biology2020_fig1.jpg)
+
+*Figure. Overview of a computational genome annotation workflow, from genome sequence through prediction, visualization, functional annotation and quality control. From Ejigu and Jung 2020, Biology, Fig. 1, [doi:10.3390/biology9090295](https://doi.org/10.3390/biology9090295), CC BY 4.0, unchanged.*
+
+![Eukaryotic gene structure](../figures/external/SCH_GSA_01_eukaryotic_gene_structure_annotated.png)
+
+*Figure. Parts of a eukaryotic gene: promoter, enhancers, 5' and 3' UTRs, exons, introns, alternative splicing and the protein domains they encode. Image: “Gene structure eukaryote 2 annotated.svg” by Thomas Shafee, CC BY 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Gene_structure_eukaryote_2_annotated.svg).*
+
+![Michael Ashburner](../figures/external/P_ashburner_plos.jpg)
+
+*Figure. Michael Ashburner, a founder of the Gene Ontology and an author of the Sequence Ontology. Image: “Plos ashburner.jpg” by PLoS, CC BY 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Plos_ashburner.jpg).*
+
+![Frederick Sanger](../figures/external/P_sanger_nlm.jpg)
+
+*Figure. Frederick Sanger, who developed protein and DNA sequencing. Image: “Frederick Sanger2.jpg” by Unknown author, U.S. National Library of Medicine, public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Frederick_Sanger2.jpg).*
+
+![Christiane Nüsslein-Volhard](../figures/external/P_nussleinvolhard_2018.jpg)
+
+*Figure. Christiane Nüsslein-Volhard, whose genetic screens in a model organism shaped how genes are studied. Image: “Presidential Lecture Series2- Dr. Christiane Nüsslein-Volhard (44327292594).jpg” by OIST, CC BY 2.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Presidential_Lecture_Series2-_Dr._Christiane_Nüsslein-Volhard_(44327292594).jpg).*
+
+![Chimeric mis-annotation example](../figures/external/GSA_16_S01_chimeric_misannotation_example_bmcgenomics2025_fig4.jpg)
+
+*Figure. A chimeric mis-annotation: RefSeq merges two genes into one model, while Helixer predicts them as two genes; RNA-seq coverage and predicted structures are shown. From Bachler et al. 2025, BMC Genomics, Fig. 4, [doi:10.1186/s12864-025-11765-w](https://doi.org/10.1186/s12864-025-11765-w), CC BY 4.0, unchanged.*
+
 
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|
@@ -688,6 +945,10 @@ These come from the README section Data needed alongside the genome and from `do
 - High BUSCO duplication can be real haplotypes (S9); do not purge haplotypes only to lower it.
 - If gene counts collapse after TSEBRA, run the A5d mono-exonic to multi-exonic ratio check before accepting the merge.
 
+![Read-through chimeric RNA](../figures/external/SCH_GSA_06_readthrough_chimeric_rna.png)
+
+*Figure. RNA polymerase reads through the end of one gene into the next, producing a chimeric read-through transcript. Image: “Read-through chimeric RNA formation.svg” by KaterynaVa, CC0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Read-through_chimeric_RNA_formation.svg).*
+
 ## 19.2 Pitfalls from the literature
 
 - **Chimeric genes.** Adjacent genes fused into one model are common in plant annotations and persist because later work copies them; machine-learning predictors such as Helixer helped to find them ([doi:10.1186/s12864-025-11765-w](https://doi.org/10.1186/s12864-025-11765-w)).
@@ -696,6 +957,14 @@ These come from the README section Data needed alongside the genome and from `do
 - **Small RNA calls.** Many plant miRNA annotations are questionable because siRNAs were called miRNAs; updated criteria require replication and small RNA sequencing ([doi:10.1105/tpc.17.00851](https://doi.org/10.1105/tpc.17.00851)).
 - **Downstream effects.** Different annotation sources give markedly different orthology results ([doi:10.1093/bioinformatics/btaf365](https://doi.org/10.1093/bioinformatics/btaf365)), so record the annotation source and version in METHODS.
 - **Duplicated haplotigs.** Heterozygous regions can be assembled twice, which breaks contiguity and confuses annotation ([doi:10.1093/bioinformatics/btaa025](https://doi.org/10.1093/bioinformatics/btaa025)); check this in assembly QC, not by deleting genes.
+
+![Chimeric mis-annotation distribution](../figures/external/chimeric2025_fig1_distribution.png)
+
+*Figure. Distribution of chimeric mis-annotated genes in RefSeq reference annotations, grouped into invertebrates, plants and vertebrates. From Bachler et al. 2025, BMC Genomics, Fig. 1, [doi:10.1186/s12864-025-11765-w](https://doi.org/10.1186/s12864-025-11765-w), CC BY 4.0, unchanged.*
+
+![OMArk on simulated proteomes](../figures/external/omark2024_fig3_simulated_proteomes.jpg)
+
+*Figure. OMArk results on proteomes with simulated incompleteness, erroneous sequences, fragmentation and fusions, compared with BUSCO for completeness. From Nevers et al. 2025, Nature Biotechnology, Fig. 3, [doi:10.1038/s41587-024-02147-w](https://doi.org/10.1038/s41587-024-02147-w), CC BY 4.0, unchanged.*
 
 ## 19.3 A quality-control checklist
 
@@ -720,6 +989,10 @@ This chapter walks through the teaching plan in [`examples/plant_sim/01_vitis_s1
 
 The answers say: RNA and proteins are available, there is no close curated reference, no deep Iso-Seq, no GPU comparison and no EVM stack, and the project cares about tandem disease-gene windows. The flow tool therefore picks S1 as the primary draft, adds overlay S7 for tandem and disease windows, and targets grade L1. This matches Chapter 18: BRAKER with RNA and proteins is the default when no close reference exists ([doi:10.1101/gr.278090.123](https://doi.org/10.1101/gr.278090.123)).
 
+![Grapevine](../figures/external/P_vitis_airen_vine.jpg)
+
+*Figure. A grapevine (Vitis vinifera ‘Airén’), the example species of this book. Image: “Airén vine.jpg” by BodegasAmbite, public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Airén_vine.jpg).*
+
 ## 20.2 The stages
 
 | No. | Stage | Tools | What to record | Why |
@@ -736,6 +1009,10 @@ The answers say: RNA and proteins are available, there is no close curated refer
 | 10 to 12 | S7 overlay | families.tsv, `pipeline/02_priority_loci.py --families`, GSAman | Priority table; curated windows | Tandem NLR and QTL windows need manual curation ([doi:10.1016/j.xinn.2026.101471](https://doi.org/10.1016/j.xinn.2026.101471)) |
 | 13 | Release | gffread validation, release folder, METHODS | Release tag and QC snapshot | Gates in `docs/EVALUATION.md` |
 | 14 | A6 hand-off | gene-function-annotation, frame F1 | RELEASE_TAG and proteins | Function labels are added in the sibling repository |
+
+![FLAIR transcript categories](../figures/external/flair2019_fig6_transcript_structural_categories.jpg)
+
+*Figure. Structural categories, exon counts and lengths of transcripts identified by FLAIR from Nanopore data, compared with StringTie on Illumina data. From Soneson et al. 2019, Nature Communications, Fig. 6, [doi:10.1038/s41467-019-11272-z](https://doi.org/10.1038/s41467-019-11272-z), CC BY 4.0, unchanged.*
 
 ## 20.3 What to take away
 
@@ -763,3 +1040,7 @@ The answers say: RNA and proteins are available, there is no close curated refer
 | Sequence Ontology (SO) | Controlled vocabulary for the parts of a genomic annotation. | [doi:10.1186/gb-2005-6-5-r44](https://doi.org/10.1186/gb-2005-6-5-r44) |
 | TE | Transposable element; assemblies of large plant genomes now span TEs, which make up much of their repeats. | [doi:10.1186/s13059-019-1905-y](https://doi.org/10.1186/s13059-019-1905-y) |
 | UTR | Untranslated region at the 5 prime or 3 prime end of an mRNA. | [doi:10.1186/gb-2005-6-5-r44](https://doi.org/10.1186/gb-2005-6-5-r44) |
+
+![Eukaryotic gene structure](../figures/external/SCH_GSA_01_eukaryotic_gene_structure_annotated.png)
+
+*Figure. Parts of a eukaryotic gene: promoter, enhancers, 5' and 3' UTRs, exons, introns, alternative splicing and the protein domains they encode. Image: “Gene structure eukaryote 2 annotated.svg” by Thomas Shafee, CC BY 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Gene_structure_eukaryote_2_annotated.svg).*

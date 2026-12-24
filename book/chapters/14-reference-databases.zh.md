@@ -11,6 +11,18 @@
 - *比较用基因集*（互补）：Phytozome、Ensembl Plants (Ensembl Genomes 2022)、PLAZA 5.0、NCBI RefSeq、Araport11、PN40024 reference annotation (PN_T2T / v5)。用于同近缘物种及葡萄参考基因组对比基因数量与结构。
 - *ncRNA 参考*（互补）：Rfam 15、RNAcentral。Infernal 搜索使用 Rfam 模型；命中结果的命名使用 RNAcentral。
 
+![Rfam taxonomic distribution](../../figures/external/rfam15_fig1_taxonomic_distribution.jpg)
+
+*图：Rfam 15 序列库中细胞生物的分类分布。引自 Ontiveros-Palacios et al. 2025，《Nucleic Acids Research》，图 1，[doi:10.1093/nar/gkae1023](https://doi.org/10.1093/nar/gkae1023)，CC BY 4.0，未作修改。*
+
+![Ensembl location view](../../figures/external/ensembl2025_fig2_hk1_location_view.jpg)
+
+*图：Ensembl 人类 HK1 基因的位置视图，标出 MANE Select、MANE Plus Clinical 和 GENCODE Primary 转录本。引自 Dyer et al. 2025，《Nucleic Acids Research》，图 2，[doi:10.1093/nar/gkae1071](https://doi.org/10.1093/nar/gkae1071)，CC BY 4.0，未作修改。*
+
+![Alex Bateman](../../figures/external/P_alexbateman_ismb2013.jpg)
+
+*图：亚历克斯·贝特曼（Alex Bateman），EMBL-EBI 的 Pfam 和 Rfam 负责人。图片：[Alex Bateman ISMBECCB 2013.jpg](https://commons.wikimedia.org/wiki/File:Alex_Bateman_ISMBECCB_2013.jpg)，ismb，CC BY 2.0，来自 Wikimedia Commons。*
+
 
 | 工具 | 角色 | 用途 / 何时用 | 原始论文 | 实验室（通讯作者，机构） | 权威度（档位 · 被引） | 评价（出处） |
 |---|---|---|---|---|---|---|

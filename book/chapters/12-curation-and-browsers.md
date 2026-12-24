@@ -10,6 +10,18 @@ Evidence packs, browsers and editors used in last-mile curation (LM03–LM04).
 - *Collaborative web curation* (complementary): Apollo 3, JBrowse 2. Apollo 3 runs as a plugin on JBrowse 2; use the two together for team curation.
 - *Desktop and manual curators* (alternatives): IGV, Artemis / ACT, GSAman, TBtools-II. Use for local inspection of a few loci; GSAman handles LM04 edits.
 
+![JBrowse 2 grape versus peach dot plot](../../figures/external/jbrowse2_fig3_grape_peach_dotplot.jpg)
+
+*Figure. JBrowse 2 dot plot of a grape versus peach whole-genome alignment, with a zoomed synteny view. From Diesh et al. 2023, Genome Biology, Fig. 3, [doi:10.1186/s13059-023-02914-z](https://doi.org/10.1186/s13059-023-02914-z), CC BY 4.0, unchanged.*
+
+![Ensembl location view](../../figures/external/ensembl2025_fig2_hk1_location_view.jpg)
+
+*Figure. Ensembl location view of the human HK1 gene showing MANE Select, MANE Plus Clinical and GENCODE Primary transcripts. From Dyer et al. 2025, Nucleic Acids Research, Fig. 2, [doi:10.1093/nar/gkae1071](https://doi.org/10.1093/nar/gkae1071), CC BY 4.0, unchanged.*
+
+![Apollo genome editor](../../figures/external/GSA_12_S03_apollo_genome_editor_pcbi2019_fig1.jpg)
+
+*Figure. The Apollo genome editor: navigation, editing and evidence areas and the information panels. From Dunn et al. 2019, PLoS Computational Biology, Fig. 1, [doi:10.1371/journal.pcbi.1006790](https://doi.org/10.1371/journal.pcbi.1006790), CC BY 4.0, unchanged.*
+
 
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|

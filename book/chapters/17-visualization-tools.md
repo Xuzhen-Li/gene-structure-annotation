@@ -16,6 +16,12 @@ Tools for looking at gene models and for figures. Rows marked general-purpose ar
 | [Artemis / ACT](https://github.com/sanger-pathogens/Artemis) | alternative, general-purpose | Genome browser/annotation editor and comparison tool. (see section 11) | [Bioinformatics 2011](https://doi.org/10.1093/bioinformatics/btr703) | Tim J. Carver (Wellcome Sanger Institute) | standard · 1410 | Paper: “We present Artemis as a tool for integrated visualization and computational analysis of different types of HTS datasets in the context of a reference genome and its corresponding annotation.”; GitHub last push 2025-12 |
 
 <a id="viz-2"></a>
+
+![Apollo genome editor](../../figures/external/GSA_12_S03_apollo_genome_editor_pcbi2019_fig1.jpg)
+
+*Figure. The Apollo genome editor: navigation, editing and evidence areas and the information panels. From Dunn et al. 2019, PLoS Computational Biology, Fig. 1, [doi:10.1371/journal.pcbi.1006790](https://doi.org/10.1371/journal.pcbi.1006790), CC BY 4.0, unchanged.*
+
+
 ## Gene-structure and isoform diagrams
 
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
@@ -28,6 +34,20 @@ Tools for looking at gene models and for figures. Rows marked general-purpose ar
 | [TBtools-II](https://github.com/CJ-Chen/TBtools-II) | alternative, general-purpose | Plant-focused desktop toolkit for GFF viewing, sequence extraction and gene-structure plotting; convenient for quick checks on a few loci. (see section 11) | [Molecular Plant 2023](https://doi.org/10.1016/j.molp.2023.09.010) | Chengjie Chen (South China Agricultural University) +1 | standard · 4462 | GitHub last push 2026-10 |
 
 <a id="viz-3"></a>
+
+![ggsashimi versus IGV](../../figures/external/ggsashimi2018_fig1_vs_igv.jpg)
+
+*Figure. Sashimi plots from ggsashimi and IGV for 12 ENCODE samples in three cell-type groups. From Garrido-Martín et al. 2018, PLoS Computational Biology, Fig. 1, [doi:10.1371/journal.pcbi.1006360](https://doi.org/10.1371/journal.pcbi.1006360), CC BY 4.0, unchanged.*
+
+![ggtranscript isoform plot](../../figures/external/GSA_17_S04_ggtranscript_isoform_visualization_bioinf2022_fig1.jpg)
+
+*Figure. Transcript isoform structures drawn with ggtranscript. From Gustavsson et al. 2022, Bioinformatics, Fig. 1, [doi:10.1093/bioinformatics/btac409](https://doi.org/10.1093/bioinformatics/btac409), CC BY 4.0, unchanged.*
+
+![Alternative splicing isoforms](../../figures/external/SCH_GSA_04_alternative_splicing_isoforms.png)
+
+*Figure. Alternative splicing joins exons in different ways and so produces different isoforms and proteins from one gene. Image: “Alternative splicing.png” by Conidiobolus, CC0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Alternative_splicing.png).*
+
+
 ## Track and chromosome plots
 
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
@@ -46,3 +66,7 @@ Tools for looking at gene models and for figures. Rows marked general-purpose ar
 | [JCVI (MCscan)](https://github.com/tanghaibao/jcvi) | alternative, general-purpose | Python toolkit for synteny, macro/micro-synteny plots and dot plots between annotated genomes. | [iMeta 2024](https://doi.org/10.1002/imt2.211) | Haibao Tang (Fujian Agriculture and Forestry University) +1 | standard · 576 | GitHub last push 2026-11 |
 | [D-GENIES](https://github.com/genotoul-bioinfo/dgenies) | alternative, general-purpose | Interactive dot plots of whole-genome alignments. | [PeerJ 2018](https://doi.org/10.7717/peerj.4958) | Christophe Klopp (Institut National de Recherche pour l'Agriculture, l'Alimentation et l'Environnement) | standard · 892 | GitHub last push 2026-09 |
 | [GENESPACE](https://github.com/jtlovell/GENESPACE) | alternative | Synteny-constrained orthology across genomes; finds missing/extra genes in syntenic context. (see section 7) | [eLife 2022](https://doi.org/10.7554/eLife.78526) | John T. Lovell (Lawrence Berkeley National Laboratory) | established · 439 | Paper: “Here, we present GENESPACE, which addresses these challenges by integrating conserved gene order and orthology to define the expected physical position of all genes across multiple genomes.”; GitHub last push 2025-01 |
+
+![JBrowse 2 grape versus peach dot plot](../../figures/external/jbrowse2_fig3_grape_peach_dotplot.jpg)
+
+*Figure. JBrowse 2 dot plot of a grape versus peach whole-genome alignment, with a zoomed synteny view. From Diesh et al. 2023, Genome Biology, Fig. 3, [doi:10.1186/s13059-023-02914-z](https://doi.org/10.1186/s13059-023-02914-z), CC BY 4.0, unchanged.*

@@ -10,6 +10,26 @@
 - *格式与命名*（互补）：Sequence Ontology、GFF3 specification、The grapevine gene nomenclature system。每次发布均须遵循的规范。
 - *指南与基准*（互补）：A beginner's guide to eukaryotic genome annotation、Ten steps to get started in genome assembly and annotation、Twelve quick steps for genome assembly and annotation、Tips for improving genome annotation quality、Welcome to the big leaves (plant annotation best practice)、Ab initio gene predictor benchmark、LRGASP benchmark、EBP annotation standards report、Plant microRNA annotation criteria。建议先读植物最佳实践论文；各基准测试则指出了不同工具的常见失效场景。
 
+![Genome annotation workflow](../../figures/external/GSA_15_S05_genome_annotation_workflow_biology2020_fig1.jpg)
+
+*图：计算基因组注释流程总览：从基因组序列到预测、可视化、功能注释和质控。引自 Ejigu 和 Jung 2020，《Biology》，图 1，[doi:10.3390/biology9090295](https://doi.org/10.3390/biology9090295)，CC BY 4.0，未作修改。*
+
+![Eukaryotic gene structure](../../figures/external/SCH_GSA_01_eukaryotic_gene_structure_annotated.png)
+
+*图：真核基因的组成部分：启动子、增强子、5' 和 3' UTR、外显子、内含子、可变剪接，以及它们编码的蛋白结构域。图片：[Gene structure eukaryote 2 annotated.svg](https://commons.wikimedia.org/wiki/File:Gene_structure_eukaryote_2_annotated.svg)，Thomas Shafee，CC BY 4.0，来自 Wikimedia Commons。*
+
+![Michael Ashburner](../../figures/external/P_ashburner_plos.jpg)
+
+*图：迈克尔·阿什伯纳（Michael Ashburner），基因本体（GO）的奠基人之一，也是序列本体（Sequence Ontology）论文的作者。图片：[Plos ashburner.jpg](https://commons.wikimedia.org/wiki/File:Plos_ashburner.jpg)，PLoS，CC BY 3.0，来自 Wikimedia Commons。*
+
+![Frederick Sanger](../../figures/external/P_sanger_nlm.jpg)
+
+*图：弗雷德里克·桑格（Frederick Sanger），蛋白质和 DNA 测序方法的开创者。图片：[Frederick Sanger2.jpg](https://commons.wikimedia.org/wiki/File:Frederick_Sanger2.jpg)，Unknown author, U.S. National Library of Medicine，公有领域，来自 Wikimedia Commons。*
+
+![Christiane Nüsslein-Volhard](../../figures/external/P_nussleinvolhard_2018.jpg)
+
+*图：克里斯蒂安娜·纽斯林-沃尔哈德（Christiane Nüsslein-Volhard），她在模式生物中的遗传筛选影响了基因研究的方式。图片：[Presidential Lecture Series2- Dr. Christiane Nüsslein-Volhard (44327292594).jpg](https://commons.wikimedia.org/wiki/File:Presidential_Lecture_Series2-_Dr._Christiane_Nüsslein-Volhard_(44327292594).jpg)，OIST，CC BY 2.0，来自 Wikimedia Commons。*
+
 
 | 工具 | 角色 | 用途 / 何时用 | 原始论文 | 实验室（通讯作者，机构） | 权威度（档位 · 被引） | 评价（出处） |
 |---|---|---|---|---|---|---|

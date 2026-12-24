@@ -21,6 +21,39 @@
 
 *IsoQuant 在真实长读长 RNA 数据上的表现（图 2）。原图尺寸较扁（719×189）。 Prjibelski 等 2023，《Nature Biotechnology》图 2，doi:10.1038/s41587-022-01565-y，PMC10344776，CC BY。*
 
+![SQANTI3 structural categories](../../figures/external/sqanti3_2024_fig1_structural_categories.png)
+
+*图：SQANTI3 概览：流程、主要结构类别 FSM、ISM、NIC、NNC 及其子类别，以及质控用到的其他证据。引自 Pardo-Palacios et al. 2024，《Nature Methods》，图 1，[doi:10.1038/s41592-024-02229-2](https://doi.org/10.1038/s41592-024-02229-2)，CC BY 4.0，未作修改。*
+
+![Long-read annotation SQANTI3 categories](../../figures/external/longread_annot2025_fig2_sqanti_categories.jpg)
+
+*图：长读长数据用于证据驱动注释：SQANTI3 结构类别分布、冗余度，以及不同证据训练出的基因预测准确度。引自 Paniagua et al. 2025，《Genome Research》，图 2，[doi:10.1101/gr.279864.124](https://doi.org/10.1101/gr.279864.124)，CC BY 4.0，未作修改。*
+
+![Annotation performance versus reads](../../figures/external/longread_annot2025_fig3_performance_vs_reads.jpg)
+
+*图：基因预测性能随 PacBio 读数抽样比例的变化，比较从头预测、基于证据和证据驱动三种策略。引自 Paniagua et al. 2025，《Genome Research》，图 3，[doi:10.1101/gr.279864.124](https://doi.org/10.1101/gr.279864.124)，CC BY 4.0，未作修改。*
+
+![FLAIR transcript categories](../../figures/external/flair2019_fig6_transcript_structural_categories.jpg)
+
+*图：FLAIR 从 Nanopore 数据识别的转录本的结构类别、外显子数和长度，并与 Illumina 数据的 StringTie 结果比较。引自 Soneson et al. 2019，《Nature Communications》，图 6，[doi:10.1038/s41467-019-11272-z](https://doi.org/10.1038/s41467-019-11272-z)，CC BY 4.0，未作修改。*
+
+![ggsashimi versus IGV](../../figures/external/ggsashimi2018_fig1_vs_igv.jpg)
+
+*图：ggsashimi 与 IGV 画出的 sashimi 图，12 个 ENCODE 样本分为三种细胞类型。引自 Garrido-Martín et al. 2018，《PLoS Computational Biology》，图 1，[doi:10.1371/journal.pcbi.1006360](https://doi.org/10.1371/journal.pcbi.1006360)，CC BY 4.0，未作修改。*
+
+![Alternative splicing isoforms](../../figures/external/SCH_GSA_04_alternative_splicing_isoforms.png)
+
+*图：可变剪接以不同方式连接外显子，使同一个基因产生不同的异构体和蛋白。图片：[Alternative splicing.png](https://commons.wikimedia.org/wiki/File:Alternative_splicing.png)，Conidiobolus，CC0，来自 Wikimedia Commons。*
+
+![Splicing from DNA to protein](../../figures/external/SCH_GSA_05_alternative_splicing_dna_mrna_protein_converted.png)
+
+*图：从 DNA 到前体 mRNA，剪接后成为成熟 mRNA，再翻译成蛋白。图片：[DNA alternative splicing.gif](https://commons.wikimedia.org/wiki/File:DNA_alternative_splicing.gif)，National Human Genome Research Institute，公有领域，来自 Wikimedia Commons。*
+
+![Splice sites and spliceosomes](../../figures/external/GSA_04_S11_splice_sites_major_minor_spliceosome.jpg)
+
+*图：剪接位点序列（5' 剪接位点、分支位点、3' 剪接位点），以及主流（U2）和次要（U12）剪接体如何识别它们。图片：[Minor spliceosome.jpg](https://commons.wikimedia.org/wiki/File:Minor_spliceosome.jpg)，Sangak，公有领域，来自 Wikimedia Commons。*
+
+
 | 工具 | 角色 | 用途 / 何时用 | 原始论文 | 实验室（通讯作者，机构） | 权威度（档位 · 被引） | 评价（出处） |
 |---|---|---|---|---|---|---|
 | [HISAT2](https://github.com/DaehwanKimLab/hisat2) | 默认路线（HISAT2 或 STAR） | 面向短读长 RNA-seq 的剪接比对工具（基于图索引）。 | [Nature Biotechnology 2019](https://doi.org/10.1038/s41587-019-0201-4) | Daehwan Kim (The University of Texas Southwestern Medical Center) | 标准 · 17059 次 | GitHub 最后提交 2026-07 |

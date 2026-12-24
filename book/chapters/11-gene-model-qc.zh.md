@@ -27,6 +27,15 @@
 
 *PSAURON 在 TAIR10 CDS 上的打分分布（图 5）。 Sommer、Zimin 与 Salzberg 2025，《NAR Genomics and Bioinformatics》图 5，doi:10.1093/nargab/lqae189，PMC11704789，CC BY。*
 
+![OMArk on simulated proteomes](../../figures/external/omark2024_fig3_simulated_proteomes.jpg)
+
+*图：在模拟了不完整、错误序列、片段化和融合的蛋白组上，OMArk 的评估结果，完整度部分与 BUSCO 对照。引自 Nevers et al. 2025，《Nature Biotechnology》，图 3，[doi:10.1038/s41587-024-02147-w](https://doi.org/10.1038/s41587-024-02147-w)，CC BY 4.0，未作修改。*
+
+![Steven Salzberg](../../figures/external/P_salzberg_nhgri.jpg)
+
+*图：史蒂文·萨尔茨伯格（Steven Salzberg），基因预测以及注释质控和注释转移工具的研究者。图片：[Steven Salzberg.jpg](https://commons.wikimedia.org/wiki/File:Steven_Salzberg.jpg)，Maggie Bartlett, National Human Genome Research Institute，公有领域，来自 Wikimedia Commons。*
+
+
 | 工具 | 角色 | 用途 / 何时用 | 原始论文 | 实验室（通讯作者，机构） | 权威度（档位 · 被引） | 评价（出处） |
 |---|---|---|---|---|---|---|
 | [gffread / gffcompare](https://github.com/gpertea/gffread) | 备选 | 从 GFF 提取 CDS 或蛋白序列（gffread），并在碱基、外显子与位点水平比对两套注释（gffcompare）。 | [F1000Research 2020](https://doi.org/10.12688/f1000research.23297.2) | Mihaela Pertea (Johns Hopkins University) | 标准 · 2151 次 | GitHub 最后提交 2026-11 |
