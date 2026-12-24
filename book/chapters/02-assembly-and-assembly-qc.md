@@ -16,6 +16,11 @@ Tools that decide whether an assembly is ready to annotate, or that produce the 
 
 *compleasm compared with BUSCO on the same assemblies (Fig. 1). Huang and Li 2023, Bioinformatics, Fig. 1, doi:10.1093/bioinformatics/btad595, PMC10558035, CC BY.*
 
+![Gene Myers](../../figures/external/P_genemyers_ismb2014.jpg)
+
+*Figure. Gene Myers, who worked on sequence alignment and genome assembly algorithms. Image: “Gene Myers ISMB 2014.jpg” by ismb, CC BY 2.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Gene_Myers_ISMB_2014.jpg).*
+
+
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|
 | [hifiasm](https://github.com/chhylp123/hifiasm) | default (HiFi) | Haplotype-resolved de novo assembler for PacBio HiFi reads (trio, Hi-C or ultra-long phasing modes). | [Nature Methods 2021](https://doi.org/10.1038/s41592-020-01056-5) | Heng Li (Harvard University) | standard · 6724 | GitHub last push 2026-05 |

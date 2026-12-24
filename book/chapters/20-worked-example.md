@@ -6,6 +6,10 @@ This chapter walks through the teaching plan in [`examples/plant_sim/01_vitis_s1
 
 The answers say: RNA and proteins are available, there is no close curated reference, no deep Iso-Seq, no GPU comparison and no EVM stack, and the project cares about tandem disease-gene windows. The flow tool therefore picks S1 as the primary draft, adds overlay S7 for tandem and disease windows, and targets grade L1. This matches Chapter 18: BRAKER with RNA and proteins is the default when no close reference exists ([doi:10.1101/gr.278090.123](https://doi.org/10.1101/gr.278090.123)).
 
+![Grapevine](../../figures/external/P_vitis_airen_vine.jpg)
+
+*Figure. A grapevine (Vitis vinifera ‘Airén’), the example species of this book. Image: “Airén vine.jpg” by BodegasAmbite, public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Airén_vine.jpg).*
+
 ## 20.2 The stages
 
 | No. | Stage | Tools | What to record | Why |
@@ -22,6 +26,10 @@ The answers say: RNA and proteins are available, there is no close curated refer
 | 10 to 12 | S7 overlay | families.tsv, `pipeline/02_priority_loci.py --families`, GSAman | Priority table; curated windows | Tandem NLR and QTL windows need manual curation ([doi:10.1016/j.xinn.2026.101471](https://doi.org/10.1016/j.xinn.2026.101471)) |
 | 13 | Release | gffread validation, release folder, METHODS | Release tag and QC snapshot | Gates in `docs/EVALUATION.md` |
 | 14 | A6 hand-off | gene-function-annotation, frame F1 | RELEASE_TAG and proteins | Function labels are added in the sibling repository |
+
+![FLAIR transcript categories](../../figures/external/flair2019_fig6_transcript_structural_categories.jpg)
+
+*Figure. Structural categories, exon counts and lengths of transcripts identified by FLAIR from Nanopore data, compared with StringTie on Illumina data. From Soneson et al. 2019, Nature Communications, Fig. 6, [doi:10.1038/s41467-019-11272-z](https://doi.org/10.1038/s41467-019-11272-z), CC BY 4.0, unchanged.*
 
 ## 20.3 What to take away
 

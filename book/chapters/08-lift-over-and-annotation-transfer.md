@@ -11,6 +11,18 @@ Transfer of a close, curated annotation onto a new assembly (A2b / S11 / S4).
 - *Homology-based prediction* (alternatives): GeMoMa, TOGA2. GeMoMa predicts new models from reference proteins and intron positions; TOGA2 projects genes through whole-genome alignment chains and infers orthology. Both suit more distant references than a coordinate lift.
 - *Check and polish after transfer* (complementary): LiftoffTools, GENESPACE, SynGAP. LiftoffTools reports changed genes and GENESPACE shows synteny gaps (checks); SynGAP then fixes missing or split models.
 
+![LiftoffTools gene order dot plot](../../figures/external/liftofftools_fig1_grch38_chm13_gene_order_dotplot.jpg)
+
+*Figure. LiftoffTools dot plot of gene order in GRCh38 versus CHM13 after annotation liftover, coloured by sequence identity. From Shumate and Salzberg, LiftoffTools, F1000Research, Fig. 1, [doi:10.12688/f1000research.124059.2](https://doi.org/10.12688/f1000research.124059.2), CC BY 4.0, unchanged.*
+
+![GeMoMa reference species](../../figures/external/gemoma2018_fig3_sn_sp_reference_species.jpg)
+
+*Figure. Gene sensitivity and specificity of GeMoMa on D. melanogaster using different or multiple reference species. From Keilwagen et al. 2018, BMC Bioinformatics, Fig. 3, [doi:10.1186/s12859-018-2203-5](https://doi.org/10.1186/s12859-018-2203-5), CC BY 4.0, unchanged.*
+
+![GENESPACE synteny map](../../figures/external/genespace2022_fig3_grass_riparian_synteny.jpg)
+
+*Figure. GENESPACE riparian synteny map across eight grass genomes, with the share of maize gene models lacking syntenic orthologs. From Lovell et al. 2022, eLife, Fig. 3, [doi:10.7554/eLife.78526](https://doi.org/10.7554/eLife.78526), CC BY 4.0, unchanged.*
+
 
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|

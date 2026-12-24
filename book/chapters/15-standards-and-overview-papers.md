@@ -10,6 +10,26 @@ Standards, formats and overview papers. Not a data recipe.
 - *Formats and naming* (complementary): Sequence Ontology, GFF3 specification, The grapevine gene nomenclature system. Rules that every release must follow.
 - *Guides and benchmarks* (complementary): A beginner's guide to eukaryotic genome annotation, Ten steps to get started in genome assembly and annotation, Twelve quick steps for genome assembly and annotation, Tips for improving genome annotation quality, Welcome to the big leaves (plant annotation best practice), Ab initio gene predictor benchmark, LRGASP benchmark, EBP annotation standards report, Plant microRNA annotation criteria. Read the plant best-practice paper first; the benchmarks show where each tool fails.
 
+![Genome annotation workflow](../../figures/external/GSA_15_S05_genome_annotation_workflow_biology2020_fig1.jpg)
+
+*Figure. Overview of a computational genome annotation workflow, from genome sequence through prediction, visualization, functional annotation and quality control. From Ejigu and Jung 2020, Biology, Fig. 1, [doi:10.3390/biology9090295](https://doi.org/10.3390/biology9090295), CC BY 4.0, unchanged.*
+
+![Eukaryotic gene structure](../../figures/external/SCH_GSA_01_eukaryotic_gene_structure_annotated.png)
+
+*Figure. Parts of a eukaryotic gene: promoter, enhancers, 5' and 3' UTRs, exons, introns, alternative splicing and the protein domains they encode. Image: “Gene structure eukaryote 2 annotated.svg” by Thomas Shafee, CC BY 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Gene_structure_eukaryote_2_annotated.svg).*
+
+![Michael Ashburner](../../figures/external/P_ashburner_plos.jpg)
+
+*Figure. Michael Ashburner, a founder of the Gene Ontology and an author of the Sequence Ontology. Image: “Plos ashburner.jpg” by PLoS, CC BY 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Plos_ashburner.jpg).*
+
+![Frederick Sanger](../../figures/external/P_sanger_nlm.jpg)
+
+*Figure. Frederick Sanger, who developed protein and DNA sequencing. Image: “Frederick Sanger2.jpg” by Unknown author, U.S. National Library of Medicine, public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Frederick_Sanger2.jpg).*
+
+![Christiane Nüsslein-Volhard](../../figures/external/P_nussleinvolhard_2018.jpg)
+
+*Figure. Christiane Nüsslein-Volhard, whose genetic screens in a model organism shaped how genes are studied. Image: “Presidential Lecture Series2- Dr. Christiane Nüsslein-Volhard (44327292594).jpg” by OIST, CC BY 2.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Presidential_Lecture_Series2-_Dr._Christiane_Nüsslein-Volhard_(44327292594).jpg).*
+
 
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|

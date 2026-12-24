@@ -6,6 +6,10 @@
 
 回答是：有 RNA 和蛋白，没有近缘人工注释，没有深度 Iso-Seq，不做 GPU 对比，也不用 EVM 组合，项目关注串联抗病基因窗口。于是流程工具选 S1 为主草稿，加上 S7 叠加层处理串联和抗病窗口，目标等级 L1。这与第 18 章一致：没有近缘参考时，用 RNA 加蛋白的 BRAKER 是默认（[doi:10.1101/gr.278090.123](https://doi.org/10.1101/gr.278090.123)）。
 
+![Grapevine](../../figures/external/P_vitis_airen_vine.jpg)
+
+*图：葡萄（Vitis vinifera ‘Airén’）植株，本书的教学实例物种。图片：[Airén vine.jpg](https://commons.wikimedia.org/wiki/File:Airén_vine.jpg)，BodegasAmbite，公有领域，来自 Wikimedia Commons。*
+
 ## 20.2 各阶段
 
 | 序号 | 阶段 | 工具 | 要记录什么 | 为什么 |
@@ -22,6 +26,10 @@
 | 10 至 12 | S7 叠加层 | families.tsv、`pipeline/02_priority_loci.py --families`、GSAman | 优先级表；人工校对窗口 | 串联 NLR 和 QTL 窗口需要人工校对（[doi:10.1016/j.xinn.2026.101471](https://doi.org/10.1016/j.xinn.2026.101471)） |
 | 13 | 发布 | gffread 校验、发布目录、METHODS | 发布标签和质控快照 | 门槛见 `docs/EVALUATION.md` |
 | 14 | A6 交接 | gene-function-annotation，F1 框架 | RELEASE_TAG 和蛋白 | 功能标签在姊妹仓库中添加 |
+
+![FLAIR transcript categories](../../figures/external/flair2019_fig6_transcript_structural_categories.jpg)
+
+*图：FLAIR 从 Nanopore 数据识别的转录本的结构类别、外显子数和长度，并与 Illumina 数据的 StringTie 结果比较。引自 Soneson et al. 2019，《Nature Communications》，图 6，[doi:10.1038/s41467-019-11272-z](https://doi.org/10.1038/s41467-019-11272-z)，CC BY 4.0，未作修改。*
 
 ## 20.3 要点
 

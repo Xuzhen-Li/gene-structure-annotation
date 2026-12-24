@@ -11,6 +11,18 @@ Reference genomes and annotations used as evidence or as a close GFF.
 - *Comparison gene sets* (complementary): Phytozome, Ensembl Plants (Ensembl Genomes 2022), PLAZA 5.0, NCBI RefSeq, Araport11, PN40024 reference annotation (PN_T2T / v5). Compare gene counts and structures against related species and the grape reference.
 - *ncRNA references* (complementary): Rfam 15, RNAcentral. Use Rfam models with Infernal, and RNAcentral to assign names to hits.
 
+![Rfam taxonomic distribution](../../figures/external/rfam15_fig1_taxonomic_distribution.jpg)
+
+*Figure. Taxonomic distribution of cellular organisms in Rfamseq 15. From Ontiveros-Palacios et al. 2025, Nucleic Acids Research, Fig. 1, [doi:10.1093/nar/gkae1023](https://doi.org/10.1093/nar/gkae1023), CC BY 4.0, unchanged.*
+
+![Ensembl location view](../../figures/external/ensembl2025_fig2_hk1_location_view.jpg)
+
+*Figure. Ensembl location view of the human HK1 gene showing MANE Select, MANE Plus Clinical and GENCODE Primary transcripts. From Dyer et al. 2025, Nucleic Acids Research, Fig. 2, [doi:10.1093/nar/gkae1071](https://doi.org/10.1093/nar/gkae1071), CC BY 4.0, unchanged.*
+
+![Alex Bateman](../../figures/external/P_alexbateman_ismb2013.jpg)
+
+*Figure. Alex Bateman, who leads Pfam and Rfam at EMBL-EBI. Image: “Alex Bateman ISMBECCB 2013.jpg” by ismb, CC BY 2.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Alex_Bateman_ISMBECCB_2013.jpg).*
+
 
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|

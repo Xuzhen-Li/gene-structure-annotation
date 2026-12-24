@@ -11,6 +11,14 @@ Masking repeats with a trusted TE library, or low-complexity masking. This repo 
 - *Tandem and satellite repeats* (complementary): Tandem Repeats Finder (TRF), ULTRA, TRASH. Add to the mask when centromeres or long satellites are present; TRASH also classifies centromeric arrays.
 - *Library-free and library-build (compare only)* (alternatives): WindowMasker, Red, Earl Grey. WindowMasker and Red mask without a library; Earl Grey builds and applies its own library. All three are only for comparison with the A0 mask and never replace the TE-Lib library on the default path.
 
+![EDTA library benchmark](../../figures/external/edta2019_fig6_benchmark_misclassification.jpg)
+
+*Figure. Benchmark of the EDTA pipeline: TE misclassification rates for curated versus EDTA-generated libraries in rice, maize and Drosophila. From Ou et al. 2019, Genome Biology, Fig. 6, [doi:10.1186/s13059-019-1905-y](https://doi.org/10.1186/s13059-019-1905-y), CC BY 4.0, unchanged.*
+
+![Repeat annotation at a gene locus](../../figures/external/GSA_03_S03_hite2024_fig7_smite_gene_locus_igv.jpg)
+
+*Figure. IGV view of a small MITE insertion in the UTR of the rice Ghd2 gene, comparing TE boundaries called by different tools. From Hu et al. 2024, Nature Communications, Fig. 7, [doi:10.1038/s41467-024-49912-8](https://doi.org/10.1038/s41467-024-49912-8), CC BY 4.0, unchanged.*
+
 
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|

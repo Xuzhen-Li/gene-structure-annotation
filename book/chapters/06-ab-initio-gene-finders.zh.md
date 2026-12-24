@@ -24,6 +24,27 @@
 
 *Helixer 2026 方法论文中的外显子级别精确率-召回率（图 1）。 Holst 等 2026，《Nature Methods》图 1，doi:10.1038/s41592-025-02939-1，PMC13076211，CC BY。*
 
+![Signals used in gene prediction](../../figures/external/SCH_GSA_02_in_silico_gene_prediction.png)
+
+*图：计算机基因预测用到的信号：polyA 信号、编码潜力曲线，以及起始位点（ATG）和剪接位点（GT/AG）。图片：[In-silico gene prediction.svg](https://commons.wikimedia.org/wiki/File:In-silico_gene_prediction.svg)，HumanAlligator，CC BY 4.0，来自 Wikimedia Commons。*
+
+![Tiberius HMM states](../../figures/external/tiberius2024_fig2_hmm_states.jpg)
+
+*图：Tiberius 所用 HMM 的状态及转移，编码状态按阅读框划分。引自 Gabriel et al. 2024，《Bioinformatics》，图 2，[doi:10.1093/bioinformatics/btae685](https://doi.org/10.1093/bioinformatics/btae685)，CC BY 4.0，未作修改。*
+
+![Profile hidden Markov model](../../figures/external/SCH_GFA_04_profile_hmm.png)
+
+*图：profile 隐马尔可夫模型的状态：匹配、插入和删除。图片：[Profile Hidden Markov Model.png](https://commons.wikimedia.org/wiki/File:Profile_Hidden_Markov_Model.png)，Accelrys，CC BY 4.0，来自 Wikimedia Commons。*
+
+![Helixer precision and recall](../../figures/external/helixer2026_fig2_pr_vertebrate_mammals.png)
+
+*图：HelixerPost 脊椎动物模型、哺乳动物模型与 Tiberius（含 soft-mask 输入）在人、牛和白鲸上的外显子、基因和内含子精确率与召回率。引自 Holst et al. 2026，《Nature Methods》，图 2，[doi:10.1038/s41592-025-02939-1](https://doi.org/10.1038/s41592-025-02939-1)，CC BY 4.0，未作修改。*
+
+![Tiberius accuracy and divergence](../../figures/external/tiberius2024_fig4_accuracy_vs_divergence.jpg)
+
+*图：Tiberius 在各测试物种上的外显子和基因水平 F1，横轴为该物种与小鼠的分化时间。引自 Gabriel et al. 2024，《Bioinformatics》，图 4，[doi:10.1093/bioinformatics/btae685](https://doi.org/10.1093/bioinformatics/btae685)，CC BY 4.0，未作修改。*
+
+
 | 工具 | 角色 | 用途 / 何时用 | 原始论文 | 实验室（通讯作者，机构） | 权威度（档位 · 被引） | 评价（出处） |
 |---|---|---|---|---|---|---|
 | [AUGUSTUS](https://github.com/Gaius-Augustus/Augustus) | 备选 | 结合 RNA 与蛋白证据提示（hints）的 HMM 基因预测工具。 | [Bioinformatics 2008](https://doi.org/10.1093/bioinformatics/btn013) | Mario Stanke (University of California, Santa Cruz) | 标准 · 2763 次 | GitHub 最后提交 2026-11 |

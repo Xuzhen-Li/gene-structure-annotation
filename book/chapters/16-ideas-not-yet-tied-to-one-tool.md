@@ -11,6 +11,10 @@ Ideas recorded in the 2026-11 survey. Nothing here changes the default path unti
 - *Known error modes* (complementary): Chimeric mis-annotation survey, Annotation affects orthology (idea). Explain how gene-model errors propagate into orthology and functional analysis.
 - *AI-assisted curation* (alternatives): GeneWhisperer, Human-AI collaborative annotation framework. Proposals only; always require human sign-off.
 
+![Chimeric mis-annotation example](../../figures/external/GSA_16_S01_chimeric_misannotation_example_bmcgenomics2025_fig4.jpg)
+
+*Figure. A chimeric mis-annotation: RefSeq merges two genes into one model, while Helixer predicts them as two genes; RNA-seq coverage and predicted structures are shown. From Bachler et al. 2025, BMC Genomics, Fig. 4, [doi:10.1186/s12864-025-11765-w](https://doi.org/10.1186/s12864-025-11765-w), CC BY 4.0, unchanged.*
+
 
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|

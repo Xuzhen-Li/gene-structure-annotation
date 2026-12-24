@@ -11,6 +11,18 @@
 - *基于同源的预测*（可替代）：GeMoMa、TOGA2。GeMoMa 根据参考蛋白和内含子位置预测新模型；TOGA2 经全基因组比对链投射基因并推断直系同源。两者都比坐标转移更适合较远的参考。
 - *转移后的检查与打磨*（互补）：LiftoffTools、GENESPACE、SynGAP。LiftoffTools 报告有变化的基因，GENESPACE 显示共线性缺口（用于检查）；然后用 SynGAP 修正缺失或拆分的模型。
 
+![LiftoffTools gene order dot plot](../../figures/external/liftofftools_fig1_grch38_chm13_gene_order_dotplot.jpg)
+
+*图：LiftoffTools 点图：注释转移后 GRCh38 与 CHM13 上的基因顺序，颜色表示序列一致性。引自 Shumate 和 Salzberg，《LiftoffTools》，F1000Research，图 1，[doi:10.12688/f1000research.124059.2](https://doi.org/10.12688/f1000research.124059.2)，CC BY 4.0，未作修改。*
+
+![GeMoMa reference species](../../figures/external/gemoma2018_fig3_sn_sp_reference_species.jpg)
+
+*图：以不同或多种果蝇近缘种作参考时，GeMoMa 在黑腹果蝇上的基因灵敏度与特异度。引自 Keilwagen et al. 2018，《BMC Bioinformatics》，图 3，[doi:10.1186/s12859-018-2203-5](https://doi.org/10.1186/s12859-018-2203-5)，CC BY 4.0，未作修改。*
+
+![GENESPACE synteny map](../../figures/external/genespace2022_fig3_grass_riparian_synteny.jpg)
+
+*图：GENESPACE 在八个禾本科基因组间的同线性图，并给出玉米基因模型在各基因组中缺少同线性直系同源基因的比例。引自 Lovell et al. 2022，《eLife》，图 3，[doi:10.7554/eLife.78526](https://doi.org/10.7554/eLife.78526)，CC BY 4.0，未作修改。*
+
 
 | 工具 | 角色 | 用途 / 何时用 | 原始论文 | 实验室（通讯作者，机构） | 权威度（档位 · 被引） | 评价（出处） |
 |---|---|---|---|---|---|---|

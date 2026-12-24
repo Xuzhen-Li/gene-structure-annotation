@@ -24,6 +24,27 @@ Ab initio or evidence-hinted gene finders that invent gene models on the masked 
 
 *Helixer exon-level precision-recall in the 2026 methods paper (Fig. 1). Holst et al. 2026, Nat. Methods, Fig. 1, doi:10.1038/s41592-025-02939-1, PMC13076211, CC BY.*
 
+![Signals used in gene prediction](../../figures/external/SCH_GSA_02_in_silico_gene_prediction.png)
+
+*Figure. Signals that computational gene prediction uses: the polyA signal, a coding-potential curve, and start (ATG) and splice (GT/AG) sites. Image: “In-silico gene prediction.svg” by HumanAlligator, CC BY 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:In-silico_gene_prediction.svg).*
+
+![Tiberius HMM states](../../figures/external/tiberius2024_fig2_hmm_states.jpg)
+
+*Figure. States and transitions of the HMM used by Tiberius, with coding states split by reading frame. From Gabriel et al. 2024, Bioinformatics, Fig. 2, [doi:10.1093/bioinformatics/btae685](https://doi.org/10.1093/bioinformatics/btae685), CC BY 4.0, unchanged.*
+
+![Profile hidden Markov model](../../figures/external/SCH_GFA_04_profile_hmm.png)
+
+*Figure. States of a profile hidden Markov model: match, insert and delete. Image: “Profile Hidden Markov Model.png” by Accelrys, CC BY 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Profile_Hidden_Markov_Model.png).*
+
+![Helixer precision and recall](../../figures/external/helixer2026_fig2_pr_vertebrate_mammals.png)
+
+*Figure. Exon, gene and intron precision and recall of the HelixerPost vertebrate and mammal models and of Tiberius (with and without soft-masked input) in human, cattle and beluga whale. From Holst et al. 2026, Nature Methods, Fig. 2, [doi:10.1038/s41592-025-02939-1](https://doi.org/10.1038/s41592-025-02939-1), CC BY 4.0, unchanged.*
+
+![Tiberius accuracy and divergence](../../figures/external/tiberius2024_fig4_accuracy_vs_divergence.jpg)
+
+*Figure. Exon- and gene-level F1 of Tiberius for test species against their divergence time from mouse. From Gabriel et al. 2024, Bioinformatics, Fig. 4, [doi:10.1093/bioinformatics/btae685](https://doi.org/10.1093/bioinformatics/btae685), CC BY 4.0, unchanged.*
+
+
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|
 | [AUGUSTUS](https://github.com/Gaius-Augustus/Augustus) | alternative | HMM gene finder with hints from RNA/protein evidence. | [Bioinformatics 2008](https://doi.org/10.1093/bioinformatics/btn013) | Mario Stanke (University of California, Santa Cruz) | standard · 2763 | GitHub last push 2026-11 |

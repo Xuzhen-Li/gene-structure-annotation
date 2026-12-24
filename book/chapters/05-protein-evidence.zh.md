@@ -14,6 +14,19 @@
 
 *GALBA 在植物数据上的蛋白比对基因预测表现（图 5）。 Brůna 等 2023，《BMC Bioinformatics》图 5，doi:10.1186/s12859-023-05449-z，PMC10472564，CC BY。*
 
+![GALBA pipeline](../../figures/external/galba2023_fig1_pipeline.png)
+
+*图：GALBA 流程：miniprot 把蛋白比对到基因组，miniprothint 给比对打分，AUGUSTUS 用这些蛋白证据训练并预测。引自 Brůna et al. 2023，《BMC Bioinformatics》，图 1，[doi:10.1186/s12859-023-05449-z](https://doi.org/10.1186/s12859-023-05449-z)，CC BY 4.0，未作修改。*
+
+![GALBA sensitivity and specificity](../../figures/external/galba2023_fig3_sn_sp_small_genomes.png)
+
+*图：7 个小于 500 Mb 的基因组上，miniprot 比对、GALBA、BRAKER2 和 GeneMark 系列的基因水平灵敏度与特异度。引自 Brůna et al. 2023，《BMC Bioinformatics》，图 3，[doi:10.1186/s12859-023-05449-z](https://doi.org/10.1186/s12859-023-05449-z)，CC BY 4.0，未作修改。*
+
+![GeMoMa reference species](../../figures/external/gemoma2018_fig3_sn_sp_reference_species.jpg)
+
+*图：以不同或多种果蝇近缘种作参考时，GeMoMa 在黑腹果蝇上的基因灵敏度与特异度。引自 Keilwagen et al. 2018，《BMC Bioinformatics》，图 3，[doi:10.1186/s12859-018-2203-5](https://doi.org/10.1186/s12859-018-2203-5)，CC BY 4.0，未作修改。*
+
+
 | 工具 | 角色 | 用途 / 何时用 | 原始论文 | 实验室（通讯作者，机构） | 权威度（档位 · 被引） | 评价（出处） |
 |---|---|---|---|---|---|---|
 | [miniprot](https://github.com/lh3/miniprot) | 默认（蛋白提示） | 快速的蛋白到基因组剪接比对工具。 | [Bioinformatics 2023](https://doi.org/10.1093/bioinformatics/btad014) | Heng Li (Harvard University) | 标准 · 627 次 | 作者摘要原句：“It is tens of times faster than existing tools while achieving comparable accuracy on real data.”；GitHub 最后提交 2026-01 |

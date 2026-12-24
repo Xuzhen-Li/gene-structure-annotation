@@ -10,6 +10,18 @@
 - *协作式网页校对*（互补）：Apollo 3、JBrowse 2。Apollo 3 是 JBrowse 2 上的插件，团队校对时两者一起用。
 - *桌面与人工校对工具*（可替代）：IGV、Artemis / ACT、GSAman、TBtools-II。用于本地检查少量位点；LM04 的模型编辑使用 GSAman。
 
+![JBrowse 2 grape versus peach dot plot](../../figures/external/jbrowse2_fig3_grape_peach_dotplot.jpg)
+
+*图：JBrowse 2 中葡萄与桃全基因组比对的点图，以及放大的同线性视图。引自 Diesh et al. 2023，《Genome Biology》，图 3，[doi:10.1186/s13059-023-02914-z](https://doi.org/10.1186/s13059-023-02914-z)，CC BY 4.0，未作修改。*
+
+![Ensembl location view](../../figures/external/ensembl2025_fig2_hk1_location_view.jpg)
+
+*图：Ensembl 人类 HK1 基因的位置视图，标出 MANE Select、MANE Plus Clinical 和 GENCODE Primary 转录本。引自 Dyer et al. 2025，《Nucleic Acids Research》，图 2，[doi:10.1093/nar/gkae1071](https://doi.org/10.1093/nar/gkae1071)，CC BY 4.0，未作修改。*
+
+![Apollo genome editor](../../figures/external/GSA_12_S03_apollo_genome_editor_pcbi2019_fig1.jpg)
+
+*图：Apollo 基因组编辑器：导航区、编辑区、证据区以及信息面板。引自 Dunn et al. 2019，《PLoS Computational Biology》，图 1，[doi:10.1371/journal.pcbi.1006790](https://doi.org/10.1371/journal.pcbi.1006790)，CC BY 4.0，未作修改。*
+
 
 | 工具 | 角色 | 用途 / 何时用 | 原始论文 | 实验室（通讯作者，机构） | 权威度（档位 · 被引） | 评价（出处） |
 |---|---|---|---|---|---|---|

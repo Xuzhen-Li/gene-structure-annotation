@@ -14,6 +14,19 @@ Protein-to-genome alignment that supplies hints or homology drafts (A2 inputs).
 
 *GALBA protein-to-genome gene prediction on plant data (Fig. 5). Brůna et al. 2023, BMC Bioinformatics, Fig. 5, doi:10.1186/s12859-023-05449-z, PMC10472564, CC BY.*
 
+![GALBA pipeline](../../figures/external/galba2023_fig1_pipeline.png)
+
+*Figure. The GALBA pipeline: miniprot aligns proteins to the genome, miniprothint scores the alignments, and AUGUSTUS is trained and run with this protein evidence. From Brůna et al. 2023, BMC Bioinformatics, Fig. 1, [doi:10.1186/s12859-023-05449-z](https://doi.org/10.1186/s12859-023-05449-z), CC BY 4.0, unchanged.*
+
+![GALBA sensitivity and specificity](../../figures/external/galba2023_fig3_sn_sp_small_genomes.png)
+
+*Figure. Gene-level sensitivity and specificity of miniprot alignments, GALBA, BRAKER2 and GeneMark variants on seven genomes smaller than 500 Mb. From Brůna et al. 2023, BMC Bioinformatics, Fig. 3, [doi:10.1186/s12859-023-05449-z](https://doi.org/10.1186/s12859-023-05449-z), CC BY 4.0, unchanged.*
+
+![GeMoMa reference species](../../figures/external/gemoma2018_fig3_sn_sp_reference_species.jpg)
+
+*Figure. Gene sensitivity and specificity of GeMoMa on D. melanogaster using different or multiple reference species. From Keilwagen et al. 2018, BMC Bioinformatics, Fig. 3, [doi:10.1186/s12859-018-2203-5](https://doi.org/10.1186/s12859-018-2203-5), CC BY 4.0, unchanged.*
+
+
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|
 | [miniprot](https://github.com/lh3/miniprot) | default (protein hints) | Fast protein-to-genome spliced alignment. | [Bioinformatics 2023](https://doi.org/10.1093/bioinformatics/btad014) | Heng Li (Harvard University) | standard · 627 | Authors: “It is tens of times faster than existing tools while achieving comparable accuracy on real data.”; GitHub last push 2026-01 |
