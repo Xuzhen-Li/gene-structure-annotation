@@ -20,6 +20,10 @@ GFF3 cleanup, validation and submission (last-mile 06, A6).
 *Figure. Parts of a eukaryotic gene: promoter, enhancers, 5' and 3' UTRs, exons, introns, alternative splicing and the protein domains they encode. Image: “Gene structure eukaryote 2 annotated.svg” by Thomas Shafee, CC BY 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Gene_structure_eukaryote_2_annotated.svg).*
 
 
+![AGAT annotation-merging output](../../figures/external/GSA_13_S04_agat_docs_aggregate_two_annotations.png)
+
+*Figure. An AGAT annotation-merging output example: two annotations of the same region (orange and green gene models) and the result of combining them with agat_sp_complement_annotations.pl and with agat_sp_merge_annotations.pl. Image: “aggregate_annotations.png” from the [official AGAT documentation](https://github.com/NBISweden/AGAT/blob/master/docs/howto/how_to_aggregate_annotation.md) (NBISweden/AGAT), GPL-3.0, unchanged.*
+
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|
 | [SeqKit 2](https://github.com/shenwei356/seqkit) | alternative | FASTA/Q toolkit (stats, grep, translate, dedup). | [iMeta 2024](https://doi.org/10.1002/imt2.191) | Wei Shen (Second Affiliated Hospital of Chongqing Medical University) | standard · 667 | Authors: “SeqKit2 consistently outperforms its predecessor, albeit with marginally higher memory usage, while maintaining competitive runtimes against other tools.”; GitHub last push 2026-11 |

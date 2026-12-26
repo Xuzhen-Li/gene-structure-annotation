@@ -334,6 +334,18 @@ Tools that decide whether an assembly is ready to annotate, or that produce the 
 *Figure. A chimeric mis-annotation: RefSeq merges two genes into one model, while Helixer predicts them as two genes; RNA-seq coverage and predicted structures are shown. From Bachler et al. 2025, BMC Genomics, Fig. 4, [doi:10.1186/s12864-025-11765-w](https://doi.org/10.1186/s12864-025-11765-w), CC BY 4.0, unchanged.*
 
 
+![Merqury copy-number spectra](../figures/external/GSA_02_S04_merqury2020_fig1_spectra_cn_arabidopsis.jpg)
+
+*Figure. Merqury copy-number spectrum (spectra-cn) plots for Arabidopsis thaliana assemblies: the read-only k-mer spectrum, with the 1-copy and 2-copy peaks marked, and spectra coloured by the number of times each k-mer occurs in the assembly. From Rhie et al. 2020, Genome Biology, Fig. 1, [doi:10.1186/s13059-020-02134-9](https://doi.org/10.1186/s13059-020-02134-9), CC BY 4.0, unchanged.*
+
+![PlantGFM gene generation and evaluation](../figures/external/GSA_07_S06_plantgfm2026_fig2_gene_prediction_benchmark.jpg)
+
+*Figure. The plant DNA language model PlantGFM used to generate new gene sequences: the generation workflow, the share of natural genes, generated sequences and negative-control sequences in which Helixer and AUGUSTUS predict a gene, screening of candidate generated genes, language embeddings of natural and generated sequences, and AlphaFold2 models of two generated proteins. From Li et al. 2026, Advanced Science, Fig. 2, [doi:10.1002/advs.75772](https://doi.org/10.1002/advs.75772), CC BY 4.0, unchanged.*
+
+![AGAT annotation-merging output](../figures/external/GSA_13_S04_agat_docs_aggregate_two_annotations.png)
+
+*Figure. An AGAT annotation-merging output example: two annotations of the same region (orange and green gene models) and the result of combining them with agat_sp_complement_annotations.pl and with agat_sp_merge_annotations.pl. Image: “aggregate_annotations.png” from the [official AGAT documentation](https://github.com/NBISweden/AGAT/blob/master/docs/howto/how_to_aggregate_annotation.md) (NBISweden/AGAT), GPL-3.0, unchanged.*
+
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|
 | [hifiasm](https://github.com/chhylp123/hifiasm) | default (HiFi) | Haplotype-resolved de novo assembler for PacBio HiFi reads (trio, Hi-C or ultra-long phasing modes). | [Nature Methods 2021](https://doi.org/10.1038/s41592-020-01056-5) | Heng Li (Harvard University) | standard · 6724 | GitHub last push 2026-05 |

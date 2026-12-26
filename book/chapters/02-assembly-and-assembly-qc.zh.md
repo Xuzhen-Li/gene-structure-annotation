@@ -23,6 +23,10 @@
 *图：吉恩·迈尔斯（Gene Myers），序列比对和基因组组装算法的研究者。图片：[Gene Myers ISMB 2014.jpg](https://commons.wikimedia.org/wiki/File:Gene_Myers_ISMB_2014.jpg)，ismb，CC BY 2.0，来自 Wikimedia Commons。*
 
 
+![Merqury copy-number spectra](../../figures/external/GSA_02_S04_merqury2020_fig1_spectra_cn_arabidopsis.jpg)
+
+*图：拟南芥（Arabidopsis thaliana）各组装的 Merqury 拷贝数谱（spectra-cn）：仅由读段得到的 k-mer 谱（标出 1 拷贝和 2 拷贝峰），以及按每个 k-mer 在组装中出现次数着色的谱。引自 Rhie et al. 2020，《Genome Biology》，图 1，[doi:10.1186/s13059-020-02134-9](https://doi.org/10.1186/s13059-020-02134-9)，CC BY 4.0，未作修改。*
+
 | 工具 | 角色 | 用途 / 何时用 | 原始论文 | 实验室（通讯作者，机构） | 权威度（档位 · 被引） | 评价（出处） |
 |---|---|---|---|---|---|---|
 | [hifiasm](https://github.com/chhylp123/hifiasm) | 默认（HiFi） | 面向 PacBio HiFi 读长的单倍型分型从头组装工具（支持 trio、Hi-C 或超长读长分型模式）。 | [Nature Methods 2021](https://doi.org/10.1038/s41592-020-01056-5) | Heng Li (Harvard University) | 标准 · 6724 次 | GitHub 最后提交 2026-05 |
