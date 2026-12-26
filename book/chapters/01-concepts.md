@@ -48,6 +48,10 @@ Gene models can also be transferred directly from a related annotation. Liftoff 
 
 *Figure. DNA is transcribed to mRNA and translated to protein, or transcribed to a non-coding RNA; both routes give a functional product. Image: “DNA to protein or ncRNA.svg” by Thomas Shafee, CC BY 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:DNA_to_protein_or_ncRNA.svg).*
 
+![Five evidence classes for gene structure annotation](../../figures/external/GSA_01_S07_five_evidence_classes_gene_locus.png)
+
+*Figure: Alignment of the five primary classes of eukaryotic gene structure annotation evidence (transcript reads and full-length cDNAs, homologous protein CDS matches, ab initio HMM state paths, DNA language model splice and coding scores, and syntenic lift-over transfer) across a single three-exon genomic locus. Schematic drawn for this book.*
+
 ## 1.4 Soft-masking repeats
 
 Unmarked repeats and transposable elements generate false gene calls during prediction. Soft-masking addresses this problem by writing repetitive bases in lowercase, allowing gene finders to down-weight repeat intervals without deleting underlying sequence. In this repository, masking relies on a trusted TE library built in TE-Lib. The pipeline applies soft-masking exclusively and never hard-masks assemblies before BRAKER or GALBA. The resulting soft-masked fraction reflects sequence similarity to that specific library, and it should not be interpreted as the TE percentage of the genome (`examples/plant_sim/01_vitis_s1_s7/plan.md` and `env.snippet`).
@@ -56,6 +60,10 @@ Unmarked repeats and transposable elements generate false gene calls during pred
 
 *Figure. Transcript counts for the unmasked and masked Liriodendron genome, with tracks of RNA reads, predictions on both genomes and LTR elements. From Vuruputoor et al. 2023, Applications in Plant Sciences, Fig. 5, [doi:10.1002/aps3.11533](https://doi.org/10.1002/aps3.11533), CC BY 4.0, unchanged.*
 
+![Soft-masking versus hard-masking in gene prediction](../../figures/external/GSA_01_S08_soft_vs_hard_masking_gene_prediction.png)
+
+*Figure: Comparison of hard-masking (NNNN) and soft-masking (lowercase acgt) during gene prediction. Hard-masking obscures exon edges and splice junctions, causing truncated models, while soft-masking downweights transposable element initiation without breaking real exon boundaries. Schematic drawn for this book.*
+
 ## 1.5 Combining evidence
 
 No single line of evidence suffices on its own. A benchmark comparing BRAKER and MAKER across five plant genomes found that transcripts derived from RNA alignments alone are insufficient and recommends combining evidence-based and ab initio prediction ([doi:10.1002/aps3.11533](https://doi.org/10.1002/aps3.11533)). In weighted consensus frameworks, EVidenceModeler combines all available evidence, and its authors report quality approaching manual curation in rice and human ([doi:10.1186/gb-2008-9-1-r7](https://doi.org/10.1186/gb-2008-9-1-r7)). Using RNA-seq together with a protein database, BRAKER3 likewise outperformed BRAKER1, BRAKER2, MAKER2, Funannotate, and FINDER across 11 genomes ([doi:10.1101/gr.278090.123](https://doi.org/10.1101/gr.278090.123)).
@@ -63,6 +71,10 @@ No single line of evidence suffices on its own. A benchmark comparing BRAKER and
 ## 1.6 Measuring quality
 
 Annotation quality is assessed along complementary axes. Completeness tools such as BUSCO and compleasm count conserved single-copy genes, and compleasm reports a 14-fold speed-up over BUSCO on human assemblies ([doi:10.1093/bioinformatics/btad595](https://doi.org/10.1093/bioinformatics/btad595)). Going beyond completeness, OMArk checks consistency with related species and reports contamination ([doi:10.1038/s41587-024-02147-w](https://doi.org/10.1038/s41587-024-02147-w)). At the level of individual sequences, PSAURON scores each protein according to how likely it is to be a real coding sequence ([doi:10.1093/nargab/lqae189](https://doi.org/10.1093/nargab/lqae189)). The acceptance levels used in this repository (L0, L1, L2) are defined in [`docs/EVALUATION.md`](../../docs/EVALUATION.md).
+
+![Sensitivity and specificity at base, exon and gene levels](../../figures/external/GSA_01_S09_sensitivity_specificity_base_exon_gene.png)
+
+*Figure: Sensitivity (Sn) and specificity (Sp) of gene annotation evaluated at base, exon, and gene levels. Base-level scoring counts partial overlaps, exon-level scoring requires exact 5' and 3' boundaries, and gene-level scoring requires every exon and splice junction of the transcript to match. Schematic drawn for this book.*
 
 ## 1.7 Names
 

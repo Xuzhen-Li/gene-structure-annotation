@@ -6,6 +6,10 @@
 
 按适用规模与输出形式，蛋白比对工具可分为全基因组蛋白提示与单位点精确比对两组。负责全基因组蛋白提示的工具彼此可替代，包括 miniprot、ProtHint、MetaEuk、Spaln 和 GenomeThreader。现行流程默认采用 miniprot，GALBA 与 GALBA2 均直接调用它完成蛋白到基因组的剪接比对。ProtHint 则是 BRAKER（GeneMark-EP+/ETP 模式）中处理蛋白证据的专用步骤，用来把跨物种蛋白比对转化为内含子与起始、终止位点提示。Spaln 和 GenomeThreader 均支持蛋白与 cDNA 剪接比对，其中 Spaln 带物种特异剪接参数，适合作为特定类群的备选工具。MetaEuk 的输出形式有所不同。它基于 MMseqs2 直接识别真核基因模型，不生成下游训练用的提示文件，因此在常规注释中只作为纯蛋白证据下的快速旁证。
 
+![Protein-to-genome spliced alignment and reading-frame diagnostics](../../figures/external/GSA_05_S05_protein_genome_spliced_alignment_frameshift_ptc.png)
+
+*图：同源蛋白到基因组的剪接比对及读码框诊断示意。比对器将同源蛋白跨 GT-AG 内含子映射至编码外显子，并自动识别由单碱基插入缺失引起的移码（frameshift）以及外显子内部的提前终止密码子（PTC），辅助区分组装错误与假基因。示意图，为本仓库绘制。*
+
 在植物基因组中，高比例重复序列与多拷贝基因家族容易导致跨物种蛋白出现多点比对或局部覆盖。面对这类复杂背景，Brůna 等（2023）在植物数据上评测了 GALBA 基于蛋白比对的基因预测表现，并以 F1 指标衡量了预测精度。下图展示了这组植物评测结果。
 
 ![GALBA plant F1](../../docs/figures/catalog/04_galba_f1_plants.jpg)

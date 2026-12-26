@@ -6,6 +6,10 @@ Every protein-evidence workflow begins with a reference protein set (`PROTEIN_DB
 
 Protein-to-genome aligners fall into two functional clusters defined by computational scale and output format: genome-wide protein hints and exact per-locus alignment. The genome-wide protein hints cluster consists of interchangeable alternatives including miniprot, ProtHint, MetaEuk, Spaln, and GenomeThreader. In current pipelines, miniprot is the default choice for fast spliced alignment and is the aligner adopted by both GALBA and GALBA2. ProtHint handles the protein-evidence step inside the BRAKER (GeneMark-EP+/ETP) modes, converting spliced cross-species protein alignments into scored intron and start/stop hints. Spaln and GenomeThreader represent earlier spliced aligners capable of mapping either proteins or cDNA, with Spaln incorporating species-specific splice parameters for selected clades. MetaEuk differs in output type. Built on MMseqs2, it emits eukaryotic gene models directly and does not generate hint files, making it suitable solely as a quick protein-only second opinion.
 
+![Protein-to-genome spliced alignment and reading-frame diagnostics](../../figures/external/GSA_05_S05_protein_genome_spliced_alignment_frameshift_ptc.png)
+
+*Figure: Protein-to-genome spliced alignment and reading-frame diagnostics. Spliced aligners map homologous proteins across canonical GT-AG introns onto coding exons while flagging single-base frameshift indels and internal premature stop codons (PTCs) that indicate assembly errors or candidate pseudogenes. Schematic drawn for this book.*
+
 Plant genomes pose particular difficulty for protein-guided gene prediction because abundant transposable elements and expanded multi-copy gene families produce frequent partial hits and paralogous alignments. To evaluate how well automated protein-evidence pipelines perform under these conditions, Brůna et al. (2023) measured GALBA's gene prediction accuracy on plant datasets using the F1 metric. The figure below shows those plant benchmark results.
 
 ![GALBA plant F1](../../docs/figures/catalog/04_galba_f1_plants.jpg)

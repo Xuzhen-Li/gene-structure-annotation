@@ -8,6 +8,10 @@
 
 得到初步组装后，需联合一组互补工具评估准确度与完整性，涉及 Merqury、CRAQ、Inspector、GCI、compleasm、LTR Assembly Index (LAI)、QUAST 与 gfastats。单一指标无法反映全部组装缺陷。在碱基准确度与分型层面，Merqury 将组装中的 k-mer 与未组装的高准确度读长作比较，无需参考基因组即可计算碱基质量值（QV）、完整性与分型质量。基因空间完整性由 compleasm 负责评估，该工具基于 miniprot 重新实现了 BUSCO 并沿用同一套谱系数据集，在大型植物组装上速度更快且结果往往更准；在人类 T2T-CHM13 组装测试中，其运行速度为 BUSCO 的 14 倍，报告完整性为 99.6%（BUSCO 为 95.7%），接近 99.5% 的注释完整性。重复序列区的连续性则由 LTR Assembly Index (LAI) 补充衡量，该指标由 LTR_retriever 过滤出的高可信 LTR 反转录转座子集合计算，按组装中保留的完整 LTR 比例打分，在注释前与 BUSCO 互补使用。
 
+![Assembly contiguity and gene structure completeness](../../figures/external/GSA_02_S03_assembly_contiguity_gene_completeness.png)
+
+*图：基因组组装连续性（Contig N50、Scaffold 缺口与断点）对基因完整度与 BUSCO 评估结果的影响。高连续性组装保留完整的四外显子基因；碎片化组装中的 NNNN 缺口、contig 断点与序列缺失会分别导致外显子截断、单基因拆分及基因缺失。示意图，为本仓库绘制。*
+
 定位组装错误还需借助读长回贴信号。CRAQ 根据软剪切（clipped）读长比对结果做无参考评估，以单碱基分辨率检测局部与结构组装错误。Inspector 依靠长读长识别大尺度与小尺度组装错误，同时支持无参考碱基纠错。GCI（Genome Continuity Inspector）基于读长回贴在单碱基分辨率计算近完整组装的连续性得分，衡量组装接近 T2T 水平的程度。基础统计与汇总表则交由 gfastats 和 QUAST 生成。其中 gfastats 面向 FASTA/GFA 格式组装文件做快速统计与处理，QUAST 统计组装连续性与错误组装指标，并可选用参考基因组作比对。
 
 组装在提交或注释前，还需配合运行污染与染色体末端核验工具，包括 NCBI FCS-GX、BlobToolKit、Tiara、tidk 与 quarTeT，五者彼此互补。提交 NCBI 前必须运行 FCS-GX，用以检测并剔除外源物种污染。被标记的 contig 仍需判定来源。BlobToolKit 通过交互式的 GC 含量、覆盖度与物种分类图识别并分离非目标序列，Tiara 利用深度学习将 contig 划分为核基因组、细胞器基因组或原核生物来源。确认 T2T 染色体两端的端粒则依靠 tidk 与 quarTeT。前者在组装序列上检索端粒重复序列并绘图，也能发现新的端粒重复单元；后者是涵盖基于参考的组装、补洞以及端粒与着丝粒识别的 T2T 分析工具包。下表汇集了本章全部工具，各条目的单句简介译自英文目录，英文原句见英文版 README。

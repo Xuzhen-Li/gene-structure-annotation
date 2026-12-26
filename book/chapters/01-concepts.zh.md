@@ -48,6 +48,10 @@ Liftoff 在同种或近缘物种的组装之间映射基因（[doi:10.1093/bioin
 
 *图：DNA 转录为 mRNA 再翻译成蛋白，或转录为非编码 RNA；两条路径都产生有功能的产物。图片：[DNA to protein or ncRNA.svg](https://commons.wikimedia.org/wiki/File:DNA_to_protein_or_ncRNA.svg)，Thomas Shafee，CC BY 4.0，来自 Wikimedia Commons。*
 
+![Five evidence classes for gene structure annotation](../../figures/external/GSA_01_S07_five_evidence_classes_gene_locus.png)
+
+*图：真核生物基因结构注释的五类主要证据（转录本剪接比对、同源蛋白编码区比对、从头隐马尔可夫模型预测、DNA 语言模型与深度学习剪接评分、参考注释迁移）在同一三外显子位点上的坐标对应关系。示意图，为本仓库绘制。*
+
 ## 1.4 重复序列的 soft-mask
 
 在运行基因预测前，若不标记重复序列和转座子，注释结果便会产生假基因。屏蔽环节采用 soft-mask 方式。该方法将重复区段的碱基写成小写，使预测软件得以降低其权重而不删除原有序列。本仓库使用 TE-Lib 构建的可信 TE 库实施屏蔽，整个预处理阶段仅做 soft-mask，在运行 BRAKER 和 GALBA 前绝不做 hard-mask。统计所得的 soft-mask 比例只衡量基因组与该库的相似程度，不能等同于基因组的 TE 百分比（见 `examples/plant_sim/01_vitis_s1_s7/plan.md` 与 `env.snippet`）。
@@ -56,6 +60,10 @@ Liftoff 在同种或近缘物种的组装之间映射基因（[doi:10.1093/bioin
 
 *图：鹅掌楸未屏蔽与屏蔽基因组的转录本数对比，附 RNA reads、两种基因组上的预测和 LTR 元件轨道。引自 Vuruputoor et al. 2023，《Applications in Plant Sciences》，图 5，[doi:10.1002/aps3.11533](https://doi.org/10.1002/aps3.11533)，CC BY 4.0，未作修改。*
 
+![Soft-masking versus hard-masking in gene prediction](../../figures/external/GSA_01_S08_soft_vs_hard_masking_gene_prediction.png)
+
+*图：重复序列硬屏蔽（NNNN）与软屏蔽（小写 acgt）对基因结构预测的影响对比。硬屏蔽会遮蔽外显子边缘与剪接位点导致模型截断；软屏蔽在降低转座子区域预测权重的同时保留序列信息，维持基因边界完整。示意图，为本仓库绘制。*
+
 ## 1.5 合并证据
 
 单一证据难以支撑高质量注释。一项在五个植物基因组上比较 BRAKER 与 MAKER 的研究发现，仅靠 RNA 比对得到的转录本并不足够，建议把证据预测与从头预测结合起来（[doi:10.1002/aps3.11533](https://doi.org/10.1002/aps3.11533)）。在多源整合策略中，EVidenceModeler 对全部证据做加权共识，作者称其结果在水稻和人类基因组上接近人工校对的质量（[doi:10.1186/gb-2008-9-1-r7](https://doi.org/10.1186/gb-2008-9-1-r7)）。BRAKER3 同时利用 RNA-seq 和蛋白库，在 11 个基因组上的表现优于 BRAKER1、BRAKER2、MAKER2、Funannotate 和 FINDER（[doi:10.1101/gr.278090.123](https://doi.org/10.1101/gr.278090.123)）。
@@ -63,6 +71,10 @@ Liftoff 在同种或近缘物种的组装之间映射基因（[doi:10.1093/bioin
 ## 1.6 质量怎么衡量
 
 评估完整度时，BUSCO 和 compleasm 通过统计保守单拷贝基因衡量覆盖情况，compleasm 称在人类组装上比 BUSCO 快 14 倍（[doi:10.1093/bioinformatics/btad595](https://doi.org/10.1093/bioinformatics/btad595)）。在此基础上，OMArk 还会检查基因集与近缘物种的一致性并报告污染（[doi:10.1038/s41587-024-02147-w](https://doi.org/10.1038/s41587-024-02147-w)），PSAURON 则为每个蛋白打分，判断其作为真实编码序列的可能性（[doi:10.1093/nargab/lqae189](https://doi.org/10.1093/nargab/lqae189)）。本仓库的验收等级（L0、L1、L2）见 [`docs/EVALUATION.md`](../../docs/EVALUATION.md)。
+
+![Sensitivity and specificity at base, exon and gene levels](../../figures/external/GSA_01_S09_sensitivity_specificity_base_exon_gene.png)
+
+*图：基因结构注释评估在碱基、外显子与基因三个层级上的灵敏度（Sn）与特异度（Sp）定义对比。碱基层级允许部分重叠，外显子层级要求 5' 与 3' 边界完全精确，基因层级要求整条转录本的全部外显子与剪接位点完全一致。示意图，为本仓库绘制。*
 
 ## 1.7 命名
 

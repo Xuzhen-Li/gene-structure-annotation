@@ -22,6 +22,10 @@
 
 *图：GENESPACE 在八个禾本科基因组间的同线性图，并给出玉米基因模型在各基因组中缺少同线性直系同源基因的比例。引自 Lovell et al. 2022，《eLife》，图 3，[doi:10.7554/eLife.78526](https://doi.org/10.7554/eLife.78526)，CC BY 4.0，未作修改。*
 
+![Lift-over annotation transfer and structural variant validation](../../figures/external/GSA_08_S04_liftover_transfer_structural_variant_validation.png)
+
+*图：参考基因注释迁移（Lift-over）及结构变异位点校验流程。共线性基因实现 1:1 坐标映射，串联重复区域需检出额外拷贝并复核读码框，缺失或倒位位点则标记开放阅读框破坏或基因丢失。示意图，为本仓库绘制。*
+
 下表汇总了本章涉及的十款工具，依次给出流程角色（分支 S2、分支 S11 或备选）、适用场景、原始论文、通讯作者与所属机构、权威度档位及被引次数，以及相应的出处评价与代码库提交记录。选型时可按表逐项核查。
 
 | 工具 | 角色 | 用途 / 何时用 | 原始论文 | 实验室（通讯作者，机构） | 权威度（档位 · 被引） | 评价（出处） |
