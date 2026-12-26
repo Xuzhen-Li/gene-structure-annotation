@@ -1,6 +1,6 @@
 # Preface
 
-This book is a study guide for structural annotation of plant genomes. It sits beside the gene-structure-annotation repository and explains what each step does, why it is there, which tools exist for it, and how to judge the result. The runnable workflow, stage IDs and acceptance levels stay in the repository ([`README.md`](../../README.md), [`docs/ROADMAP.md`](../../docs/ROADMAP.md), [`docs/EVALUATION.md`](../../docs/EVALUATION.md)); the book does not change the default route.
+This book is a study guide to plant genome structural annotation, written as a companion to the gene-structure-annotation repository. Following the annotation pipeline step by step, it explains what each stage does, why it is needed, which tools exist for the task, and how to evaluate the resulting output. The runnable workflow, stage IDs, and acceptance levels remain in the repository itself, documented in [`README.md`](../../README.md), [`docs/ROADMAP.md`](../../docs/ROADMAP.md), and [`docs/EVALUATION.md`](../../docs/EVALUATION.md). This book does not alter the default route.
 
 ![Structural annotation route](../../docs/figures/guide/structure_route_map_v2.png)
 
@@ -8,10 +8,9 @@ This book is a study guide for structural annotation of plant genomes. It sits b
 
 ## How to read it
 
-- Chapter 1 sets out the concepts: what a gene model is, the kinds of evidence, why repeats are soft-masked, and how quality is measured.
-- Chapters 2 to 16 follow the fifteen type sections of the catalog in the README, one chapter per section. Each chapter repeats the section notes from the README, lists every tool with its paper, lab, tier and a short evaluation, and ends with the benchmark evidence for that step.
-- Chapter 17 covers visualization. Chapter 18 explains how to choose tools for a data situation, Chapter 19 collects pitfalls and quality checks, and Chapter 20 walks through the grapevine teaching example in `examples/plant_sim/01_vitis_s1_s7/`.
-- Appendix A is a glossary.
+Chapter 1 sets out the core concepts. It defines what a gene model is, describes the kinds of evidence used, explains why repeats are soft-masked, and shows how annotation quality is measured. Chapters 2 to 16 follow the fifteen type sections of the README catalog, with one chapter per section. Each chapter opens with the section notes from the README, lists every tool alongside its paper, lab, tier, and a brief evaluation, and closes with the benchmark evidence for that step.
+
+Chapters 17 to 20 move from individual steps to practical application. Chapter 17 covers visualization, Chapter 18 explains how to choose tools for a given data situation, and Chapter 19 collects common pitfalls and quality checks. Chapter 20 then walks through the grapevine teaching example in `examples/plant_sim/01_vitis_s1_s7/`. Appendix A provides a glossary for quick reference.
 
 ![Grapevine](../../figures/external/P_vitis_airen_vine.jpg)
 
@@ -19,4 +18,4 @@ This book is a study guide for structural annotation of plant genomes. It sits b
 
 ## Sources and how claims are marked
 
-Every statement cites a paper by DOI or a file in this repository. A quote marked “Authors:” is a claim the tool authors make in their own abstract, not an independent result; independent results come from benchmark papers such as G3PO ([doi:10.1186/s12864-020-6707-9](https://doi.org/10.1186/s12864-020-6707-9)), RGASP ([doi:10.1038/nmeth.2714](https://doi.org/10.1038/nmeth.2714)) and LRGASP ([doi:10.1038/s41592-024-02298-3](https://doi.org/10.1038/s41592-024-02298-3)). Tiers and citation counts come from OpenAlex and were retrieved on 2026-11-25; a high count means a tool is widely used, not that it is the most accurate. Chinese teaching notes that go deeper into the repository workflow are in [`docs/zh/`](../../docs/zh/README.md).
+Every statement in the text is backed by a paper cited with its DOI or by a file in this repository. Readers should distinguish two kinds of sources. Quotations labeled “Authors:” report claims made by the tool authors in their own abstracts and are not independent results. Independent results come from benchmark papers such as G3PO ([doi:10.1186/s12864-020-6707-9](https://doi.org/10.1186/s12864-020-6707-9)), RGASP ([doi:10.1038/nmeth.2714](https://doi.org/10.1038/nmeth.2714)), and LRGASP ([doi:10.1038/s41592-024-02298-3](https://doi.org/10.1038/s41592-024-02298-3)). Tool tiers and citation counts are taken from OpenAlex, retrieved on 2026-11-25. A high citation count indicates wide use; it does not mean a tool is the most accurate. More detailed Chinese teaching notes on the repository workflow are available in [`docs/zh/`](../../docs/zh/README.md).

@@ -1,18 +1,16 @@
 # 第 2 章 组装与组装质控
 
-*本章收录[主页第 1 节](../../README.zh.md#section-1)：该节说明、含论文、实验室、权威度和评价的完整工具表，以及评测要点。链接指回仓库。*
+本章对应仓库[主页第 1 节](../../README.zh.md#section-1)，整合了该节说明、评测要点以及附有论文、实验室、权威度与评价信息的完整工具表，文中链接均指回主仓库。工作内容落在流程的 Asm0 与 Asm1 阶段，涵盖直接生成单倍型 FASTA 的组装软件，以及用于判断组装能否进入注释的质控工具。开展质控的基础输入是组装 FASTA。若需核查 k-mer 分布或碱基准确度，还应附上组装所用的测序读长。使用 BUSCO 时须选用与类群匹配的 lineage（见 `docs/LINEAGES.md`），各类分析情景的输入要求详见[按场景列出的数据需求](../../README.zh.md#data-needs)。
 
-用于判断组装能否进入注释，或直接生成单倍型 FASTA 的工具（Asm0、Asm1）。
+组装前或组装刚完成时，先分析读长 k-mer 概况有助于掌握基因组的基本特征。这一组工具彼此互补。GenomeScope 2.0 / Smudgeplot 基于读长 k-mer 分布拟合多倍体感知混合模型，估算基因组大小、杂合度与倍性。KAT (K-mer Analysis Toolkit) 将测序读长与组装结果的 k-mer 频谱作对照，结合 GC 组成绘制拷贝数分布图，用于无参考条件下的 WGS 读长与从头组装质控。
 
-**需要：** 组装 FASTA；若需检查 k-mer 或碱基准确度，还需附上组装所用的测序读长。BUSCO 需选用与类群匹配的 lineage（见 `docs/LINEAGES.md`）。[按场景列出的数据需求](../../README.zh.md#data-needs)
+进入序列拼接后，组装与挂载工具按数据类型和连续性目标相互替代，包括 hifiasm、Verkko、YaHS 与 RagTag。在常规 PacBio HiFi（含搭配 Hi-C、trio 或超长读长分型模式）条件下，默认使用 hifiasm 完成单倍型分型的从头组装。当具备超长 ONT 读长且目标是端粒到端粒（T2T）二倍体组装时，选用 Verkko 在组装图中结合 HiFi 与超长 ONT 读长。对于杂合基因组的主组装，进入注释前可先运行 purge_dups，按读段深度去除单倍型重复和重叠片段，在保持主组装完整性的同时降低杂合重复并提升连续性；作为其早期替代工具，Purge Haplotigs 同样利用覆盖度将等位 contig 移出二倍体主组装。挂载阶段同样按数据类型取舍。有 Hi-C 数据时用 YaHS 将 contig 挂载为染色体级别 scaffold；仅有近缘参考基因组时，才用 RagTag 完成基于参考的纠错、挂载（scaffolding）与补洞（patching）。
 
-**分组：**
-- *组装与挂载*（可替代）：hifiasm、Verkko、YaHS、RagTag。HiFi（+Hi-C）默认用 hifiasm；有超长 ONT 且要做 T2T 时选 Verkko。有 Hi-C 时用 YaHS 挂载；仅有近缘参考时才用 RagTag。
-- *准确度与完整性*（互补）：Merqury、CRAQ、Inspector、GCI、compleasm、LTR Assembly Index (LAI)、QUAST、gfastats。配合使用：Merqury 算 QV，compleasm 评基因空间，LAI 评重复序列区；CRAQ 和 Inspector 定位组装错误；gfastats 和 QUAST 生成汇总表。
-- *污染与染色体末端*（互补）：NCBI FCS-GX、BlobToolKit、Tiara、tidk、quarTeT。提交 NCBI 前必须运行 FCS-GX；BlobToolKit 和 Tiara 用于判定被标记 contig 的来源。tidk 和 quarTeT 用于确认 T2T 染色体两端的端粒。
-- *读长 k-mer 概况*（互补）：GenomeScope 2.0 / Smudgeplot、KAT (K-mer Analysis Toolkit)。在组装前或组装刚完成时运行，根据读长估计基因组大小、杂合度和倍性。
+得到初步组装后，需联合一组互补工具评估准确度与完整性，涉及 Merqury、CRAQ、Inspector、GCI、compleasm、LTR Assembly Index (LAI)、QUAST 与 gfastats。单一指标无法反映全部组装缺陷。在碱基准确度与分型层面，Merqury 将组装中的 k-mer 与未组装的高准确度读长作比较，无需参考基因组即可计算碱基质量值（QV）、完整性与分型质量。基因空间完整性由 compleasm 负责评估，该工具基于 miniprot 重新实现了 BUSCO 并沿用同一套谱系数据集，在大型植物组装上速度更快且结果往往更准；在人类 T2T-CHM13 组装测试中，其运行速度为 BUSCO 的 14 倍，报告完整性为 99.6%（BUSCO 为 95.7%），接近 99.5% 的注释完整性。重复序列区的连续性则由 LTR Assembly Index (LAI) 补充衡量，该指标由 LTR_retriever 过滤出的高可信 LTR 反转录转座子集合计算，按组装中保留的完整 LTR 比例打分，在注释前与 BUSCO 互补使用。
 
-各条目的单句简介译自英文目录，英文原句见英文版 README。
+定位组装错误还需借助读长回贴信号。CRAQ 根据软剪切（clipped）读长比对结果做无参考评估，以单碱基分辨率检测局部与结构组装错误。Inspector 依靠长读长识别大尺度与小尺度组装错误，同时支持无参考碱基纠错。GCI（Genome Continuity Inspector）基于读长回贴在单碱基分辨率计算近完整组装的连续性得分，衡量组装接近 T2T 水平的程度。基础统计与汇总表则交由 gfastats 和 QUAST 生成。其中 gfastats 面向 FASTA/GFA 格式组装文件做快速统计与处理，QUAST 统计组装连续性与错误组装指标，并可选用参考基因组作比对。
+
+组装在提交或注释前，还需配合运行污染与染色体末端核验工具，包括 NCBI FCS-GX、BlobToolKit、Tiara、tidk 与 quarTeT，五者彼此互补。提交 NCBI 前必须运行 FCS-GX，用以检测并剔除外源物种污染。被标记的 contig 仍需判定来源。BlobToolKit 通过交互式的 GC 含量、覆盖度与物种分类图识别并分离非目标序列，Tiara 利用深度学习将 contig 划分为核基因组、细胞器基因组或原核生物来源。确认 T2T 染色体两端的端粒则依靠 tidk 与 quarTeT。前者在组装序列上检索端粒重复序列并绘图，也能发现新的端粒重复单元；后者是涵盖基于参考的组装、补洞以及端粒与着丝粒识别的 T2T 分析工具包。下表汇集了本章全部工具，各条目的单句简介译自英文目录，英文原句见英文版 README。
 
 ![compleasm versus BUSCO](../../docs/figures/catalog/08_compleasm_vs_busco.jpg)
 

@@ -1,25 +1,48 @@
 # Chapter 4. RNA and Iso-Seq evidence
 
-*This chapter reproduces [README section 3](../../README.md#section-3): the section notes, the full tool table with paper, lab, tier and evaluation, and the benchmark notes. Links point back into the repository.*
+In stage A1b of eukaryotic gene annotation, short-read and long-read RNA alignments, transcript assemblies, and open reading frame (ORF) calls provide direct experimental support for gene models. Purely statistical ab initio predictors struggle to pin down exact exon boundaries, untranslated regions (UTRs), and alternative splice variants from genomic sequence alone, whereas transcriptome reads capture the actual processed transcripts produced in vivo. This chapter brings together the material from [README section 3](../../README.md#section-3), including the section notes, the complete tool table with primary papers, corresponding laboratories, authority tiers, and evaluations, and the benchmark findings. All repository links point back to the main catalog.
 
-Short-read and long-read RNA alignment, transcript assembly and ORF calling used as evidence for gene models (A1b).
+Gene structure annotation is shaped by how eukaryotic pre-mRNA is processed. After DNA is transcribed into pre-mRNA, the spliceosome recognizes the 5' splice site, branch site, and 3' splice site of each intron, excises the intervening sequence, and ligates exons into mature mRNA for translation into protein. Alongside the major U2 spliceosome that processes most introns, a minor U12 spliceosome recognizes a distinct set of non-canonical splice motifs. Non-canonical introns are easy to miss without transcript evidence. Because alternative splicing joins exons in multiple combinations, one locus can generate several transcript isoforms and distinct proteins, making static genomic sequence insufficient for reconstructing a complete transcriptome.
 
-**Needs:** short-read RNA-seq from the same genotype where possible (FASTQ or a ready `RNA_BAM`); for the S3 branch, add deep Iso-Seq / long-read RNA. [Data needs by scenario](../../README.md#data-needs)
+![Splicing from DNA to protein](../../figures/external/SCH_GSA_05_alternative_splicing_dna_mrna_protein_converted.png)
 
-**Clusters:**
-- *Short-read path* (in order): fastp, HISAT2 or STAR, Portcullis, StringTie (v3 line) or Scallop2 or Aletsch. Trim, align, filter junctions with Portcullis before assembly, then assemble: StringTie is the default; Scallop2 or Aletsch for many shallow samples. TransDecoder can then call ORFs on the assembled transcripts.
-- *Trinity route* (in order): Trinity, PASA, TransDecoder. Only when a genome-free transcript assembly is needed: PASA aligns and updates the Trinity assemblies, then TransDecoder calls ORFs.
-- *Long-read isoforms* (in order): IsoSeq (PacBio), IsoQuant or Bambu or FLAIR or Mandalorion or ESPRESSO or TAMA or FLIC (Full-length isoform constructor) or Isocall or TAGET, SQANTI3. IsoSeq preprocessing applies to PacBio reads only. Pick one isoform builder: IsoQuant is the default, FLAIR suits ONT, Mandalorion accurate reads. Always finish with SQANTI3 QC before isoforms become evidence.
-- *Long-read aligners* (alternatives): minimap2, uLTRA, deSALT. minimap2 splice mode is the default; uLTRA improves small-exon alignment when an annotation exists.
-- *Translation evidence* (complementary): RiboCode, Ribo-TISH, RiboBA, PhyloCSF++, KuPID. Use only for small ORFs, uORFs or disputed start sites; requires Ribo-seq or conservation tracks.
+*Figure. From DNA to pre-mRNA, to mature mRNA after splicing, and to protein. Image: “DNA alternative splicing.gif” by National Human Genome Research Institute, public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:DNA_alternative_splicing.gif).*
+
+![Alternative splicing isoforms](../../figures/external/SCH_GSA_04_alternative_splicing_isoforms.png)
+
+*Figure. Alternative splicing joins exons in different ways and so produces different isoforms and proteins from one gene. Image: “Alternative splicing.png” by Conidiobolus, CC0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Alternative_splicing.png).*
+
+![Splice sites and spliceosomes](../../figures/external/GSA_04_S11_splice_sites_major_minor_spliceosome.jpg)
+
+*Figure. Splice-site sequences (5' splice site, branch site, 3' splice site) and how the major (U2) and minor (U12) spliceosomes recognize them. Image: “Minor spliceosome.jpg” by Sangak, public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Minor_spliceosome.jpg).*
+
+Matching sample genotype to the reference assembly keeps alignment error low. Routine annotation workflows rely on short-read RNA-seq from the same genotype whenever possible, supplied either as raw FASTQ reads or as a pre-aligned `RNA_BAM` file. Using matched material limits single-nucleotide differences and structural divergence, curbing soft-clipping and mismapped junctions across exon boundaries. Projects taking the S3 branch add deep Iso-Seq or other long-read RNA data to resolve full-length transcripts; exact depth and library targets across workflow scenarios are detailed in [data needs by scenario](../../README.md#data-needs).
+
+The short-read path runs in a strict sequence from raw reads to candidate coding regions. Reads first pass through fastp for quality control and adapter trimming, then align to the reference genome with either HISAT2 (built on a graph-based index) or STAR (an ultrafast aligner supporting two-pass junction discovery). Filtering splice junctions before assembly prevents false introns from propagating into gene models. Running Portcullis on the alignments removes spurious splice junctions, a cleanup step shared by the REAT and Mikado annotation workflows. Transcript assembly defaults to StringTie (v3 line), which also supplies the compare track in this repository. When a project combines many shallow tissue libraries, Scallop2 (built for paired- and multi-end short reads, substituting for StringTie in S1 evidence) or Aletsch (for joint multi-sample assembly) handles low-coverage transcripts better. Once transcripts are assembled, TransDecoder calls candidate ORFs backed by sequence homology or Pfam domains. When inspecting complex loci by eye, Sashimi plots generated in ggsashimi or IGV let annotators check exon depth and splice-junction counts across samples and cell types.
 
 ![StringTie2 plant RNA-seq](../../docs/figures/catalog/03_stringtie2_plant_rnaseq.jpg)
 
 *StringTie2 transcript assembly on plant RNA-seq (Fig. 2). Kovaka et al. 2019, Genome Biol., Fig. 2, doi:10.1186/s13059-019-1910-1, PMC6912988, CC BY.*
 
+![ggsashimi versus IGV](../../figures/external/ggsashimi2018_fig1_vs_igv.jpg)
+
+*Figure. Sashimi plots from ggsashimi and IGV for 12 ENCODE samples in three cell-type groups. From Garrido-Martín et al. 2018, PLoS Computational Biology, Fig. 1, [doi:10.1371/journal.pcbi.1006360](https://doi.org/10.1371/journal.pcbi.1006360), CC BY 4.0, unchanged.*
+
+Some assemblies still require transcript reconstruction independent of the reference sequence. When local assembly gaps or high heterozygosity split reference-guided alignments, the Trinity route runs sequentially through Trinity, PASA, and TransDecoder. Trinity performs de novo (or genome-guided) assembly directly from RNA-seq reads, after which PASA (branch S14) aligns and assembles those transcripts onto the genome to construct gene structures and update existing models with UTRs and alternative isoforms. TransDecoder then calls candidate ORFs on the resulting transcripts. Reserve this route strictly for cases where genome-free transcript assembly is genuinely required.
+
+Single-molecule long reads span complete transcripts end to end and bypass the combinatorial ambiguity of short-read exon stitching. The early Sorghum Iso-Seq transcriptome survey and its TAPIS pipeline demonstrated how full-length reads correct existing gene models and recover previously missed splice isoforms in plants. For PacBio data, upstream preprocessing runs through the official IsoSeq (PacBio) workflow (refine, cluster, and collapse). That preprocessing step applies to PacBio reads only. When working across many PacBio Iso-Seq samples at once, Isocall can replace isoseq cluster/collapse for joint isoform calling. Three spliced aligners can be interchanged when mapping long RNA reads to a genome. By default, minimap2 runs in splice mode (`-ax splice`). When a reference annotation already exists, uLTRA uses it as a guide to improve alignment accuracy on small exons (distinct from the ULTRA repeat labeller in section 2), whereas deSALT uses a de Bruijn graph index suited to noisy long RNA reads.
+
+Pick a single isoform builder after preprocessing and alignment. For the S3 branch and general use, IsoQuant is the default: its intron-graph model reconstructs and quantifies transcripts reliably both with and without reference genome annotation. FLAIR fits Oxford Nanopore (ONT) datasets well, correcting, collapsing, and quantifying full-length isoforms against a reference genome, while Mandalorion targets high-accuracy full-length reads such as PacBio Iso-Seq or R2C2. Several specialized alternatives address specific experimental setups. Bambu brings context-aware transcript discovery and quantification to R/Bioconductor, whereas ESPRESSO pools all long-read alignments at a locus alongside individual read error profiles to sharpen junction and isoform calls on error-prone reads. For collapsing redundant models and adding Iso-Seq annotation utilities, TAMA remains an option; FLIC (Full-length isoform constructor) integrates biological replicate concordance with TSS and polyA peak calling when reference annotations are absent; and TAGET pairs CNN-based splice-site correction with isoform classification and expression quantification.
+
 ![IsoQuant real reads](../../docs/figures/catalog/07_isoquant_real_reads.jpg)
 
 *IsoQuant on real long RNA reads (Fig. 2). The source panel is short (719×189). Prjibelski et al. 2023, Nat. Biotechnol., Fig. 2, doi:10.1038/s41587-022-01565-y, PMC10344776, CC BY.*
+
+![FLAIR transcript categories](../../figures/external/flair2019_fig6_transcript_structural_categories.jpg)
+
+*Figure. Structural categories, exon counts and lengths of transcripts identified by FLAIR from Nanopore data, compared with StringTie on Illumina data. From Soneson et al. 2019, Nature Communications, Fig. 6, [doi:10.1038/s41467-019-11272-z](https://doi.org/10.1038/s41467-019-11272-z), CC BY 4.0, unchanged.*
+
+Long-read models still carry reverse-transcription artifacts and truncated fragments despite spanning single molecules. Every long-read isoform set must pass SQANTI3 quality control (branch S3) before entering gene annotation as evidence. SQANTI3 classifies candidate transcripts against a reference annotation and orthogonal evidence into full splice match (FSM), incomplete splice match (ISM), novel in catalog (NIC), and novel not in catalog (NNC) categories and their subcategories, filtering out low-confidence artifacts and reducing transcript redundancy. Evidence-driven annotation benchmarks confirm that structural-category composition directly affects gene predictor training accuracy, while PacBio read-subsampling curves separate ab initio, evidence-based, and evidence-driven performance across sequencing depths. Do not skip this filtering step.
 
 ![SQANTI3 structural categories](../../figures/external/sqanti3_2024_fig1_structural_categories.png)
 
@@ -33,26 +56,9 @@ Short-read and long-read RNA alignment, transcript assembly and ORF calling used
 
 *Figure. Gene prediction performance against the fraction of PacBio reads sampled, comparing ab initio, evidence-based and evidence-driven strategies. From Paniagua et al. 2025, Genome Research, Fig. 3, [doi:10.1101/gr.279864.124](https://doi.org/10.1101/gr.279864.124), CC BY 4.0, unchanged.*
 
-![FLAIR transcript categories](../../figures/external/flair2019_fig6_transcript_structural_categories.jpg)
+Standard RNA-seq and Iso-Seq models leave open questions around small ORFs, upstream ORFs (uORFs), and disputed translation start sites. Resolving those cases calls for complementary translation or evolutionary conservation tracks. From ribosome-profiling data, RiboCode detects actively translated ORFs, Ribo-TISH identifies translation initiation sites and novel ORFs using QTI-seq or regular Ribo-seq, and RiboBA applies a bias-aware probabilistic model across Ribo-seq protocols to improve exact nucleotide- and codon-level P-site assignment. Where Ribo-seq is unavailable, PhyloCSF++ evaluates protein-coding potential from codon-substitution patterns across multi-species alignments. Grouped in this complementary toolset, KuPID handles k-mer-based upstream preprocessing of long RNA reads to aid downstream discovery of novel isoforms. Once a finished genome annotation is in place, differential alternative splicing across replicated conditions moves downstream to rMATS.
 
-*Figure. Structural categories, exon counts and lengths of transcripts identified by FLAIR from Nanopore data, compared with StringTie on Illumina data. From Soneson et al. 2019, Nature Communications, Fig. 6, [doi:10.1038/s41467-019-11272-z](https://doi.org/10.1038/s41467-019-11272-z), CC BY 4.0, unchanged.*
-
-![ggsashimi versus IGV](../../figures/external/ggsashimi2018_fig1_vs_igv.jpg)
-
-*Figure. Sashimi plots from ggsashimi and IGV for 12 ENCODE samples in three cell-type groups. From Garrido-Martín et al. 2018, PLoS Computational Biology, Fig. 1, [doi:10.1371/journal.pcbi.1006360](https://doi.org/10.1371/journal.pcbi.1006360), CC BY 4.0, unchanged.*
-
-![Alternative splicing isoforms](../../figures/external/SCH_GSA_04_alternative_splicing_isoforms.png)
-
-*Figure. Alternative splicing joins exons in different ways and so produces different isoforms and proteins from one gene. Image: “Alternative splicing.png” by Conidiobolus, CC0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Alternative_splicing.png).*
-
-![Splicing from DNA to protein](../../figures/external/SCH_GSA_05_alternative_splicing_dna_mrna_protein_converted.png)
-
-*Figure. From DNA to pre-mRNA, to mature mRNA after splicing, and to protein. Image: “DNA alternative splicing.gif” by National Human Genome Research Institute, public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:DNA_alternative_splicing.gif).*
-
-![Splice sites and spliceosomes](../../figures/external/GSA_04_S11_splice_sites_major_minor_spliceosome.jpg)
-
-*Figure. Splice-site sequences (5' splice site, branch site, 3' splice site) and how the major (U2) and minor (U12) spliceosomes recognize them. Image: “Minor spliceosome.jpg” by Sangak, public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Minor_spliceosome.jpg).*
-
+The table below compiles every tool covered in this chapter. Each entry lists its workflow role, typical use case, primary publication, corresponding author and institution, authority tier with citation count, and evaluation notes alongside repository activity.
 
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|
@@ -88,4 +94,4 @@ Short-read and long-read RNA alignment, transcript assembly and ORF calling used
 | Sorghum Iso-Seq transcriptome survey | alternative | Early plant study showing how single-molecule full-length reads revise gene models and uncover missed isoforms. | [Nature Communications 2016](https://doi.org/10.1038/ncomms11706) | Anireddy S. N. Reddy (Colorado State University) | standard · 744 | Paper: “Here we sequenced the sorghum transcriptome using Pacific Biosciences single-molecule real-time long-read isoform sequencing and developed a pipeline called TAPIS (Transcriptome Analysis Pipeline for Isoform Sequencing) to identify full-length splice isoforms …” |
 | [rMATS](https://github.com/Xinglab/rmats-turbo) | alternative | Detects differential alternative splicing events between conditions with replicates; downstream of a finished annotation. | [Proceedings of the National Academy of Sciences 2014](https://doi.org/10.1073/pnas.1419161111) | Yi Xing | standard · 3063 | Authors: “The performance of rMATS is evaluated by the analysis of simulated and real RNA-Seq data. rMATS outperformed two existing methods for replicate RNA-Seq data in all simulation settings, and RT-PCR yielded a high validation rate (94%) in an RNA-Seq dataset of …”; GitHub last push 2026-08 |
 
-> Benchmark note: RGASP benchmark: most tools find exons and junctions well, but assembling complete isoforms stays a major challenge (doi:10.1038/nmeth.2714). LRGASP: longer, more accurate long reads gave more accurate transcripts than extra depth, and reference-based tools did best in well-annotated genomes (doi:10.1038/s41592-024-02298-3).
+Large-scale consortium benchmarks reinforce these workflow choices. In the RGASP benchmark (doi:10.1038/nmeth.2714), most short-read tools located exons and splice junctions accurately, yet assembling complete full-length isoforms remained a major challenge. In the LRGASP benchmark (doi:10.1038/s41592-024-02298-3), longer and more accurate long reads improved transcript accuracy more than extra sequencing depth, and reference-based methods delivered the strongest results in well-annotated genomes.
