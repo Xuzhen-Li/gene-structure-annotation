@@ -32,6 +32,10 @@ DNA language-model gene predictors, used here as an S13 compare track unless a d
 *Figure. Exon- and gene-level F1 of Tiberius for test species against their divergence time from mouse. From Gabriel et al. 2024, Bioinformatics, Fig. 4, [doi:10.1093/bioinformatics/btae685](https://doi.org/10.1093/bioinformatics/btae685), CC BY 4.0, unchanged.*
 
 
+![PlantGFM gene generation and evaluation](../../figures/external/GSA_07_S06_plantgfm2026_fig2_gene_prediction_benchmark.jpg)
+
+*Figure. The plant DNA language model PlantGFM used to generate new gene sequences: the generation workflow, the share of natural genes, generated sequences and negative-control sequences in which Helixer and AUGUSTUS predict a gene, screening of candidate generated genes, language embeddings of natural and generated sequences, and AlphaFold2 models of two generated proteins. From Li et al. 2026, Advanced Science, Fig. 2, [doi:10.1002/advs.75772](https://doi.org/10.1002/advs.75772), CC BY 4.0, unchanged.*
+
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|
 | [Carbon-A + Carbon Annotation Database (CADB)](https://huggingface.co/HuggingFaceBio/Carbon-A-1.2B) | alternative | 1.2B-parameter encoder predicting protein-coding genes from DNA across eukaryotes with per-gene confidence; CADB applies it to GenBank assemblies (566M loci). | [bioRxiv (Cold Spring Harbor Laboratory) 2026](https://doi.org/10.64898/2026.10.20.760448) | Qiuyi Li (Beijing Academy of Artificial Intelligence) | newer · 0 | Authors: “Across 42 benchmark genomes, Carbon-A achieves the highest overall nucleotide-, exon-, and gene-level F1 scores among the evaluated models.” |

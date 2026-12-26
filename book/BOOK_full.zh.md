@@ -336,6 +336,18 @@
 *图：嵌合错误注释示例：RefSeq 把两个基因合成一个模型，Helixer 预测为两个基因；图中附 RNA-seq 覆盖和预测结构。引自 Bachler et al. 2025，《BMC Genomics》，图 4，[doi:10.1186/s12864-025-11765-w](https://doi.org/10.1186/s12864-025-11765-w)，CC BY 4.0，未作修改。*
 
 
+![Merqury copy-number spectra](../figures/external/GSA_02_S04_merqury2020_fig1_spectra_cn_arabidopsis.jpg)
+
+*图：拟南芥（Arabidopsis thaliana）各组装的 Merqury 拷贝数谱（spectra-cn）：仅由读段得到的 k-mer 谱（标出 1 拷贝和 2 拷贝峰），以及按每个 k-mer 在组装中出现次数着色的谱。引自 Rhie et al. 2020，《Genome Biology》，图 1，[doi:10.1186/s13059-020-02134-9](https://doi.org/10.1186/s13059-020-02134-9)，CC BY 4.0，未作修改。*
+
+![PlantGFM gene generation and evaluation](../figures/external/GSA_07_S06_plantgfm2026_fig2_gene_prediction_benchmark.jpg)
+
+*图：植物 DNA 语言模型 PlantGFM 用于生成新的基因序列：生成流程；Helixer 和 AUGUSTUS 在天然基因、生成序列和阴性对照序列中预测到基因的比例；候选生成基因的筛选；天然基因与生成序列的语言模型嵌入；以及两个生成蛋白的 AlphaFold2 预测结构。引自 Li et al. 2026，《Advanced Science》，图 2，[doi:10.1002/advs.75772](https://doi.org/10.1002/advs.75772)，CC BY 4.0，未作修改。*
+
+![AGAT annotation-merging output](../figures/external/GSA_13_S04_agat_docs_aggregate_two_annotations.png)
+
+*图：AGAT 注释合并的输出示例：同一区域的两套注释（橙色和绿色基因模型），以及分别用 agat_sp_complement_annotations.pl 和 agat_sp_merge_annotations.pl 合并后的结果。图片：来自 [AGAT 官方文档](https://github.com/NBISweden/AGAT/blob/master/docs/howto/how_to_aggregate_annotation.md)（NBISweden/AGAT）的“aggregate_annotations.png”，GPL-3.0，未作修改。*
+
 | 工具 | 角色 | 用途 / 何时用 | 原始论文 | 实验室（通讯作者，机构） | 权威度（档位 · 被引） | 评价（出处） |
 |---|---|---|---|---|---|---|
 | [hifiasm](https://github.com/chhylp123/hifiasm) | 默认（HiFi） | 面向 PacBio HiFi 读长的单倍型分型从头组装工具（支持 trio、Hi-C 或超长读长分型模式）。 | [Nature Methods 2021](https://doi.org/10.1038/s41592-020-01056-5) | Heng Li (Harvard University) | 标准 · 6724 次 | GitHub 最后提交 2026-05 |

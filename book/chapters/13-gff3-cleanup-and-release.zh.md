@@ -20,6 +20,10 @@ GFF3 清理、格式校验与提交（last-mile 06、A6）。
 *图：真核基因的组成部分：启动子、增强子、5' 和 3' UTR、外显子、内含子、可变剪接，以及它们编码的蛋白结构域。图片：[Gene structure eukaryote 2 annotated.svg](https://commons.wikimedia.org/wiki/File:Gene_structure_eukaryote_2_annotated.svg)，Thomas Shafee，CC BY 4.0，来自 Wikimedia Commons。*
 
 
+![AGAT annotation-merging output](../../figures/external/GSA_13_S04_agat_docs_aggregate_two_annotations.png)
+
+*图：AGAT 注释合并的输出示例：同一区域的两套注释（橙色和绿色基因模型），以及分别用 agat_sp_complement_annotations.pl 和 agat_sp_merge_annotations.pl 合并后的结果。图片：来自 [AGAT 官方文档](https://github.com/NBISweden/AGAT/blob/master/docs/howto/how_to_aggregate_annotation.md)（NBISweden/AGAT）的“aggregate_annotations.png”，GPL-3.0，未作修改。*
+
 | 工具 | 角色 | 用途 / 何时用 | 原始论文 | 实验室（通讯作者，机构） | 权威度（档位 · 被引） | 评价（出处） |
 |---|---|---|---|---|---|---|
 | [SeqKit 2](https://github.com/shenwei356/seqkit) | 备选 | FASTA/Q 序列处理工具包（统计、检索、翻译、去冗余等）。 | [iMeta 2024](https://doi.org/10.1002/imt2.191) | Wei Shen (Second Affiliated Hospital of Chongqing Medical University) | 标准 · 667 次 | 作者摘要原句：“SeqKit2 consistently outperforms its predecessor, albeit with marginally higher memory usage, while maintaining competitive runtimes against other tools.”；GitHub 最后提交 2026-11 |
