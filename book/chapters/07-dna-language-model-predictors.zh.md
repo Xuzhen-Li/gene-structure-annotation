@@ -1,15 +1,12 @@
 # 第 7 章 DNA 语言模型预测
 
-*本章收录[主页第 6 节](../../README.zh.md#section-6)：该节说明、含论文、实验室、权威度和评价的完整工具表，以及评测要点。链接指回仓库。*
+深度学习进入真核基因组注释领域后，基于 DNA 语言模型的基因预测逐渐发展为一条独立的技术路线。本章内容对应仓库[主页第 6 节](../../README.zh.md#section-6)，收录该节的工具说明、评测要点，以及附带原始论文、实验室、权威度与评价出处的完整工具表，文中相对链接均指回主仓库。这类工具在本库中的定位相当克制。除非另有书面说明，基于 DNA 语言模型的基因预测工具仅作为 S13 对照轨道运行，输出结果也只用于对照参考，不直接充当主流程的最终注释模型。部署常规 S13 对照轨道需要两项基础条件：一份已完成 soft-mask 的基因组，以及足以支撑模型推理的 GPU 算力；不同应用场景的具体输入规范可参阅[按场景列出的数据需求](../../README.zh.md#data-needs)。
 
-基于 DNA 语言模型的基因预测工具；除非另有书面说明，在本库中仅作 S13 对照轨道。
+按输出形态与下游衔接方式划分，现有工具可分为三个功能层级，不同模型在注释链条中的落点差异明显。第一类为基于语言模型的基因预测工具，内部各方案彼此可替代，代表方案包括 Carbon-A + Carbon Annotation Database (CADB) 与 GENATATORs；这类工具能够直接从序列输出基因模型，但在本库中仅作对照轨道，结果在采信前必须先用 BUSCO 和 PSAURON 核对。第二类为碱基级切分模型，内部方案同样彼此可替代，包括 SegmentNT、Nucleotide Transformer v3 (NTv3) 与 GENA-LM；它们以单碱基分辨率逐位点输出外显子、内含子和剪接位点的概率分布，适合作为注释提示。这类输出不能直接用作最终模型。
 
-**需要：** 已做 soft-mask 的基因组，以及运行常规 S13 对照所需的 GPU。除非另有书面说明，输出结果仅作对照轨道。[按场景列出的数据需求](../../README.zh.md#data-needs)
+第三类模型与前两类构成互补关系。这类只提供特征的基础模型本身不输出基因结构，其中基于植物基因组训练的 AgroNT 与 PlantCaduceus 以及跨物种的 Evo 2，主要对外提供序列嵌入与变异效应等表征。除上述三组工具外，本章表格还收录了 DNABERT、早期版本的 Nucleotide Transformer（NTv3 之前的 v1/v2）以及长上下文模型 HyenaDNA，它们属于早期需按任务微调的预训练底座或研究向长序列模型，均不直接充当基因预测器。
 
-**分组：**
-- *基于语言模型的基因预测*（可替代）：Carbon-A + Carbon Annotation Database (CADB)、GENATATORs。仅作对照轨道；采信前先用 BUSCO 和 PSAURON 核对。
-- *碱基级切分模型*（可替代）：SegmentNT、Nucleotide Transformer v3 (NTv3)、GENA-LM。逐碱基输出外显子/内含子/剪接位点概率；适合作为提示，不能直接用作最终模型。
-- *基础模型（只提供特征）*（互补）：AgroNT、PlantCaduceus、Evo 2。基于植物训练的 AgroNT、PlantCaduceus 以及跨物种的 Evo 2：提供序列嵌入与变异效应，不直接输出基因模型。
+要看清 DNA 语言模型在基因结构预测中的长短板，可以先对照成熟的端到端神经网络预测框架。单靠逐碱基打分很难保证基因结构自洽。在 Helixer 与 Tiberius 的设计中，前端均以卷积层和 LSTM 模块从序列中逐碱基推断状态概率（Helixer 进一步借助双向 LSTM 同时输出类别与相位概率），末端再由 HMM 层将逐碱基概率整理为完整的基因结构。下方两幅架构图分别展示了 Helixer 的预测过程与 Tiberius 的 CNN-LSTM 结构。
 
 ![Helixer prediction process](../../figures/external/helixer2026_fig3_prediction_process.png)
 
@@ -19,9 +16,13 @@
 
 *图：Tiberius 的 CNN-LSTM 结构，最后由 HMM 层给出完整的基因结构。引自 Gabriel et al. 2024，《Bioinformatics》，图 1，[doi:10.1093/bioinformatics/btae685](https://doi.org/10.1093/bioinformatics/btae685)，CC BY 4.0，未作修改。*
 
+与带显式 HMM 解码层的基因预测器相比，直接执行碱基级切分的 DNA 语言模型更容易受到输入窗口位置的影响。在 Ebbert 等人对 APOE 的评测中，随着目标核苷酸在输入序列中所处位置的变化，SegmentNT 给出的外显子概率随之偏移。受这种位置偏差制约，碱基级切分模型的原始概率难以独立稳定成模。原始概率只适合作为下游注释提示。
+
 ![SegmentNT position bias](../../figures/external/segmentnt2026_fig2_position_bias_apoe.jpg)
 
 *图：SegmentNT 对 APOE 给出的外显子概率，随核苷酸在输入序列中的位置而变化。引自 Ebbert et al. 2026，《Nucleic Acids Research》，图 2，[doi:10.1093/nar/gkag704](https://doi.org/10.1093/nar/gkag704)，CC BY 4.0，未作修改。*
+
+评估神经网络或 DNA 语言模型基因预测器时，不能只看单一物种或单一碱基指标。外显子准确不代表完整基因准确。Holst 等人在人、牛和白鲸基因组上对比了 HelixerPost 脊椎动物模型、哺乳动物模型以及含 soft-mask 输入的 Tiberius，从外显子、内含子和基因三个层级呈现了精确率与召回率的差异，表明训练类群范围与 soft-mask 输入处理都会影响实际表现。Gabriel 等人进一步以测试物种与小鼠的分化时间为横轴，绘制了 Tiberius 的外显子和基因水平 F1，反映出跨物种预测精度受进化距离制约。面对缺少近缘训练数据的非模式物种时，将语言模型结果限定为 S13 对照轨道并在采信前用 BUSCO 和 PSAURON 复核，是控制注释误差的稳妥做法。
 
 ![Helixer precision and recall](../../figures/external/helixer2026_fig2_pr_vertebrate_mammals.png)
 
@@ -35,6 +36,8 @@
 ![PlantGFM gene generation and evaluation](../../figures/external/GSA_07_S06_plantgfm2026_fig2_gene_prediction_benchmark.jpg)
 
 *图：植物 DNA 语言模型 PlantGFM 用于生成新的基因序列：生成流程；Helixer 和 AUGUSTUS 在天然基因、生成序列和阴性对照序列中预测到基因的比例；候选生成基因的筛选；天然基因与生成序列的语言模型嵌入；以及两个生成蛋白的 AlphaFold2 预测结构。引自 Li et al. 2026，《Advanced Science》，图 2，[doi:10.1002/advs.75772](https://doi.org/10.1002/advs.75772)，CC BY 4.0，未作修改。*
+
+下表汇总了本章收录的全部 11 个工具。表格完整列出各工具的原始论文、通讯作者实验室、权威度档位、被引次数与评价出处，读表时需同时留意方法成熟度与证据来源。DNABERT、早期版本的 Nucleotide Transformer 与 Evo 2 已积累较高引用量，属于本领域的标准基线；AgroNT、PlantCaduceus、GENA-LM 与 HyenaDNA 也已具备较成熟的社区验证；SegmentNT 虽已发表于期刊，引用仍在积累期。直接面向基因预测的 Carbon-A、NTv3 与 GENATATORs 仍处于预印本或早期发布阶段，表中评价多引自作者摘要原句（GENATATORs 无摘要或仓库说明可引，须查阅原文），独立第三方基准尚不充分，纳入实际流程前应结合目标物种的实测表现独立核验。
 
 | 工具 | 角色 | 用途 / 何时用 | 原始论文 | 实验室（通讯作者，机构） | 权威度（档位 · 被引） | 评价（出处） |
 |---|---|---|---|---|---|---|

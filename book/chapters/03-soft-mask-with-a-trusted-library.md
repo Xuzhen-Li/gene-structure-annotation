@@ -1,24 +1,24 @@
 # Chapter 3. Soft-mask with a trusted library
 
-*This chapter reproduces [README section 2](../../README.md#section-2): the section notes, the full tool table with paper, lab, tier and evaluation, and the benchmark notes. Links point back into the repository.*
+Before gene structural annotation begins, repetitive sequences are soft-masked against a trusted transposable element (TE) library, or low-complexity sequences are masked directly. This chapter corresponds to [README section 2](../../README.md#section-2), consolidating the methodological notes, benchmarking criteria, and the complete tool table with original papers, laboratories, authority tiers, and evaluations, with all links pointing back into the repository. Neither this repository nor this section builds TE libraries; this stage handles soft-masking only. Input requires a trusted TE library from TE-Lib or another curated library, and exact prerequisites across analysis scenarios are listed in [Data needs by scenario](../../README.md#data-needs).
 
-Masking repeats with a trusted TE library, or low-complexity masking. This repo does not build TE libraries.
+Production masking relies on two complementary tool clusters. In the library and masker cluster, Dfam and RepeatMasker work together. The default path, A0, runs the TE-Lib library through RepeatMasker with `-xsmall` to produce soft-masked sequence, while Dfam adds known TE families and profile HMMs. When centromeres or long satellite arrays are present, a second complementary cluster covering tandem and satellite repeats supplements the mask through Tandem Repeats Finder (TRF), ULTRA, and TRASH. Calls from these tools are added to the mask: ULTRA provides probabilistic labeling of tandem and low-complexity repeats, while TRASH also classifies centromeric arrays and can mask or flag T2T centromeres prior to gene finding. If repeat annotations already exist as BED or GFF intervals, the general-purpose utility BEDTools (maskfasta) converts them into a soft-masked FASTA file with `maskfasta -soft`.
 
-**Needs:** a trusted TE library from TE-Lib (or another curated library). This section only soft-masks; it does not build a TE library. [Data needs by scenario](../../README.md#data-needs)
+A third cluster groups library-free and library-building tools that act as alternatives strictly for comparison: WindowMasker, Red, and Earl Grey. WindowMasker masks over-represented k-mers without a library, and Red detects both transposons and simple repeats de novo without relying on a library. Earl Grey wraps RepeatModeler2 and RepeatMasker to build and apply its own repeat library. All three exist solely as comparison tracks against the A0 mask and never replace the TE-Lib library on the default path. The summary table below also lists RepeatModeler2 and EDTA as upstream library sources. RepeatModeler2 constructs a de novo repeat library for a new genome, and EDTA combines LTR, TIR, and Helitron detectors with redundancy filtering to supply plant genome soft-masking libraries; both appear here to trace library provenance, while library construction itself stays in TE-Lib.
 
-**Clusters:**
-- *Library and masker* (complementary): Dfam, RepeatMasker. Default A0: the TE-Lib library (Dfam adds known families) run through RepeatMasker.
-- *Tandem and satellite repeats* (complementary): Tandem Repeats Finder (TRF), ULTRA, TRASH. Add to the mask when centromeres or long satellites are present; TRASH also classifies centromeric arrays.
-- *Library-free and library-build (compare only)* (alternatives): WindowMasker, Red, Earl Grey. WindowMasker and Red mask without a library; Earl Grey builds and applies its own library. All three are only for comparison with the A0 mask and never replace the TE-Lib library on the default path.
+Assessing a soft-masking run starts with the accuracy of the underlying TE library. Because a masker aligns the genome against whatever consensus sequences it receives, classification errors in the library propagate directly into masked coordinates. Comparing misclassification rates between manually curated and automated libraries across model species shows how closely a de novo build approaches curated accuracy. The figure below from Ou et al. (2019) compares TE misclassification rates for curated versus EDTA-generated libraries in rice, maize, and *Drosophila*.
 
 ![EDTA library benchmark](../../figures/external/edta2019_fig6_benchmark_misclassification.jpg)
 
 *Figure. Benchmark of the EDTA pipeline: TE misclassification rates for curated versus EDTA-generated libraries in rice, maize and Drosophila. From Ou et al. 2019, Genome Biology, Fig. 6, [doi:10.1186/s13059-019-1905-y](https://doi.org/10.1186/s13059-019-1905-y), CC BY 4.0, unchanged.*
 
+Genome-wide error summaries should be paired with manual boundary inspection at individual gene loci. Short repetitive elements frequently sit adjacent to coding exons or inside untranslated regions (UTRs), where competing tools often call different start and end coordinates. Spot-checking representative loci in IGV shows whether repeat boundaries remain tight around the insertion or bleed into neighboring gene features. The IGV view below from Hu et al. (2024) compares TE boundaries called by different tools for a small MITE insertion inside the UTR of the rice *Ghd2* gene.
+
 ![Repeat annotation at a gene locus](../../figures/external/GSA_03_S03_hite2024_fig7_smite_gene_locus_igv.jpg)
 
 *Figure. IGV view of a small MITE insertion in the UTR of the rice Ghd2 gene, comparing TE boundaries called by different tools. From Hu et al. 2024, Nature Communications, Fig. 7, [doi:10.1038/s41467-024-49912-8](https://doi.org/10.1038/s41467-024-49912-8), CC BY 4.0, unchanged.*
 
+The table below catalogs all 11 tools and resources referenced in this chapter, spanning the default masker, public repeat database, tandem and satellite callers, comparison tracks, upstream library builders, and interval conversion utility. Each entry lists its workflow role, primary use case, original paper, corresponding laboratory, authority tier and citation count, and evaluation notes drawn from published abstracts or code repositories.
 
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|

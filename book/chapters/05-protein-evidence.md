@@ -1,31 +1,36 @@
 # Chapter 5. Protein evidence
 
-*This chapter reproduces [README section 4](../../README.md#section-4): the section notes, the full tool table with paper, lab, tier and evaluation, and the benchmark notes. Links point back into the repository.*
+Aligning external protein sequences to a target genome supplies two forms of structural annotation evidence: exon, intron, and start/stop hints for statistical gene predictors, or homology-based gene drafts used as A2 inputs. Because purifying selection constrains amino acid substitutions more tightly than nucleotide divergence, homologous proteins remain detectable across wider evolutionary distances than transcripts. They recover coding regions even when RNA-seq data are unavailable or when genes are expressed only in unsampled tissues and developmental stages. Extending the catalog notes in [README section 4](../../README.md#section-4), this chapter covers protein dataset preparation, tool groupings, and benchmark behavior, followed by the complete tool table with primary papers, laboratories, citation tiers, evaluations, and links pointing back into the repository.
 
-Protein-to-genome alignment that supplies hints or homology drafts (A2 inputs).
+Every protein-evidence workflow begins with a reference protein set (`PROTEIN_DB`), assembled either from closely related annotated species or from a curated public database. Tools such as miniprot, GeneMark-EP, and GALBA / GeMoMa map these proteins directly onto the genome assembly. Building `PROTEIN_DB` involves a practical trade-off. Close relatives provide accurate splice boundaries and lineage-specific orthologs, while curated databases limit false signals from poorly annotated proteomes; including excessive sequence redundancy, however, inflates genome-wide alignment time without adding proportional recall. For concrete input combinations across different sequencing and annotation setups, see [Data needs by scenario](../../README.md#data-needs).
 
-**Needs:** a protein set (`PROTEIN_DB`) from close species or a curated database, for alignment to the genome (miniprot, GeneMark-EP, GALBA / GeMoMa). [Data needs by scenario](../../README.md#data-needs)
+Protein-to-genome aligners fall into two functional clusters defined by computational scale and output format: genome-wide protein hints and exact per-locus alignment. The genome-wide protein hints cluster consists of interchangeable alternatives including miniprot, ProtHint, MetaEuk, Spaln, and GenomeThreader. In current pipelines, miniprot is the default choice for fast spliced alignment and is the aligner adopted by both GALBA and GALBA2. ProtHint handles the protein-evidence step inside the BRAKER (GeneMark-EP+/ETP) modes, converting spliced cross-species protein alignments into scored intron and start/stop hints. Spaln and GenomeThreader represent earlier spliced aligners capable of mapping either proteins or cDNA, with Spaln incorporating species-specific splice parameters for selected clades. MetaEuk differs in output type. Built on MMseqs2, it emits eukaryotic gene models directly and does not generate hint files, making it suitable solely as a quick protein-only second opinion.
 
-**Clusters:**
-- *Genome-wide protein hints* (alternatives): miniprot, ProtHint, MetaEuk, Spaln, GenomeThreader. miniprot is the default and is what GALBA2 uses; ProtHint is the protein-evidence step of the BRAKER (GeneMark-EP+/ETP) modes. MetaEuk outputs gene models, not hints: use it only as a quick protein-only second opinion.
-- *Exact per-locus alignment* (alternatives): Exonerate, Scipio, GeneWise. Slow; use on a few loci during curation rather than genome-wide.
+Plant genomes pose particular difficulty for protein-guided gene prediction because abundant transposable elements and expanded multi-copy gene families produce frequent partial hits and paralogous alignments. To evaluate how well automated protein-evidence pipelines perform under these conditions, Brůna et al. (2023) measured GALBA's gene prediction accuracy on plant datasets using the F1 metric. The figure below shows those plant benchmark results.
 
 ![GALBA plant F1](../../docs/figures/catalog/04_galba_f1_plants.jpg)
 
 *GALBA protein-to-genome gene prediction on plant data (Fig. 5). Brůna et al. 2023, BMC Bioinformatics, Fig. 5, doi:10.1186/s12859-023-05449-z, PMC10472564, CC BY.*
 
+Internally, GALBA links fast spliced alignment to hidden Markov model prediction in three sequential stages. First, miniprot maps the reference protein set onto the target genome; next, miniprothint filters and scores the candidate alignments to extract reliable exon and intron hints; finally, AUGUSTUS uses this protein evidence to train species-specific parameters and predict genes genome-wide. Separating alignment from statistical decoding lets miniprot absorb the heavy search workload while AUGUSTUS reconstructs poorly conserved terminal exons and lineage-specific loci.
+
 ![GALBA pipeline](../../figures/external/galba2023_fig1_pipeline.png)
 
 *Figure. The GALBA pipeline: miniprot aligns proteins to the genome, miniprothint scores the alignments, and AUGUSTUS is trained and run with this protein evidence. From Brůna et al. 2023, BMC Bioinformatics, Fig. 1, [doi:10.1186/s12859-023-05449-z](https://doi.org/10.1186/s12859-023-05449-z), CC BY 4.0, unchanged.*
+
+Across seven genomes smaller than 500 Mb, Brůna et al. (2023) compared gene-level sensitivity and specificity among raw miniprot alignments, GALBA, BRAKER2, and GeneMark variants. Direct protein mappings rarely recover complete gene sets on their own. Although miniprot runs rapidly, raw alignments miss genes absent from `PROTEIN_DB` and often leave non-conserved terminal exons incomplete. Feeding scored protein hints into GALBA, BRAKER2, or GeneMark variants integrates splice-site models and coding composition from the target assembly, yielding a tighter balance between sensitivity and specificity.
 
 ![GALBA sensitivity and specificity](../../figures/external/galba2023_fig3_sn_sp_small_genomes.png)
 
 *Figure. Gene-level sensitivity and specificity of miniprot alignments, GALBA, BRAKER2 and GeneMark variants on seven genomes smaller than 500 Mb. From Brůna et al. 2023, BMC Bioinformatics, Fig. 3, [doi:10.1186/s12859-023-05449-z](https://doi.org/10.1186/s12859-023-05449-z), CC BY 4.0, unchanged.*
 
+Alongside hint-driven pipelines, homology predictors such as GeMoMa project annotated gene structures and exon phase information directly from reference genomes to construct homology drafts. Keilwagen et al. (2018) evaluated GeMoMa on *D. melanogaster* using different individual or multiple reference species to measure how reference selection affects gene sensitivity and specificity. Reference choice directly sets the ceiling for homology projection. Combining multiple moderately close relatives recovers orthologs missing from any single reference genome, though downstream filtering remains necessary to control false positives from redundant hits.
+
 ![GeMoMa reference species](../../figures/external/gemoma2018_fig3_sn_sp_reference_species.jpg)
 
 *Figure. Gene sensitivity and specificity of GeMoMa on D. melanogaster using different or multiple reference species. From Keilwagen et al. 2018, BMC Bioinformatics, Fig. 3, [doi:10.1186/s12859-018-2203-5](https://doi.org/10.1186/s12859-018-2203-5), CC BY 4.0, unchanged.*
 
+A second cluster of interchangeable tools addresses exact per-locus alignment, comprising Exonerate, Scipio, and GeneWise. Because dynamic-programming spliced alignment is computationally slow, these programs are reserved for manual curation of a small number of loci and are avoided for genome-wide scans. Exonerate provides generic sequence alignment with flexible protein2genome spliced models; Scipio maps known proteins back to genomic sequences to reconstruct very short exons and exact exon-intron boundaries for selected gene family members; and GeneWise offers classic frameshift-tolerant alignment, remaining useful as a reference check against miniprot and Spaln at difficult loci. The table below summarizes the role, intended use, primary publication, research laboratory, citation tier, and evaluation source for all eight tools.
 
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|

@@ -1,24 +1,24 @@
 # 第 3 章 用可信库做 soft-mask
 
-*本章收录[主页第 2 节](../../README.zh.md#section-2)：该节说明、含论文、实验室、权威度和评价的完整工具表，以及评测要点。链接指回仓库。*
+基因结构注释前，需要利用可信的 TE 库屏蔽重复序列，或对低复杂度序列做屏蔽处理。本章对应仓库[主页第 2 节](../../README.zh.md#section-2)，整合了该节的方法说明、评测要点，以及包含原始论文、实验室、权威度与评价出处的完整工具表，文内链接均指回仓库。本库不负责构建 TE 库，本节只做 soft-mask。运行前必须备好一份可信的 TE 库（来自 TE-Lib 或其他审定库），不同分析场景下的输入要求见[按场景列出的数据需求](../../README.zh.md#data-needs)。
 
-利用可信 TE 库屏蔽重复序列，或屏蔽低复杂度序列。本库不负责构建 TE 库。
+常规屏蔽由两组互补工具协同完成。第一组为库与屏蔽程序，由 Dfam 和 RepeatMasker 互补配合。默认路径 A0 使用 RepeatMasker 运行 TE-Lib 提供的可信库，并由 Dfam 补充已知 TE 家族的隐马尔可夫模型（profile HMM），借助 `-xsmall` 参数输出 soft-masking 结果。当基因组存在着丝粒或长卫星重复时，还需叠加第二组互补工具，即负责串联与卫星重复的 Tandem Repeats Finder (TRF)、ULTRA 与 TRASH。这些工具检出的区间应并入最终屏蔽结果，其中 TRASH 还能对着丝粒阵列进行分类，适合在基因预测前屏蔽或标记 T2T 组装的着丝粒。若已有整理好的重复注释，也可借助通用工具 BEDTools (maskfasta) 的 `maskfasta -soft` 将 BED/GFF 区间直接转换为 soft-mask 的 FASTA 文件。
 
-**需要：** 一份可信的 TE 库（来自 TE-Lib 或其他审定库）。本节仅做 soft-mask，不构建 TE 库。[按场景列出的数据需求](../../README.zh.md#data-needs)
+第三组为无库屏蔽与建库工具，包含 WindowMasker、Red 和 Earl Grey，在对照场景下彼此可替代。WindowMasker 基于高频 k-mer 直接屏蔽，Red 不依赖重复库从头检测转座子与简单重复。Earl Grey 则封装 RepeatModeler2 与 RepeatMasker，会先自建库再执行屏蔽。三者都只用作对照，用来与 A0 的屏蔽结果比较。在默认路径上，它们不能替代 TE-Lib 的库。文末表格还收录了 RepeatModeler2 和 EDTA 两款上游建库工具。前者为新基因组从头构建重复序列库，后者整合 LTR、TIR、Helitron 等检测器并过滤去冗余，是植物基因组 soft-mask 常用的库来源；将其列出只为交代上游库出处，建库工作本身仍归属 TE-Lib 模块。
 
-**分组：**
-- *库与屏蔽程序*（互补）：Dfam、RepeatMasker。默认 A0：用 RepeatMasker 跑 TE-Lib 的库（已知家族由 Dfam 补充）。
-- *串联与卫星重复*（互补）：Tandem Repeats Finder (TRF)、ULTRA、TRASH。存在着丝粒或长卫星重复时并入屏蔽结果；TRASH 还能对着丝粒阵列进行分类。
-- *无库屏蔽与建库（仅作对照）*（可替代）：WindowMasker、Red、Earl Grey。WindowMasker 和 Red 不用库直接屏蔽；Earl Grey 会自建库再屏蔽。三者都只用于和 A0 的屏蔽结果比较，在默认路径上不能替代 TE-Lib 的库。
+屏蔽质量首先取决于 TE 库的准确性。屏蔽程序按输入库执行比对，库中残留的误分类会直接传递到基因组的屏蔽区间中。比较自动化建库结果与人工整理库在不同物种里的分类误差，是检验重复库可靠性的常用方式。下图引自 Ou et al. (2019) 的基准评测，对比了水稻、玉米和果蝇中人工整理库与 EDTA 生成库的 TE 错误分类率。
 
 ![EDTA library benchmark](../../figures/external/edta2019_fig6_benchmark_misclassification.jpg)
 
 *图：EDTA 流程的基准评测：水稻、玉米和果蝇中人工整理库与 EDTA 生成库的 TE 错误分类率。引自 Ou et al. 2019，《Genome Biology》，图 6，[doi:10.1186/s13059-019-1905-y](https://doi.org/10.1186/s13059-019-1905-y)，CC BY 4.0，未作修改。*
 
+基因位点上的 TE 边界同样需要核查。全基因组层面的分类统计难以反映局部坐标偏差，而短小重复元件常插入基因的 UTR 内部，不同工具给出的起止范围往往存在分歧。借助 IGV 抽查典型基因位点，能直观比对各工具对重复边界的界定情况。下图引自 Hu et al. (2024)，展示了水稻 *Ghd2* 基因 UTR 内一个小 MITE 插入位点在不同工具下的 TE 边界比较。
+
 ![Repeat annotation at a gene locus](../../figures/external/GSA_03_S03_hite2024_fig7_smite_gene_locus_igv.jpg)
 
 *图：IGV 中一个小 MITE 插入水稻 Ghd2 基因 UTR 的位点，比较不同工具给出的 TE 边界。引自 Hu et al. 2024，《Nature Communications》，图 7，[doi:10.1038/s41467-024-49912-8](https://doi.org/10.1038/s41467-024-49912-8)，CC BY 4.0，未作修改。*
 
+下表列出本节收录的 11 项工具与资源。内容覆盖默认屏蔽程序、公开重复库、串联与卫星重复检测器、对照工具、常见上游建库流程及区间转换工具。各条目均附有角色定位、适用场景、原始论文、通讯作者实验室、权威度档位与被引次数，并保留了来自论文摘要或代码仓库的评价出处。
 
 | 工具 | 角色 | 用途 / 何时用 | 原始论文 | 实验室（通讯作者，机构） | 权威度（档位 · 被引） | 评价（出处） |
 |---|---|---|---|---|---|---|
