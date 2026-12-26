@@ -1,28 +1,32 @@
 # Chapter 13. GFF3 cleanup and release
 
-*This chapter reproduces [README section 12](../../README.md#section-12): the section notes, the full tool table with paper, lab, tier and evaluation, and the benchmark notes. Links point back into the repository.*
+Raw annotation outputs are seldom ready for release. Even after gene prediction, evidence integration, and manual curation finish, GFF3 files routinely carry duplicate identifiers, broken parent-child hierarchies, out-of-bounds coordinates, or miscalculated reading-frame phases that break genome browsers and trigger automatic rejection at public archives. Drawing on the tool inventory, literature record, and benchmark notes cataloged in [README section 12](../../README.md#section-12), this chapter covers the closing stages of GFF3 cleanup, format validation, and repository submission (last-mile 06, A6).
 
-GFF3 cleanup, validation and submission (last-mile 06, A6).
-
-**Needs:** the curated GFF and genome only, plus the METHODS / checklist fields already listed in `docs/PLAYBOOK.md`. [Data needs by scenario](../../README.md#data-needs)
+Entering the release workflow requires only the curated GFF file and its matching genome assembly, alongside the METHODS text and checklist fields already defined in `docs/PLAYBOOK.md`; readers preparing project-specific inputs can verify upstream dependencies under [Data needs by scenario](../../README.md#data-needs). Every downstream check rests on GFF3 hierarchy rules. Each annotated gene locus branches into one or more mRNA transcripts composed of exon, UTR, and CDS features, where `ID` and `Parent` tags encode containment links across rows and the CDS phase tracks reading-frame continuity across splice junctions, as shown below.
 
 ![Gene model and GFF3 rows](../../docs/figures/guide/structure_gene_model_gff3_v2.png)
 
 *Figure. A gene model is a hierarchy: one gene, one or more transcripts (mRNA), and exons made of UTR and CDS parts. The table shows the same model as GFF3 rows linked by `ID` and `Parent`, with the CDS phase. Toy coordinates, not a real locus; schematic drawn for this repository.*
 
-**Clusters:**
-- *Validate* (complementary): GenomeTools (gt gff3validator), GFF3toolkit, gxfkit, noodles. Validate before every release.
-- *Submission converters* (alternatives): table2asn, EMBLmyGFF3, Genome Annotation Generator (GAG). Use table2asn for NCBI and EMBLmyGFF3 for ENA.
-- *Utilities* (complementary): SeqKit 2, GTFtools, CrossMap. Handle sequence extraction, summary statistics and coordinate conversion between assembly versions.
+Before any file leaves the lab, a validation pass checks column syntax, feature nesting, coordinate bounds, and attribute consistency across complementary tools. GenomeTools (gt gff3validator) enforces strict GFF3 specification checks while sorting and tidying annotation graphs, whereas GFF3toolkit from the i5k Workspace@NAL provides Python utilities for quality control, structural repair, and file merging. For large genomes or high-throughput pipelines, gxfkit offers a fast Rust implementation of GFF3 and GTF conversion targeting AGAT-compatible output, while noodles supplies low-level Rust I/O libraries with GFF3 and GTF readers and writers for custom validation workflows. Validate before every release.
+
+Passing local syntax checks does not make a GFF3 file directly acceptable to public sequence archives, because major databases require repository-specific serialization and discrepancy reports. Submission converters act as direct alternatives chosen by target archive. For NCBI submissions, use table2asn, the official NCBI utility that converts GFF3 and FASTA inputs into ASN.1 submission files and generates a validation report; in legacy curation pipelines, Genome Annotation Generator (GAG) can also generate and correct NCBI `.tbl` annotation tables from GFF3. For ENA submissions, use EMBLmyGFF3 to translate GFF3 and FASTA inputs into EMBL flat files matching European Nucleotide Archive rules.
+
+Beyond validation and archive packaging, releasing a genome annotation calls for sequence extraction, summary tables, assembly coordinate lifts, and browser-ready sorting across a complementary set of utilities. SeqKit 2 handles high-speed FASTA and FASTQ processing, including sequence statistics, pattern search, translation, and deduplication, while GTFtools computes gene lengths, independent introns, UTR sets, and isoform statistics from GTF files to populate release summaries. When a reference genome moves to a newer assembly version, CrossMap transfers GFF, BED, VCF, and BAM coordinates through a chain file, for example lifting coordinates from PN40024 v4 to T2T. For genome browser deployment, GFF3sort orders records so parent features precede their children as required for tabix indexing. Teams combine these utilities as release needs dictate.
+
+Every format rule maps back to gene biology. Eukaryotic genes combine promoters, enhancers, 5' and 3' UTRs, exons, and introns, generating distinct protein domain architectures through alternative splicing. Auditing feature boundaries and CDS phases before release keeps the flat-file coordinates aligned with those underlying structural elements, summarized in the diagram below.
 
 ![Eukaryotic gene structure](../../figures/external/SCH_GSA_01_eukaryotic_gene_structure_annotated.png)
 
 *Figure. Parts of a eukaryotic gene: promoter, enhancers, 5' and 3' UTRs, exons, introns, alternative splicing and the protein domains they encode. Image: “Gene structure eukaryote 2 annotated.svg” by Thomas Shafee, CC BY 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Gene_structure_eukaryote_2_annotated.svg).*
 
+Annotation projects frequently reconcile models from separate pipelines or curation passes before final cleanup, which creates overlapping gene calls that must be resolved cleanly to prevent duplicate IDs or malformed hierarchies. AGAT separates this reconciliation into two distinct modes. Running `agat_sp_complement_annotations.pl` adds models only where the primary annotation lacks a locus, whereas `agat_sp_merge_annotations.pl` merges overlapping gene models into a unified locus structure, producing the contrasting outputs shown below.
 
 ![AGAT annotation-merging output](../../figures/external/GSA_13_S04_agat_docs_aggregate_two_annotations.png)
 
 *Figure. An AGAT annotation-merging output example: two annotations of the same region (orange and green gene models) and the result of combining them with agat_sp_complement_annotations.pl and with agat_sp_merge_annotations.pl. Image: “aggregate_annotations.png” from the [official AGAT documentation](https://github.com/NBISweden/AGAT/blob/master/docs/howto/how_to_aggregate_annotation.md) (NBISweden/AGAT), GPL-3.0, unchanged.*
+
+The table below compiles all 11 cleanup, validation, conversion, sorting, and utility tools covered in this chapter, recording each tool's role, primary use case, original publication, corresponding laboratory, citation tier, and source notes. Match tools directly to your archive and dataset size.
 
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|

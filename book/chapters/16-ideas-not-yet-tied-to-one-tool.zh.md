@@ -1,20 +1,16 @@
 # 第 16 章 尚未落到单一工具的想法
 
-*本章收录[主页第 15 节](../../README.zh.md#section-15)：该节说明、含论文、实验室、权威度和评价的完整工具表，以及评测要点。链接指回仓库。*
+本章整理了 2026-11 调研期间记录的若干基因组注释改进思路，内容对应仓库[主页第 15 节](../../README.zh.md#section-15)的文字说明、评测要点，以及包含论文、实验室、权威度与评价的完整工具表，文内链接均指回仓库。这些想法尚未落到单一工具。它们大多属于跨环节衔接规范、系统性误差梳理或人机协作设想，在完成实测前均不改变现有默认路径。各条思路所需的输入数据视具体方案而定，详细前置条件可查阅[按场景列出的数据需求](../../README.zh.md#data-needs)。按照在注释体系中的定位，这八项思路可分为流程规则、已知错误类型和 AI 辅助校对三组。
 
-2026-11 调研记录的思路。在完成实测前，不改变默认路径。
+第一组由四项彼此互补的流程规则构成。经测试验证后，这些规则将纳入本仓库流程。在重复序列屏蔽的下游交接环节，Soft-mask hand-off rule (idea) 规定结构注释直接消费外部产出的审定版 TE 库，在 METHODS 中记录库名称、版本与 sha256 校验值，并参照现有的 ProtExcluder 说明确认库中已剔除 NLR 等基因家族序列。在结构与功能的联动检查中，Family-window check using function results (idea) 将功能注释结果反馈给上游检查流程，让场景 S7 读取 gene-function-annotation 产出的 NLR/TF 基因家族窗口列表并回头复核窗口内的基因模型，家族分类器本身仍保留在功能注释目录中。为了量化每个模型与证据的一致程度，Track annotation edit distance (AED) per model 沿用 Eilbeck 等 2009 年提出并由 MAKER2 输出的注释编辑距离（AED），将其保存为发布结果中的独立一列，方便校对人员先查证据薄弱的模型。面向泛基因组分析的 Harmonise models across haplotypes before pangenome PAV 则主张在把蛋白序列交由 vitis-pangenome 分析前，先借鉴 SynGAP 的共线性方式让两套单倍型互相对照打磨，使基因 PAV 反映真实生物学差异，减少注释噪声干扰。
 
-**需要：** 视具体思路而定；在完成实测前，不改变默认路径。[按场景列出的数据需求](../../README.zh.md#data-needs)
-
-**分组：**
-- *流程规则*（互补）：Soft-mask hand-off rule (idea)、Family-window check using function results (idea)、Track annotation edit distance (AED) per model、Harmonise models across haplotypes before pangenome PAV。经测试验证后将纳入本仓库流程的规则。
-- *已知错误类型*（互补）：Chimeric mis-annotation survey、Annotation affects orthology (idea)。阐述基因模型错误如何传导至直系同源推断与功能分析。
-- *AI 辅助校对*（可替代）：GeneWhisperer、Human-AI collaborative annotation framework。目前仅停留在方案阶段；采用时必须保留人工签字确认。
+第二组聚焦已知错误类型，所含两项文献调研彼此互补，具体说明了基因模型错误如何传导至直系同源推断与功能分析。结构注释误差会向下游扩散。在 Chimeric mis-annotation survey（Bachler 等，2025）中，作者指出将相邻基因合并为单个模型的融合（嵌合）注释错误在非模式真核生物中依然普遍存在，并给出了相应的检测启发式规则。如下图所示，结合图中的 RNA-seq 覆盖信号可以看到，RefSeq 将两个相邻基因合成了一个模型，Helixer 则将其分别预测为两个基因。Annotation affects orthology (idea)（Prieto-Baños 等，2025）进一步证实，基因结构注释策略的选择会影响下游直系同源推断，在各基因组直系同源基因比例、层级直系同源群（Hierarchical Orthologous Groups）完整度，以及标准直系同源基准测试的准确率与召回率上均存在显著差异。因此，在得出跨物种结论之前，应先比对各物种所采用的注释方案。
 
 ![Chimeric mis-annotation example](../../figures/external/GSA_16_S01_chimeric_misannotation_example_bmcgenomics2025_fig4.jpg)
 
 *图：嵌合错误注释示例：RefSeq 把两个基因合成一个模型，Helixer 预测为两个基因；图中附 RNA-seq 覆盖和预测结构。引自 Bachler et al. 2025，《BMC Genomics》，图 4，[doi:10.1186/s12864-025-11765-w](https://doi.org/10.1186/s12864-025-11765-w)，CC BY 4.0，未作修改。*
 
+第三组探讨可替代的 AI 辅助校对思路。这类路线目前仅停留在方案阶段。其中，GeneWhisperer（Xiaomei Li 等，2025 年预印本）尝试以配备专用任务工具的大语言模型助手来辅助人工基因功能注释。Human-AI collaborative annotation framework（Xiaomei Li 等，2025）则提出概念框架，在 AI 工具与人工校对员之间划分基因组注释任务，通过结合人工专业经验与 AI 能力来提升注释的准确性与效率。在完成实测评估前，这类辅助路径暂不进入默认流程；即便未来采用，也必须保留人工签字确认。下表汇总了上述八项思路的适用场景、原始文献、通讯作者机构、权威度档位及出处记录，供后续实测筛选时对照查阅。
 
 | 工具 | 角色 | 用途 / 何时用 | 原始论文 | 实验室（通讯作者，机构） | 权威度（档位 · 被引） | 评价（出处） |
 |---|---|---|---|---|---|---|

@@ -1,18 +1,12 @@
 # Chapter 15. Standards and overview papers
 
-*This chapter reproduces [README section 14](../../README.md#section-14): the section notes, the full tool table with paper, lab, tier and evaluation, and the benchmark notes. Links point back into the repository.*
-
-Standards, formats and overview papers. Not a data recipe.
-
-**Needs:** not a data recipe. These are standards, formats and overview papers. [Data needs by scenario](../../README.md#data-needs)
-
-**Clusters:**
-- *Formats and naming* (complementary): Sequence Ontology, GFF3 specification, The grapevine gene nomenclature system. Rules that every release must follow.
-- *Guides and benchmarks* (complementary): A beginner's guide to eukaryotic genome annotation, Ten steps to get started in genome assembly and annotation, Twelve quick steps for genome assembly and annotation, Tips for improving genome annotation quality, Welcome to the big leaves (plant annotation best practice), Ab initio gene predictor benchmark, LRGASP benchmark, EBP annotation standards report, Plant microRNA annotation criteria. Read the plant best-practice paper first; the benchmarks show where each tool fails.
+Structural genome annotation combines multiple evidence streams across multi-step pipelines, and running software to completion alone does not guarantee that a release can be shared or reused across labs. This chapter is not a data recipe. Corresponding to [README section 14](../../README.md#section-14), it brings together the section notes, the full reference table listing original papers, corresponding-author laboratories, authority tiers, citation counts, and source evaluations, along with the main benchmark takeaways, while keeping all links pointed back into the repository. Every entry collected here covers standards, file formats, practical guides, or benchmark overviews that inform workflow design before execution and support compliance checks prior to publication. Readers looking for input data combinations tailored to a specific species or sequencing setup should consult [Data needs by scenario](../../README.md#data-needs).
 
 ![Genome annotation workflow](../../figures/external/GSA_15_S05_genome_annotation_workflow_biology2020_fig1.jpg)
 
 *Figure. Overview of a computational genome annotation workflow, from genome sequence through prediction, visualization, functional annotation and quality control. From Ejigu and Jung 2020, Biology, Fig. 1, [doi:10.3390/biology9090295](https://doi.org/10.3390/biology9090295), CC BY 4.0, unchanged.*
+
+Organized around reproducible release practices in computational annotation workflows, the resources in this chapter fall into two complementary clusters, beginning with formats and naming rules. Eukaryotic genes consist of promoters, enhancers, 5' and 3' UTRs, exons, introns, and alternative splice products, so downstream parsers require shared vocabularies and strict file syntax to represent these biological features consistently. Sequence Ontology defines the controlled vocabulary of feature types used in column 3 of GFF3 files, keeping gene, transcript, and coding-region labels semantically uniform across programs. GFF3 specification provides the formal format specification governing coordinates, parent-child hierarchies, and attribute encoding. At the species level, The grapevine gene nomenclature system proposes coordinated naming rules for grapevine genes and genomic loci, offering a concrete model for avoiding identifier collisions across sequenced genomes. These three standards complement one another. Every genome annotation release must follow them.
 
 ![Eukaryotic gene structure](../../figures/external/SCH_GSA_01_eukaryotic_gene_structure_annotated.png)
 
@@ -22,6 +16,12 @@ Standards, formats and overview papers. Not a data recipe.
 
 *Figure. Michael Ashburner, a founder of the Gene Ontology and an author of the Sequence Ontology. Image: “Plos ashburner.jpg” by PLoS, CC BY 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Plos_ashburner.jpg).*
 
+The second complementary cluster pairs operational guides with empirical community benchmarks. For plant projects, read the plant best-practice paper first: Welcome to the big leaves (plant annotation best practice) evaluates major plant annotation pipelines and provides practical advice on evidence preparation, repeat masking, and BUSCO assessment for non-model plants. Readers building a foundational understanding of eukaryotic annotation can turn to A beginner's guide to eukaryotic genome annotation, a standard introductory review covering evidence types, common pipelines, and quality metrics such as AED. When moving into pipeline setup, Ten steps to get started in genome assembly and annotation lays out a practical ten-step path from assembly through annotation, while Twelve quick steps for genome assembly and annotation offers a concise walkthrough of assembly, masking, annotation, and QC as a short companion to the beginner guides. Once an initial gene set is generated, Tips for improving genome annotation quality provides a hands-on checklist covering evidence selection, masking level, manual checking, evaluation metrics, and error-prone details inside widely used tools such as MAKER and EvidenceModeler.
+
+Alongside operational guides, international consortia and specialized subfields define explicit acceptance standards. EBP annotation standards report sets out the Earth BioGenome Project recommendations for minimum annotation standards and metadata, while Plant microRNA annotation criteria establishes the community rules for validating plant miRNA loci from small-RNA data and sets the entry bar for any miRNA calls included in a release. Complementary benchmark studies show where individual tools fail in practice. Ab initio gene predictor benchmark tests ab initio gene finders across diverse eukaryotes and explains why exon-level accuracy drops on long, intron-rich genes. For transcript reconstruction, RGASP transcript reconstruction assessment evaluates RNA-seq transcript assemblers, showing how the complexity of higher eukaryotic genomes limits transcript recall and splice product discrimination when selecting assembly software. Extending that evaluation to long reads, LRGASP benchmark assesses long-read RNA-seq methods for transcript identification and quantification and maps out the trade-offs among read depth, read length, and accuracy.
+
+Modern annotation standards rest on decades of experimental groundwork. The development of protein and DNA sequencing made large-scale sequence acquisition possible, and systematic genetic screens in model organisms shaped how researchers define and study genes. The two pioneers shown below represent those twin experimental foundations.
+
 ![Frederick Sanger](../../figures/external/P_sanger_nlm.jpg)
 
 *Figure. Frederick Sanger, who developed protein and DNA sequencing. Image: “Frederick Sanger2.jpg” by Unknown author, U.S. National Library of Medicine, public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Frederick_Sanger2.jpg).*
@@ -30,6 +30,7 @@ Standards, formats and overview papers. Not a data recipe.
 
 *Figure. Christiane Nüsslein-Volhard, whose genetic screens in a model organism shaped how genes are studied. Image: “Presidential Lecture Series2- Dr. Christiane Nüsslein-Volhard (44327292594).jpg” by OIST, CC BY 2.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Presidential_Lecture_Series2-_Dr._Christiane_Nüsslein-Volhard_(44327292594).jpg).*
 
+The table below summarizes all thirteen standards, format specifications, guides, and benchmark papers covered in this chapter, listing each entry's role, primary use case, original publication, corresponding-author laboratory, authority tier with citation count, and repository activity or source excerpt. Use it to locate the relevant reference directly during workflow design or release review.
 
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|

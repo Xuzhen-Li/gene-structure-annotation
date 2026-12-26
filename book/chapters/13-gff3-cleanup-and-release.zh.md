@@ -1,28 +1,32 @@
 # 第 13 章 GFF3 清理与发布
 
-*本章收录[主页第 12 节](../../README.zh.md#section-12)：该节说明、含论文、实验室、权威度和评价的完整工具表，以及评测要点。链接指回仓库。*
+原始注释文件通常不能直接发布。上游基因预测器与合并流程生成的 GFF3 文件，常会残留编号冲突、父子层级断裂、坐标超出序列边界或编码区相位失准等隐患，这类缺陷会在基因组浏览器索引、序列提取或公共数据库审核时集中暴露。本章依托[主页第 12 节](../../README.zh.md#section-12)的工具目录、文献背景与评测要点，讨论基因组注释收尾阶段的 GFF3 清理、格式校验与提交流程（last-mile 06、A6）。
 
-GFF3 清理、格式校验与提交（last-mile 06、A6）。
-
-**需要：** 审定后的 GFF 与基因组，外加 `docs/PLAYBOOK.md` 中列出的 METHODS 与核对表字段。[按场景列出的数据需求](../../README.zh.md#data-needs)
+进入清理与发布环节时，手头需要备齐审定后的 GFF 与基因组，并对照 `docs/PLAYBOOK.md` 补齐方法记录中的 `METHODS` 与核对表字段；不同项目的前置输入差异，可查阅[按场景列出的数据需求](../../README.zh.md#data-needs)逐项核验。厘清 GFF3 的层级语义是排错的前提。一个基因位点向下关联一个或多个 mRNA 转录本，再细分为外显子、UTR 与 CDS 片段，相邻层级依靠 `ID` 与 `Parent` 属性维持拓扑连接，每段 CDS 则借助 phase 标记保证跨外显子的阅读框连续性，如下图所示。
 
 ![Gene model and GFF3 rows](../../docs/figures/guide/structure_gene_model_gff3_v2.png)
 
 *图：基因模型是一个层级结构：一个基因，含一个或多个转录本（mRNA），外显子由 UTR 和 CDS 片段组成。下方表格把同一个模型写成 GFF3 行，用 `ID` 与 `Parent` 相连，并标出 CDS 的 phase。坐标为演示用，不是真实位点；示意图，为本仓库绘制。*
 
-**分组：**
-- *校验*（互补）：GenomeTools (gt gff3validator)、GFF3toolkit、gxfkit、noodles。每次发布前均需运行校验。
-- *提交格式转换*（可替代）：table2asn、EMBLmyGFF3、Genome Annotation Generator (GAG)。提交 NCBI 用 table2asn，提交 ENA 用 EMBLmyGFF3。
-- *辅助工具*（互补）：SeqKit 2、GTFtools、CrossMap。用于序列提取、汇总统计以及不同组装版本间的坐标转换。
+在正式导出或入库前，需要对注释文件运行系统校验，这一环节的几款工具彼此互补，覆盖规范审查、结构修复与底层解析等不同任务。GenomeTools (gt gff3validator) 依据 GFF3 规范逐行核查特征类型、坐标嵌套与属性合法性，同时支持排序与规范化整理；由 i5k Workspace@NAL 开发的 GFF3toolkit 侧重质控、常见结构缺陷修复以及多套注释的合并整理。面对大规模基因组或高频批处理需求，基于 Rust 编写的 gxfkit 能在力求输出格式兼容 AGAT 的前提下大幅提高 GFF3 与 GTF 之间的转换速度，而同为 Rust 实现的 noodles 则以底层 I/O 库的形式提供 GFF3/GTF 读写模块，便于嵌入定制化质控流水线。每次发布前都必须运行校验。
+
+通过本地校验的 GFF3 仍无法直接提交至公共库，因为不同数据库要求的归档格式各不相同。这一步的常用工具呈可替代关系。提交 NCBI 时应使用官方工具 table2asn，它可将 GFF3 与 FASTA 转换为提交用的 ASN.1 格式并生成校验报告；在部分实验室本地审定流程中，Genome Annotation Generator (GAG) 也能由 GFF3 生成并校正 NCBI 提交所需的 `.tbl` 注释表。提交 ENA 时则应选用 EMBLmyGFF3，将 GFF3 与 FASTA 转换为符合欧洲核苷酸档案馆要求的 EMBL 平面文件格式。
+
+除格式校验与入库转换外，注释发布前往往还要处理序列导出、汇总统计、坐标迁移与浏览器排序等配套任务，所涉工具彼此互补。SeqKit 2 作为通用的 FASTA/Q 序列处理工具包，负责执行序列统计、检索、翻译与去冗余；GTFtools 基于 GTF 计算基因长度、独立内含子、UTR 集合与异构体统计等特征，用于生成发布汇总表。当参考基因组发生版本迭代时，CrossMap 可通过 chain 文件在不同组装版本间转换 GFF、BED、VCF 和 BAM 坐标，例如将坐标从 PN40024 v4 转换至 T2T。需要部署基因组浏览器时，还应先用 GFF3sort 重新排序，确保父特征位于子特征之前，以满足 tabix 索引的前置要求。这一套工具可按需组合使用。
+
+格式校验最终服务于生物学准确性。真核基因由启动子、增强子、5' 和 3' UTR、外显子与内含子共同构成，并经由可变剪接产生不同的蛋白结构域组合，清理与统计阶段核查特征边界和相位，目的在于保证文本坐标准确对应这些生物学元件，下图概括了真核基因的基本结构。
 
 ![Eukaryotic gene structure](../../figures/external/SCH_GSA_01_eukaryotic_gene_structure_annotated.png)
 
 *图：真核基因的组成部分：启动子、增强子、5' 和 3' UTR、外显子、内含子、可变剪接，以及它们编码的蛋白结构域。图片：[Gene structure eukaryote 2 annotated.svg](https://commons.wikimedia.org/wiki/File:Gene_structure_eukaryote_2_annotated.svg)，Thomas Shafee，CC BY 4.0，来自 Wikimedia Commons。*
 
+实际项目中，待发布的终版注释常由多套预测或审定结果整合而成，当两套注释在同一基因组区间出现重叠模型时，必须在终版校验前先明确合并规则，避免父子层级错乱或编号重复。AGAT 为这类场景提供了两种常见策略。使用 `agat_sp_complement_annotations.pl` 仅会在主注释空白处补充新位点，而 `agat_sp_merge_annotations.pl` 会把重叠区间的两套基因模型整合到同一位点下，两种策略在同一区域的输出差异如下图所示。
 
 ![AGAT annotation-merging output](../../figures/external/GSA_13_S04_agat_docs_aggregate_two_annotations.png)
 
 *图：AGAT 注释合并的输出示例：同一区域的两套注释（橙色和绿色基因模型），以及分别用 agat_sp_complement_annotations.pl 和 agat_sp_merge_annotations.pl 合并后的结果。图片：来自 [AGAT 官方文档](https://github.com/NBISweden/AGAT/blob/master/docs/howto/how_to_aggregate_annotation.md)（NBISweden/AGAT）的“aggregate_annotations.png”，GPL-3.0，未作修改。*
+
+为了方便按目标数据库与数据规模快速选型，下表整理了本章涉及的 11 款工具，逐项列出它们的角色、适用场景、原始论文、研发实验室、权威度及出处评价。读者可据此对照实际流程取舍。
 
 | 工具 | 角色 | 用途 / 何时用 | 原始论文 | 实验室（通讯作者，机构） | 权威度（档位 · 被引） | 评价（出处） |
 |---|---|---|---|---|---|---|
