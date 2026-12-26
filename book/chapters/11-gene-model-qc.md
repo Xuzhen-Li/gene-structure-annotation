@@ -1,40 +1,40 @@
 # Chapter 11. Gene-model QC
 
-*This chapter reproduces [README section 10](../../README.md#section-10): the section notes, the full tool table with paper, lab, tier and evaluation, and the benchmark notes. Links point back into the repository.*
+Gene-model quality control runs after structural annotation and before downstream functional or comparative analyses, covering stages A3, A5, and last-mile 01–02; this chapter draws on the repository notes, tool catalog, and benchmark evaluations compiled in [README section 10](../../README.md#section-10). Both the GFF coordinates and their translated proteins need checking. The core inputs are the translated protein FASTA (`PROTEINS_FA`) and a matching BUSCO lineage dataset, with PSAURON and OMArk reusing that same protein set. An RNA BAM alignment file is optional, though including it makes checking transcriptomic support across predicted loci straightforward; full input specifications across workflows appear in [Data needs by scenario](../../README.md#data-needs).
 
-Checks on gene models and the proteins translated from them (A3, A5, last-mile 01–02).
-
-**Needs:** proteins translated from the GFF (`PROTEINS_FA`) and a BUSCO lineage; PSAURON and OMArk use the same proteins. RNA BAM is optional but useful for support checks. [Data needs by scenario](../../README.md#data-needs)
+Practical gene-model QC spans three complementary dimensions: format hygiene and version comparison, proteome-wide completeness and consistency, and per-model scoring. Most pipelines start with file cleanup and annotation diffing. AGAT handles GFF/GTF summary statistics, structural fixes, longest-isoform selection, ID management, and format conversion (doi:10.5281/zenodo.3552717), keeping annotation files clean before sequence extraction. Once the coordinates are standardized, gffread extracts CDS or protein sequences from the GFF, while gffcompare evaluates two annotations at the base, exon, and locus levels (Pertea and Pertea 2020, doi:10.12688/f1000research.23297.2). Running gffcompare against a previous release or reference annotation assigns transcript class codes that separate exact intron-chain matches from partial splice-junction overlaps and newly predicted intergenic loci.
 
 ![GffCompare transcript class codes](../../docs/figures/guide/published/gffcompare_2020_fig1.jpg)
 
 *Figure. Transcript class codes that GffCompare reports when a predicted or assembled transcript set is compared with a reference annotation (for example `=` complete intron-chain match, `j` at least one junction match, `u` intergenic). Reproduced without changes from Pertea G and Pertea M (2020), GFF Utilities: GffRead and GffCompare, F1000Research 9:304, Fig. 1, doi:10.12688/f1000research.23297.2, PMC7222033, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).*
 
-**Clusters:**
-- *Completeness* (complementary): BUSCO, OMArk. Use BUSCO for the standard score; OMArk adds contamination and fragment checks.
-- *Per-model scores* (complementary): PSAURON, GeneValidator, ABAQS. Rank models by score and check the weakest ones first.
-- *Format and compare* (complementary): gffread / gffcompare, AGAT. Use gffcompare against a previous release, and AGAT for summary statistics and fixes.
+Completeness is usually the first proteome-wide metric examined. BUSCO evaluates a predicted gene set in protein mode against conserved lineage single-copy orthologs and remains the standard benchmark across eukaryotic genomes (Manni et al. 2021, doi:10.1093/molbev/msab199). Its 2021 release introduced major software updates alongside datasets synchronized with OrthoDB v10, while current lineage datasets derive from OrthoDB v12 (2024 update, doi:10.1093/nar/gkae987). When runtime becomes a bottleneck across large genomes or repeated annotation rounds, compleasm (section 1) queries those same lineage sets much faster. On human assemblies, compleasm ran 14 times faster than BUSCO and reported 99.6% versus 95.7% completeness on T2T-CHM13 (doi:10.1093/bioinformatics/btad595).
 
 ![BUSCO v5 eukaryote workflows](../../docs/figures/catalog/01_busco_v5_eukaryote_workflows.jpg)
 
 *BUSCO v5 workflows for eukaryotic assessments (Fig. 2). Manni et al. 2021, Mol. Biol. Evol., Fig. 2, doi:10.1093/molbev/msab199, PMC8476166, CC BY.*
 
+High completeness alone does not guarantee a clean annotation. Because BUSCO tests whether conserved single-copy orthologs are present, it misses fragmented genes, merged models, spurious predictions, and cross-species contamination elsewhere in the proteome. OMArk closes that gap through fast, alignment-free sequence comparisons between a query proteome and precomputed OMA gene families across the tree of life (Nevers et al. 2025, online 2024, doi:10.1038/s41587-024-02147-w). Alongside completeness, OMArk quantifies taxonomic consistency and foreign contamination, flagging fragmented and dubious gene models that BUSCO leaves undetected. Benchmarks on UniProt reference proteomes and on simulated proteomes containing missing, erroneous, fragmented, and fused proteins show how OMArk separates these distinct error classes side by side with BUSCO completeness.
+
 ![OMArk UniProt proteomes](../../docs/figures/catalog/02_omark_uniprot_proteomes.jpg)
 
 *OMArk consistency on UniProt reference proteomes (Fig. 4). Nevers et al. 2025, Nat. Biotechnol. 43(1):124-133, Fig. 4, doi:10.1038/s41587-024-02147-w (online 2024-02-21), PMC11738984, CC BY.*
-
-![PSAURON TAIR10 CDS](../../docs/figures/catalog/11_psauron_tair10_cds.jpg)
-
-*PSAURON scores on TAIR10 CDS (Fig. 5). Sommer, Zimin and Salzberg 2025, NAR Genom. Bioinform., Fig. 5, doi:10.1093/nargab/lqae189, PMC11704789, CC BY.*
 
 ![OMArk on simulated proteomes](../../figures/external/omark2024_fig3_simulated_proteomes.jpg)
 
 *Figure. OMArk results on proteomes with simulated incompleteness, erroneous sequences, fragmentation and fusions, compared with BUSCO for completeness. From Nevers et al. 2025, Nature Biotechnology, Fig. 3, [doi:10.1038/s41587-024-02147-w](https://doi.org/10.1038/s41587-024-02147-w), CC BY 4.0, unchanged.*
 
+Global metrics cannot pinpoint individual bad models. To prioritize manual review, analysts score every predicted gene and inspect the weakest candidates first. PSAURON, developed in Steven Salzberg's group at Johns Hopkins University, applies a machine-learning classifier to score each predicted protein-coding model on how closely it resembles a genuine coding sequence (Sommer, Zimin and Salzberg 2025, doi:10.1093/nargab/lqae189). Benchmark validation confirmed that PSAURON scores correlate with recognized measures of protein quality, providing a practical gauge of annotation precision that flags likely spurious predictions at the bottom of the distribution. GeneValidator (GV) takes a homology-based route, comparing each translated protein against database homologs to detect length anomalies, poor coverage, duplications, and merged genes in support of manual curation (doi:10.1093/bioinformatics/btw015). ABAQS (Accuracy-Based Annotation Quality Score) complements both tools by combining completeness, gene-model validity, and protein-profile checks.
+
+![PSAURON TAIR10 CDS](../../docs/figures/catalog/11_psauron_tair10_cds.jpg)
+
+*PSAURON scores on TAIR10 CDS (Fig. 5). Sommer, Zimin and Salzberg 2025, NAR Genom. Bioinform., Fig. 5, doi:10.1093/nargab/lqae189, PMC11704789, CC BY.*
+
 ![Steven Salzberg](../../figures/external/P_salzberg_nhgri.jpg)
 
 *Figure. Steven Salzberg, who worked on gene finders and on tools for annotation QC and liftover. Image: “Steven Salzberg.jpg” by Maggie Bartlett, National Human Genome Research Institute, public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Steven_Salzberg.jpg).*
 
+The table below summarizes the seven QC and annotation-processing entries covered in this chapter. For each entry, it lists workflow role, intended scope, primary publication, corresponding laboratory, citation tier, and evaluation or maintenance notes.
 
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|
@@ -46,4 +46,4 @@ Checks on gene models and the proteins translated from them (A3, A5, last-mile 0
 | [OMArk](https://github.com/DessimozLab/OMArk) | alternative | Assesses a predicted proteome for completeness, lineage consistency and contamination against OMA gene families; flags fragments and spurious genes missed by BUSCO. | [Nature Biotechnology 2024](https://doi.org/10.1038/s41587-024-02147-w) | Yannis Nevers (SIB Swiss Institute of Bioinformatics) | established · 228 | Authors: also checks consistency and contamination, which completeness scores such as BUSCO do not catch (doi:10.1038/s41587-024-02147-w).; Paper: “We introduce OMArk, a software package that relies on fast, alignment-free sequence comparisons between a query proteome and precomputed gene families across the tree of life.”; GitHub last push 2026-10 |
 | [PSAURON](https://github.com/salzberg-lab/PSAURON) | alternative | Scores each predicted protein-coding model using a machine-learning classifier; low scores flag likely spurious genes for checking. | [NAR Genomics and Bioinformatics 2025](https://doi.org/10.1093/nargab/lqae189) | Markus J. Sommer (Johns Hopkins University) | newer · 40 | Authors: “Validation against established benchmarks demonstrates PSAURON's effectiveness and correlation with recognized measures of protein quality, highlighting its potential use as a widely applicable method to evaluate precision in gene annotation.”; GitHub last push 2026-05 |
 
-> Benchmark note: No single QC number is enough: BUSCO/compleasm measure completeness, OMArk adds consistency and contamination (doi:10.1038/s41587-024-02147-w), and PSAURON scores whether each protein looks like a real coding sequence (doi:10.1093/nargab/lqae189).
+No single QC number suffices on its own. BUSCO/compleasm measure conserved gene completeness, OMArk adds proteome-wide consistency and contamination checks (doi:10.1038/s41587-024-02147-w), and PSAURON scores whether each translated protein looks like a real coding sequence (doi:10.1093/nargab/lqae189). Combining these orthogonal checks with upfront GFF cleanup and release-to-release comparison catches missing genes, foreign contamination, and spurious models before an annotation is finalized.

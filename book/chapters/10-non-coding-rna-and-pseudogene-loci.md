@@ -1,49 +1,50 @@
 # Chapter 10. Non-coding RNA and pseudogene loci
 
-*This chapter reproduces [README section 9](../../README.md#section-9): the section notes, the full tool table with paper, lab, tier and evaluation, and the benchmark notes. Links point back into the repository.*
-
-Loci that are not the protein-coding draft: tRNA, rRNA, miRNA, lncRNA and pseudogenes.
-
-**Needs:** the genome plus, for many ncRNA tools, a covariance-model or reference RNA set; keep protein-coding draft and ncRNA loci as separate products unless a documented merge rule exists. [Data needs by scenario](../../README.md#data-needs)
-
-**Clusters:**
-- *Structured ncRNA* (complementary): Infernal 1.1, tRNAscan-SE 2.0, ARAGORN, barrnap, RNAmmer. Infernal with Rfam covers most families; use tRNAscan-SE for tRNA and barrnap for rRNA.
-- *Small-RNA loci* (alternatives): ShortStack 4, miRDeep-P2. Require small-RNA-seq; evaluate miRNAs against the plant criteria in section 14.
-- *Coding potential (vote)* (complementary): CPC2, CPAT, LncFinder, FEELnc, PlantLncBoost, RNAsamba, PLEKv2. Use two or three and keep agreements; PlantLncBoost is trained on plants.
-- *Pseudogenes* (alternatives): PseudoPipe, P-GRe, Shiu lab PseudogenePipeline. Run after the protein-coding set is frozen.
-
-![tRNAscan-SE score distributions](../../figures/external/trnascanse2_fig2_score_distributions.jpg)
-
-*Figure. Score distributions of tRNA predictions from tRNAscan-SE 2.0 compared with version 1.3. From Chan et al. 2021, Nucleic Acids Research, Fig. 2, [doi:10.1093/nar/gkab688](https://doi.org/10.1093/nar/gkab688), CC BY 4.0, unchanged.*
-
-![tRNA cloverleaf structure](../../figures/external/GSA_10_S08_trna_cloverleaf_openstax.png)
-
-*Figure. The cloverleaf secondary structure of a tRNA charged with an amino acid, and its three-dimensional fold. Image: “Scheme of transfer RNA (tRNA) charged with an amino acid.png” by OpenStax, CC BY 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Scheme_of_transfer_RNA_(tRNA)_charged_with_an_amino_acid.png).*
-
-![Rfam taxonomic distribution](../../figures/external/rfam15_fig1_taxonomic_distribution.jpg)
-
-*Figure. Taxonomic distribution of cellular organisms in Rfamseq 15. From Ontiveros-Palacios et al. 2025, Nucleic Acids Research, Fig. 1, [doi:10.1093/nar/gkae1023](https://doi.org/10.1093/nar/gkae1023), CC BY 4.0, unchanged.*
-
-![Types of long non-coding RNA](../../figures/external/SCH_GSA_07_lncrna_types.jpg)
-
-*Figure. Types of long non-coding RNA by position: intergenic, intronic, sense, antisense and bidirectional. Image: “Types of long-noncoding.jpg” by Juliane C. R. Fernandes et al., 2019, CC BY 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Types_of_long-noncoding.jpg).*
-
-![microRNA biogenesis](../../figures/external/SCH_GFA_01_mirna_biogenesis.png)
-
-*Figure. How microRNAs are made and how they act on target mRNAs. Image: “MiRNA.svg” by Kelvinsong, CC BY 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:MiRNA.svg).*
+Genomic transcription produces far more than protein-coding messenger RNAs. Beyond the protein-coding draft, structural genome annotation accounts for transfer RNAs (tRNAs), ribosomal RNAs (rRNAs), microRNAs (miRNAs), long non-coding RNAs (lncRNAs), and pseudogenes. This chapter expands on [README section 9](../../README.md#section-9), gathering the section notes, benchmark notes, and the full tool table with papers, laboratories, authority tiers, and evaluations; relative links throughout the text and table point back into the repository. Running these annotations requires the genome assembly at minimum, and many ncRNA tools also rely on covariance models or reference RNA sets. Full input lists for different annotation workflows appear under [Data needs by scenario](../../README.md#data-needs). Both outputs stay separate by default. Keep the protein-coding draft and ncRNA loci as distinct products unless a documented merge rule specifies how to combine them.
 
 ![DNA to protein or ncRNA](../../figures/external/SCH_GSA_08_dna_to_protein_or_ncrna.png)
 
 *Figure. DNA is transcribed to mRNA and translated to protein, or transcribed to a non-coding RNA; both routes give a functional product. Image: “DNA to protein or ncRNA.svg” by Thomas Shafee, CC BY 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:DNA_to_protein_or_ncRNA.svg).*
 
-![Pseudogene formation](../../figures/external/GSA_10_S07_pseudogene_formation_ijms2016_fig1.jpg)
+Based on molecular class and detection strategy, the tools in this chapter fall into four clusters: structured ncRNA, small-RNA loci, coding-potential voting, and pseudogenes. The structured ncRNA cluster groups Infernal 1.1, tRNAscan-SE 2.0, ARAGORN, barrnap, and RNAmmer as complementary tools that pipelines typically combine across RNA families. Primary sequence similarity alone misses many of these genes. Transfer RNAs, for instance, fold through base pairing into a conserved cloverleaf secondary structure and a compact three-dimensional architecture, so homology searches must score both sequence and structure. Standard pipelines assign tRNA loci with tRNAscan-SE 2.0, which uses an expanded training set to build nearly one hundred specialized isotype- and clade-specific models. Compared with version 1.3, it improves identification and classification of both typical and atypical tRNAs, reports anticodon isotypes, and flags pseudo-tRNAs. When a project also needs tmRNA detection or a second tRNA finder, ARAGORN provides a long-standing alternative.
 
-*Figure. How processed, duplicated and retrotransposed pseudogenes arise from a functional gene. From Xiao et al. 2016, International Journal of Molecular Sciences, Fig. 1, [doi:10.3390/ijms17121991](https://doi.org/10.3390/ijms17121991), CC BY 4.0, unchanged.*
+![tRNA cloverleaf structure](../../figures/external/GSA_10_S08_trna_cloverleaf_openstax.png)
+
+*Figure. The cloverleaf secondary structure of a tRNA charged with an amino acid, and its three-dimensional fold. Image: “Scheme of transfer RNA (tRNA) charged with an amino acid.png” by OpenStax, CC BY 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Scheme_of_transfer_RNA_(tRNA)_charged_with_an_amino_acid.png).*
+
+![tRNAscan-SE score distributions](../../figures/external/trnascanse2_fig2_score_distributions.jpg)
+
+*Figure. Score distributions of tRNA predictions from tRNAscan-SE 2.0 compared with version 1.3. From Chan et al. 2021, Nucleic Acids Research, Fig. 2, [doi:10.1093/nar/gkab688](https://doi.org/10.1093/nar/gkab688), CC BY 4.0, unchanged.*
+
+Across most non-tRNA structured families, Infernal 1.1 paired with Rfam covers the bulk of the annotation task. Infernal 1.1 is the covariance-model search engine behind Rfam, scoring sequence conservation alongside paired secondary structure. At EMBL-EBI, Alex Bateman leads both Pfam and Rfam, and the Rfamseq 15 sequence collection spans cellular organisms across diverse taxonomic lineages. Ribosomal RNA loci are usually delegated to dedicated predictors. Because barrnap runs quickly and ships with built-in eukaryotic models, pipelines commonly rely on it for rRNA annotation, while HMM-based RNAmmer remains a well-known alternative.
+
+![Rfam taxonomic distribution](../../figures/external/rfam15_fig1_taxonomic_distribution.jpg)
+
+*Figure. Taxonomic distribution of cellular organisms in Rfamseq 15. From Ontiveros-Palacios et al. 2025, Nucleic Acids Research, Fig. 1, [doi:10.1093/nar/gkae1023](https://doi.org/10.1093/nar/gkae1023), CC BY 4.0, unchanged.*
 
 ![Alex Bateman](../../figures/external/P_alexbateman_ismb2013.jpg)
 
 *Figure. Alex Bateman, who leads Pfam and Rfam at EMBL-EBI. Image: “Alex Bateman ISMBECCB 2013.jpg” by ismb, CC BY 2.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Alex_Bateman_ISMBECCB_2013.jpg).*
 
+Small-RNA loci cannot be annotated reliably from genomic DNA alone. Identifying them requires small-RNA-seq (sRNA-seq) data so that expression pileups and precursor processing signatures can define active loci, including microRNAs that regulate target mRNAs. Within this cluster, ShortStack 4 and miRDeep-P2 are interchangeable alternatives, so a workflow picks one based on taxon and preference. ShortStack 4 annotates diverse small-RNA loci and calls MIRNA genes from sRNA-seq, with demonstrated accuracy across four plants (*Arabidopsis*, tomato, rice, and maize) and three animals (*Drosophila*, mice, and humans). For plant transcriptomes specifically, miRDeep-P2 offers fast miRNA locus discovery built around updated plant annotation rules. Regardless of which caller produces the candidates, plant miRNAs must be evaluated against the plant criteria in section 14.
+
+![microRNA biogenesis](../../figures/external/SCH_GFA_01_mirna_biogenesis.png)
+
+*Figure. How microRNAs are made and how they act on target mRNAs. Image: “MiRNA.svg” by Kelvinsong, CC BY 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:MiRNA.svg).*
+
+Long non-coding RNAs are classified by genomic position into intergenic, intronic, sense, antisense, and bidirectional transcripts, and annotating them hinges on separating genuine non-coding loci from protein-coding mRNAs. Single classifiers carry training-set bias. The coding-potential cluster therefore pairs seven complementary tools for consensus voting: CPC2, CPAT, LncFinder, FEELnc, PlantLncBoost, RNAsamba, and PLEKv2. Practical pipelines run two or three of these tools and retain transcripts where the predictions agree. Tool choice depends on both input structure and lineage. CPAT scores coding potential without sequence alignment, whereas CPC2 calculates coding potential roughly 1000 times faster than CPC1 with stronger accuracy on long non-coding transcripts. LncFinder provides an R package combining heterologous sequence features with machine learning, while FEELnc processes transcript assemblies through integrated filtering, Random Forest coding-potential scoring, and classification modules. RNAsamba applies a neural network to the full transcript and its open reading frame (ORF), adding an extra vote between lncRNA and mRNA. For plant genomes, PlantLncBoost uses gradient boosting trained on plant data to improve generalization across species. The alignment-free PLEKv2 replaces the 2014 k-mer PLEK (doi:10.1186/1471-2105-15-311) with a coding-net model built separately for animals and plants, which helps when no close protein database exists.
+
+![Types of long non-coding RNA](../../figures/external/SCH_GSA_07_lncrna_types.jpg)
+
+*Figure. Types of long non-coding RNA by position: intergenic, intronic, sense, antisense and bidirectional. Image: “Types of long-noncoding.jpg” by Juliane C. R. Fernandes et al., 2019, CC BY 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Types_of_long-noncoding.jpg).*
+
+Pseudogenes descend from functional genes that have lost coding integrity through processed, duplicated, or retrotransposed routes. Timing matters for this step. Because detection pipelines scan intergenic regions for homology against intact parent proteins, pseudogene calling must run only after the protein-coding gene set is frozen; running it earlier risks mislabeling unfinished gene models. Three alternative pipelines cover this task: PseudoPipe, P-GRe, and Shiu lab PseudogenePipeline. PseudoPipe implements a classic homology-based workflow, and Shiu lab PseudogenePipeline offers a long-standing plant pipeline with repeat filtering and GFF output. P-GRe integrates the fast, sensitive aligner miniprot to locate candidate loci from parent proteins, rebuild pseudo-CDS structures, report frameshifts and premature stops, and write GFF output.
+
+![Pseudogene formation](../../figures/external/GSA_10_S07_pseudogene_formation_ijms2016_fig1.jpg)
+
+*Figure. How processed, duplicated and retrotransposed pseudogenes arise from a functional gene. From Xiao et al. 2016, International Journal of Molecular Sciences, Fig. 1, [doi:10.3390/ijms17121991](https://doi.org/10.3390/ijms17121991), CC BY 4.0, unchanged.*
+
+The table below compiles all seventeen tools covered in this chapter. Each entry records the tool role, practical use case, primary paper, corresponding laboratory, authority tier with citation count, and evaluation notes drawn from the original abstract or repository.
 
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|

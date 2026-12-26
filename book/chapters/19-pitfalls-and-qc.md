@@ -1,16 +1,14 @@
 # Chapter 19. Pitfalls and quality control
 
+Structural annotation errors rarely halt a pipeline. Instead, they pass silently into downstream comparative analyses and distort orthology inference. This chapter brings together the scope boundaries and operational pitfalls already documented in this repository, the recurring annotation errors established in the methods literature, and a multi-stage quality-control checklist for release verification.
+
 ## 19.1 Pitfalls the repository already names
 
-These come from the README section Data needed alongside the genome and from `docs/EVALUATION.md`.
+Clear scope boundaries prevent wasted effort before any gene predictor runs. The operational caveats collected here draw from the README section Data needed alongside the genome and from `docs/EVALUATION.md`. Upstream repeat modeling sits outside this workflow: TE library construction is handled separately in TE-Lib, while this repository only applies a trusted library for soft-masking. Downstream functional assignment is likewise separate, so functional labels (GO, KEGG, domains, names, NLR and TF classes) belong in gene-function-annotation. Terminology across adjacent bioinformatics domains also calls for care. When a protein tool refers to structure, it usually means 3D structure and has nothing to do with gene models.
 
-- TE library construction is a separate job in TE-Lib; this repository only soft-masks with a trusted library.
-- Functional labels (GO, KEGG, domains, names, NLR and TF classes) belong in gene-function-annotation. A protein tool that says structure usually means 3D structure, not gene models.
-- `grade=` and `status=` are separate fields; a provisional set is not L1.
-- A close reference means the same species or cultivar (or a near-identical haplotype) with a curated GFF you trust, not any GFF from the same family.
-- The BUSCO lineage must match the clade, and odb10 versus odb12 must be recorded (`docs/LINEAGES.md`). Compleasm is a useful comparison, not an automatic replacement.
-- High BUSCO duplication can be real haplotypes (S9); do not purge haplotypes only to lower it.
-- If gene counts collapse after TSEBRA, run the A5d mono-exonic to multi-exonic ratio check before accepting the merge.
+Careful bookkeeping and strict reference selection avert early classification errors. In release tracking, `grade=` and `status=` operate as distinct fields with separate meanings, and a provisional set never qualifies as L1. Equal discipline applies when selecting a close reference. That term strictly means the same species or cultivar (or a near-identical haplotype) backed by a curated GFF you trust; borrowing any convenient GFF from the same family does not meet the bar.
+
+Summary metrics also require biological and workflow context before triggering edits. Any BUSCO run must pair the genome with a lineage matching its clade, and the analysis record must state whether odb10 or odb12 was used, following `docs/LINEAGES.md`. Compleasm provides a useful comparison, yet it cannot automatically replace BUSCO. Elevated BUSCO duplication likewise calls for restraint: real haplotypes can produce high duplication (S9), so haplotypes should never be purged solely to lower that metric. In the merging stage, a sharp collapse in total gene counts after TSEBRA should never be accepted blindly. Run the A5d mono-exonic to multi-exonic ratio check first to verify exon structure before accepting the merge.
 
 ![Read-through chimeric RNA](../../figures/external/SCH_GSA_06_readthrough_chimeric_rna.png)
 
@@ -18,12 +16,11 @@ These come from the README section Data needed alongside the genome and from `do
 
 ## 19.2 Pitfalls from the literature
 
-- **Chimeric genes.** Adjacent genes fused into one model are common in plant annotations and persist because later work copies them; machine-learning predictors such as Helixer helped to find them ([doi:10.1186/s12864-025-11765-w](https://doi.org/10.1186/s12864-025-11765-w)).
-- **RNA alone is not enough.** Transcripts from RNA alignments alone are not sufficient; combine evidence-based and ab initio prediction ([doi:10.1002/aps3.11533](https://doi.org/10.1002/aps3.11533)).
-- **Isoforms are hard.** Exons are found well, but complete isoforms remain a challenge ([doi:10.1038/nmeth.2714](https://doi.org/10.1038/nmeth.2714)); with long reads, read length and accuracy matter more than depth for transcript discovery ([doi:10.1038/s41592-024-02298-3](https://doi.org/10.1038/s41592-024-02298-3)).
-- **Small RNA calls.** Many plant miRNA annotations are questionable because siRNAs were called miRNAs; updated criteria require replication and small RNA sequencing ([doi:10.1105/tpc.17.00851](https://doi.org/10.1105/tpc.17.00851)).
-- **Downstream effects.** Different annotation sources give markedly different orthology results ([doi:10.1093/bioinformatics/btaf365](https://doi.org/10.1093/bioinformatics/btaf365)), so record the annotation source and version in METHODS.
-- **Duplicated haplotigs.** Heterozygous regions can be assembled twice, which breaks contiguity and confuses annotation ([doi:10.1093/bioinformatics/btaa025](https://doi.org/10.1093/bioinformatics/btaa025)); check this in assembly QC, not by deleting genes.
+Beyond workflow-specific caveats, published studies document structural errors that recur across eukaryotic genomes. Chimeric genes are widespread in plant annotations. Adjacent genes fused into one model tend to persist across releases because later work copies earlier errors, though machine-learning predictors such as Helixer helped to uncover these fusions ([doi:10.1186/s12864-025-11765-w](https://doi.org/10.1186/s12864-025-11765-w)). Transcripts derived from RNA alignments alone are insufficient, so structural workflows need to combine evidence-based and ab initio prediction ([doi:10.1002/aps3.11533](https://doi.org/10.1002/aps3.11533)). Reconstructing full-length isoforms poses an even harder problem. Even when individual exons are identified accurately, assembling complete isoforms remains a challenge ([doi:10.1038/nmeth.2714](https://doi.org/10.1038/nmeth.2714)). For long-read transcript discovery, read length and accuracy matter more than depth ([doi:10.1038/s41592-024-02298-3](https://doi.org/10.1038/s41592-024-02298-3)).
+
+Non-coding annotations and assembly artifacts introduce parallel failure modes. Small RNA calls warrant particular skepticism in plants. Many plant miRNA annotations are questionable because siRNAs were called miRNAs, which prompted updated criteria requiring replication and small RNA sequencing ([doi:10.1105/tpc.17.00851](https://doi.org/10.1105/tpc.17.00851)). Upstream assembly errors can also masquerade as gene-content anomalies. Heterozygous regions can be assembled twice as duplicated haplotigs, which breaks contiguity and confuses annotation ([doi:10.1093/bioinformatics/btaa025](https://doi.org/10.1093/bioinformatics/btaa025)). Check for duplicated haplotigs during assembly QC, and never attempt to mask them by deleting genes.
+
+Annotation choices carry direct consequences beyond the GFF file itself. Different annotation sources yield markedly different orthology results ([doi:10.1093/bioinformatics/btaf365](https://doi.org/10.1093/bioinformatics/btaf365)). Reproducible comparative genomics therefore depends on recording the annotation source and version in METHODS. The two figures below show the taxonomic distribution of chimeric mis-annotations across RefSeq reference annotations and how OMArk evaluates simulated proteome errors alongside BUSCO completeness.
 
 ![Chimeric mis-annotation distribution](../../figures/external/chimeric2025_fig1_distribution.png)
 
@@ -35,6 +32,8 @@ These come from the README section Data needed alongside the genome and from `do
 
 ## 19.3 A quality-control checklist
 
+No single summary statistic catches every annotation defect. Reliable release verification combines checks across the input assembly, predicted proteome, gene-model structure, and direct browser inspection. The sequence starts by measuring genome completeness before annotation, then compares proteome completeness against the genome baseline to expose missed genes. From there, lineage consistency and contamination screening, per-protein plausibility scoring, global structural counts, and exon-ratio audits narrow down systematic anomalies before visual inspection at hard loci against RNA and protein tracks. The checklist below maps each check to its tools, diagnostic warning signs, and primary references.
+
 | Check | Tool | What a problem looks like | Source |
 |---|---|---|---|
 | Genome completeness before annotation | BUSCO genome mode, compleasm | Many missing BUSCOs: fix the assembly first | [doi:10.1093/molbev/msab199](https://doi.org/10.1093/molbev/msab199), [doi:10.1093/bioinformatics/btad595](https://doi.org/10.1093/bioinformatics/btad595) |
@@ -45,4 +44,4 @@ These come from the README section Data needed alongside the genome and from `do
 | Mono-exonic to multi-exonic ratio | A5d stage counts | A jump after a merge | [doi:10.1002/aps3.11533](https://doi.org/10.1002/aps3.11533); `docs/TOOLS.md` |
 | Visual check of hard loci | JBrowse 2, GSAman, Apollo 3 | Fused or split models against RNA and protein tracks | [doi:10.1186/s13059-023-02914-z](https://doi.org/10.1186/s13059-023-02914-z), [doi:10.1016/j.xinn.2026.101471](https://doi.org/10.1016/j.xinn.2026.101471) |
 
-Acceptance levels and gates are defined in [`docs/EVALUATION.md`](../../docs/EVALUATION.md) and [`docs/EVALUATION_CHECKLIST.md`](../../docs/EVALUATION_CHECKLIST.md).
+Running these checks establishes what needs attention, while release approval depends on formal thresholds. Concrete acceptance levels and gates are defined in [`docs/EVALUATION.md`](../../docs/EVALUATION.md) and [`docs/EVALUATION_CHECKLIST.md`](../../docs/EVALUATION_CHECKLIST.md).

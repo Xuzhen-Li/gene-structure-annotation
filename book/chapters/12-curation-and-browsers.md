@@ -1,27 +1,30 @@
 # Chapter 12. Curation and browsers
 
-*This chapter reproduces [README section 11](../../README.md#section-11): the section notes, the full tool table with paper, lab, tier and evaluation, and the benchmark notes. Links point back into the repository.*
+Automated annotation pipelines rarely resolve every locus cleanly. During last-mile curation (LM03–LM04), annotators rely on evidence packs, genome browsers, and model editors to inspect ambiguous genes visually and correct local structural errors before release. Drawn from [README section 11](../../README.md#section-11), this chapter gathers the section notes, benchmark notes, and the full tool table covering original papers, corresponding laboratories, tiers, and source evaluations, with links pointing back into the repository.
 
-Evidence packs, browsers and editors used in last-mile curation (LM03–LM04).
+Manual curation depends on having complete empirical support loaded alongside the draft annotations. Before starting a GSAman or genome browser session, assemble the draft GFF, the reference genome sequence, and an evidence pack containing BAM alignments, protein alignments, and RNA coverage tracks. Overlaying predicted structures directly on empirical alignments lets annotators verify exon boundaries, splice junctions, and split or merged gene calls on a shared coordinate axis. The exact input combinations required across different workflows are listed under [Data needs by scenario](../../README.md#data-needs).
 
-**Needs:** the draft GFF, genome, and an evidence pack (BAM, protein alignments, RNA coverage) before GSAman or a browser session. [Data needs by scenario](../../README.md#data-needs)
-
-**Clusters:**
-- *Collaborative web curation* (complementary): Apollo 3, JBrowse 2. Apollo 3 runs as a plugin on JBrowse 2; use the two together for team curation.
-- *Desktop and manual curators* (alternatives): IGV, Artemis / ACT, GSAman, TBtools-II. Use for local inspection of a few loci; GSAman handles LM04 edits.
+Across annotation projects, curation tools fall into two practical clusters defined by scale and collaboration model: collaborative web curation and desktop manual curation. The collaborative web cluster pairs Apollo 3 and JBrowse 2 as complementary tools. Apollo 3 runs as a plugin on JBrowse 2, and teams use the two together during shared curation campaigns. Rebuilt from the ground up with modern web technology, JBrowse 2 hosts diverse evidence tracks for visual review and supports synteny and structural variant views. When checking gene models across closely related species or rearranged intervals, whole-genome dot plots and zoomed synteny views show large-scale homologous correspondences directly, helping annotators distinguish genuine genomic rearrangements from prediction artifacts.
 
 ![JBrowse 2 grape versus peach dot plot](../../figures/external/jbrowse2_fig3_grape_peach_dotplot.jpg)
 
 *Figure. JBrowse 2 dot plot of a grape versus peach whole-genome alignment, with a zoomed synteny view. From Diesh et al. 2023, Genome Biology, Fig. 3, [doi:10.1186/s13059-023-02914-z](https://doi.org/10.1186/s13059-023-02914-z), CC BY 4.0, unchanged.*
 
+At the scale of an individual locus, alternative splicing often produces multiple overlapping transcripts that a browser must lay out clearly along genomic coordinates. In the Ensembl location view of the human HK1 gene below, stacked transcript tracks separate alternative isoforms and label reference models such as MANE Select, MANE Plus Clinical, and GENCODE Primary. Last-mile curation applies the same visual logic: inspecting draft isoforms side by side against aligned read coverage and protein homology allows annotators to retain or repair well-supported representative models.
+
 ![Ensembl location view](../../figures/external/ensembl2025_fig2_hk1_location_view.jpg)
 
 *Figure. Ensembl location view of the human HK1 gene showing MANE Select, MANE Plus Clinical and GENCODE Primary transcripts. From Dyer et al. 2025, Nucleic Acids Research, Fig. 2, [doi:10.1093/nar/gkae1071](https://doi.org/10.1093/nar/gkae1071), CC BY 4.0, unchanged.*
+
+Once visual inspection identifies a broken gene model, the workflow moves from read-only browsing to interactive editing. Collaborative editors arrange coordinate navigation, active editing tracks, empirical evidence tracks, and feature information panels in a single workspace, as shown in the Apollo layout below, so annotators can adjust exon structures directly against supporting alignments. Drawing on earlier manual annotation tools such as Apollo, Artemis, and Otter, Apollo 3 brings those editing workflows into a scalable modern architecture on top of JBrowse 2 and supports both local and server deployment. The older server release, Apollo 2 (2019 paper, doi:10.1371/journal.pcbi.1006790), remains relevant only where an existing community portal still runs it. Projects that prefer a wiki-style web platform for community curation of gene models can also use ORCAE.
 
 ![Apollo genome editor](../../figures/external/GSA_12_S03_apollo_genome_editor_pcbi2019_fig1.jpg)
 
 *Figure. The Apollo genome editor: navigation, editing and evidence areas and the information panels. From Dunn et al. 2019, PLoS Computational Biology, Fig. 1, [doi:10.1371/journal.pcbi.1006790](https://doi.org/10.1371/journal.pcbi.1006790), CC BY 4.0, unchanged.*
 
+Small-scale verification rarely warrants maintaining a web server. For local inspection of a few candidate loci, the desktop and manual curation cluster offers alternative tools including IGV, Artemis / ACT, GSAman, and TBtools-II. IGV is a widely adopted desktop genome viewer for inspecting sequence alignments and gene annotations; when specific loci need to be shared with collaborators, igv.js embeds the viewer in web pages and igv-reports packages target intervals with their evidence tracks into self-contained HTML files. Artemis / ACT combines genome browsing, annotation editing, and sequence comparison, supporting integrated visualization and analysis of high-throughput sequencing datasets against a reference genome and its annotation. In plant genomics workflows, TBtools-II provides a convenient desktop toolkit for viewing GFF files, extracting sequences, and plotting gene structures during rapid checks on a few loci.
+
+For manual gene-structure edits in step LM04, this workflow uses GSAman. Unlike web-based platforms such as Apollo 2 that typically require server deployment and lack full offline capability, GSAman provides a fully local, responsive desktop interface for refining gene models in real time against aligned evidence. The table below compiles every tool covered in this chapter, detailing its role, intended use, original paper, corresponding laboratory, tier, citation count, and source evaluation.
 
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|

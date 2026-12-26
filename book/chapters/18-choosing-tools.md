@@ -1,6 +1,6 @@
 # Chapter 18. Choosing tools
 
-The repository chooses one primary route per genome from the data at hand (README, Default route and Branches; `docs/SCENARIOS.md`). The table below restates that choice and adds the evidence behind each first tool.
+Structural annotation offers dozens of competing programs, yet tool selection works best when driven by the available evidence. The repository applies a direct rule: each genome follows one primary route chosen from the data at hand, as outlined in the README (Default route and Branches) and in `docs/SCENARIOS.md`. Depending on whether a project holds RNA-seq paired with proteins, protein sequences alone, a trusted curated annotation from the same species or cultivar, or deep long-read RNA, it enters a different primary branch. GPU-based ab initio comparisons, classic multi-evidence stacks, and second-haplotype workflows run beside the primary draft to cross-check or refine it. The table below restates these route choices alongside the published evidence behind each first tool and the main check required for each branch.
 
 | Data situation | Route | First tools | Why (source) | Main check |
 |---|---|---|---|---|
@@ -18,7 +18,9 @@ The repository chooses one primary route per genome from the data at hand (READM
 
 ## How to read the tiers
 
-The tier in every table (standard 500 or more citations, established 100 to 499, newer under 100 and published 2023 or later, niche under 100 and older) measures how widely a paper is cited. It says nothing about accuracy on your genome. General-purpose tools such as aligners and browsers collect citations from every field. Before switching a default, read the benchmark notes at the end of each step chapter and run the comparison on your own data, as the README asks (README, Data needed: notes do not change the default until a change is tested).
+Every table in this book assigns each tool a tier from its citation count and publication year: standard denotes 500 or more citations, established covers 100 to 499, newer marks papers with under 100 citations published in 2023 or later, and niche covers older papers with under 100 citations. That label measures how widely a paper is cited. It says nothing about accuracy on your genome. General-purpose tools such as aligners and browsers collect citations from every field, making raw citation volume a poor proxy for annotation accuracy.
+
+Replacing a default tool therefore calls for direct testing. Before switching a default, read the benchmark notes at the end of each step chapter and run the comparison on your own data. This matches the policy in the README (Data needed): notes do not change the default until a change is tested.
 
 ![Publication year against citations](../../docs/figures/guide/structure_catalog_year_citations_v2.png)
 
@@ -26,7 +28,6 @@ The tier in every table (standard 500 or more citations, established 100 to 499,
 
 ## Questions to ask before adding a tool
 
-1. Which stage does it replace or add, and does the README already name a tool for that stage?
-2. Is there an independent benchmark, or only the authors claim? Independent examples: G3PO for ab initio prediction ([doi:10.1186/s12864-020-6707-9](https://doi.org/10.1186/s12864-020-6707-9)), the plant benchmark of BRAKER and MAKER ([doi:10.1002/aps3.11533](https://doi.org/10.1002/aps3.11533)), RGASP and LRGASP for transcripts.
-3. Was it tested on plants? Tiberius, for example, was trained for mammals ([doi:10.1093/bioinformatics/btae685](https://doi.org/10.1093/bioinformatics/btae685)).
-4. Is the code maintained? The GitHub last-push date in the tables is a quick check.
+Adding a new program to a workflow starts with locating its exact role. Determine which stage it replaces or adds, and check whether the README already names a tool for that stage. Once that boundary is clear, examine the evidence supporting the method. Ask whether the tool has been evaluated in an independent benchmark or rests only on the authors' claims. Several established benchmarks already cover major annotation tasks: G3PO evaluates ab initio prediction ([doi:10.1186/s12864-020-6707-9](https://doi.org/10.1186/s12864-020-6707-9)), a dedicated plant benchmark compares BRAKER and MAKER ([doi:10.1002/aps3.11533](https://doi.org/10.1002/aps3.11533)), and RGASP and LRGASP cover transcripts.
+
+Two practical checks remain before adopting a candidate: taxonomic scope and ongoing maintenance. Verify whether the tool was tested on plants, because models trained on other clades may transfer poorly; Tiberius, for example, was trained for mammals ([doi:10.1093/bioinformatics/btae685](https://doi.org/10.1093/bioinformatics/btae685)). Finally, confirm that the code is still maintained. The GitHub last-push date in the tables provides a quick check.
