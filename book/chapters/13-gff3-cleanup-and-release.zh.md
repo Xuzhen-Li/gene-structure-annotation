@@ -10,6 +10,10 @@
 
 在正式导出或入库前，需要对注释文件运行系统校验，这一环节的几款工具彼此互补，覆盖规范审查、结构修复与底层解析等不同任务。GenomeTools (gt gff3validator) 依据 GFF3 规范逐行核查特征类型、坐标嵌套与属性合法性，同时支持排序与规范化整理；由 i5k Workspace@NAL 开发的 GFF3toolkit 侧重质控、常见结构缺陷修复以及多套注释的合并整理。面对大规模基因组或高频批处理需求，基于 Rust 编写的 gxfkit 能在力求输出格式兼容 AGAT 的前提下大幅提高 GFF3 与 GTF 之间的转换速度，而同为 Rust 实现的 noodles 则以底层 I/O 库的形式提供 GFF3/GTF 读写模块，便于嵌入定制化质控流水线。每次发布前都必须运行校验。
 
+![GFF3 pre-release cleanup before and after standardization](../../figures/external/GSA_13_S03_gff3_prerelease_cleanup_before_after.png)
+
+*图：GFF3 注释文件发布前清理前后对比。经 AGAT 等工具校验与标准化后，原始输出中缺失 Parent 关系、坐标倒置、冗余重复转录本及杂乱工具编号被规范为严格的 gene -> mRNA -> UTR/exon/CDS 层级与统一位点命名。示意图，为本仓库绘制。*
+
 通过本地校验的 GFF3 仍无法直接提交至公共库，因为不同数据库要求的归档格式各不相同。这一步的常用工具呈可替代关系。提交 NCBI 时应使用官方工具 table2asn，它可将 GFF3 与 FASTA 转换为提交用的 ASN.1 格式并生成校验报告；在部分实验室本地审定流程中，Genome Annotation Generator (GAG) 也能由 GFF3 生成并校正 NCBI 提交所需的 `.tbl` 注释表。提交 ENA 时则应选用 EMBLmyGFF3，将 GFF3 与 FASTA 转换为符合欧洲核苷酸档案馆要求的 EMBL 平面文件格式。
 
 除格式校验与入库转换外，注释发布前往往还要处理序列导出、汇总统计、坐标迁移与浏览器排序等配套任务，所涉工具彼此互补。SeqKit 2 作为通用的 FASTA/Q 序列处理工具包，负责执行序列统计、检索、翻译与去冗余；GTFtools 基于 GTF 计算基因长度、独立内含子、UTR 集合与异构体统计等特征，用于生成发布汇总表。当参考基因组发生版本迭代时，CrossMap 可通过 chain 文件在不同组装版本间转换 GFF、BED、VCF 和 BAM 坐标，例如将坐标从 PN40024 v4 转换至 T2T。需要部署基因组浏览器时，还应先用 GFF3sort 重新排序，确保父特征位于子特征之前，以满足 tabix 索引的前置要求。这一套工具可按需组合使用。

@@ -28,6 +28,10 @@
 
 另一大类工具是端到端注释流程，涵盖 MAKER2、funannotate、EGAPx、GETA、REAT、EASEL、Sylvan、Ensembl automatic annotation pipeline (ensembl-anno) 和 EviAnn 等工具。选型时必须先理清它们与主干流程的关系。在常规工作流里，只有两款工具适合与主干并行使用：一款是 NCBI 真核基因组注释流程（EGAP）的公开版本 EGAPx，用于 S8 场景下的平行运行；另一款是 EviAnn（Nature Methods 2026，doi:10.1038/s41592-026-03156-0），它跳过从头训练，直接凭借 RNA 与蛋白证据快速构建基因模型，适合与 BRAKER4 结果开展纯证据交叉核对。其余端到端流程均作为 BRAKER3 主干的替代方案使用，实际部署时直接择一即可，无须将其当作附加步骤叠加在 BRAKER3 之后。
 
+![BRAKER3 automated evidence integration pipeline](../../figures/external/GSA_09_S06_braker3_evidence_integration_pipeline.png)
+
+*图：BRAKER3 自动化证据整合流程。软屏蔽基因组、RNA-seq 比对结果与同源蛋白证据先进入 GeneMark-ETP 生成高置信训练集与预测模型，再驱动 AUGUSTUS 训练与外源线索预测，最后由 TSEBRA 按转录本和蛋白支持度整合输出高置信基因集。示意图，为本仓库绘制。*
+
 早期流程的思路各有侧重。MAKER2 将序列比对证据与从头预测工具整合在一起，并给出 AED 质量评分，即便面对训练数据有限、质量偏低甚至缺失的新基因组，仍能生成准确注释（BMC Bioinformatics 2011，doi:10.1186/1471-2105-12-491）。面向大型植物基因组的调整版本 MAKER-P 在此基础上加入了重复序列和非编码 RNA 处理（Plant Physiology 2013，doi:10.1104/pp.113.230144）。基于 EVM/PASA 构建的 funannotate 设有 predict、update 和 annotate 三个模块（Zenodo 2018，doi:10.5281/zenodo.1134477），而 FINDER 则利用 RNA-seq 数据与相关蛋白序列完成真核自动注释（BMC Bioinformatics 2021，doi:10.1186/s12859-021-04120-9）。网页平台 GenSAS 省去了本地安装步骤，在线即可执行重复屏蔽、基因预测与证据合并（Methods in Molecular Biology 2019，doi:10.1007/978-1-4939-9173-0_3）。
 
 大型数据库机构与开源社区还公开了一批尚未发表独立论文、但仍在仓库中持续更新的流程。除了 NCBI 的 EGAPx，Ensembl 也开放了自动基因注释代码库 Ensembl automatic annotation pipeline (ensembl-anno)。社区流程中，GETA 串联转录本、同源比对与 AUGUSTUS 预测，完成全基因组电子转录本注释；REAT 基于 Mikado 整合转录组、同源证据与基因预测工作流。部分新近流程还引入了机器学习过滤。基于 Nextflow 的 EASEL 串联 StringTie2/PsiCLASS 转录本组装、TransDecoder，以及依托转录本与 OrthoDB 蛋白提示训练的 AUGUSTUS，随后利用 RNA 二级结构等特征执行随机森林过滤；基于 Snakemake 的 Sylvan 面向植物基因组，整合 EVM/PASA、GETA、Helixer、Liftoff 与 miniprot 证据，再经半监督随机森林过滤与边界校正产出基因模型。下表汇总了本章全部 15 款工具的角色、用途、原始论文、通讯作者实验室、权威度与评价信息。

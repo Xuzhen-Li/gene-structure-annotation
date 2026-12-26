@@ -22,6 +22,10 @@ Whether produced by coordinate lift or homology-based prediction, first-pass gen
 
 *Figure. GENESPACE riparian synteny map across eight grass genomes, with the share of maize gene models lacking syntenic orthologs. From Lovell et al. 2022, eLife, Fig. 3, [doi:10.7554/eLife.78526](https://doi.org/10.7554/eLife.78526), CC BY 4.0, unchanged.*
 
+![Lift-over annotation transfer and structural variant validation](../../figures/external/GSA_08_S04_liftover_transfer_structural_variant_validation.png)
+
+*Figure: Lift-over annotation transfer and structural variant validation. Syntenic loci transfer cleanly in a 1:1 mapping, tandem duplications require extra-copy detection and ORF verification, and deletions or inversions flag broken ORFs or lost genes for post-transfer review. Schematic drawn for this book.*
+
 The table below gathers all ten tools covered in this chapter, listing their workflow roles (branch S2, branch S11, or alternative), primary use cases, original papers, corresponding laboratories, citation tiers, and published or repository evaluation notes. Use it to compare options directly.
 
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |

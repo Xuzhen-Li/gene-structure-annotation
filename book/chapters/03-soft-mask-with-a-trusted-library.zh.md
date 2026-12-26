@@ -4,6 +4,10 @@
 
 常规屏蔽由两组互补工具协同完成。第一组为库与屏蔽程序，由 Dfam 和 RepeatMasker 互补配合。默认路径 A0 使用 RepeatMasker 运行 TE-Lib 提供的可信库，并由 Dfam 补充已知 TE 家族的隐马尔可夫模型（profile HMM），借助 `-xsmall` 参数输出 soft-masking 结果。当基因组存在着丝粒或长卫星重复时，还需叠加第二组互补工具，即负责串联与卫星重复的 Tandem Repeats Finder (TRF)、ULTRA 与 TRASH。这些工具检出的区间应并入最终屏蔽结果，其中 TRASH 还能对着丝粒阵列进行分类，适合在基因预测前屏蔽或标记 T2T 组装的着丝粒。若已有整理好的重复注释，也可借助通用工具 BEDTools (maskfasta) 的 `maskfasta -soft` 将 BED/GFF 区间直接转换为 soft-mask 的 FASTA 文件。
 
+![Soft-masking workflow with a trusted TE library](../../figures/external/GSA_03_S02_trusted_te_library_soft_masking_workflow.png)
+
+*图：基于可信转座子（TE）库的基因组软屏蔽工作流。从头重复序列发现（EDTA / RepeatModeler2）与同源库（Dfam / Repbase）经宿主蛋白编码基因过滤与聚类整理后，输入 RepeatMasker（-xsmall）生成小写标记重复区域的软屏蔽基因组。示意图，为本仓库绘制。*
+
 第三组为无库屏蔽与建库工具，包含 WindowMasker、Red 和 Earl Grey，在对照场景下彼此可替代。WindowMasker 基于高频 k-mer 直接屏蔽，Red 不依赖重复库从头检测转座子与简单重复。Earl Grey 则封装 RepeatModeler2 与 RepeatMasker，会先自建库再执行屏蔽。三者都只用作对照，用来与 A0 的屏蔽结果比较。在默认路径上，它们不能替代 TE-Lib 的库。文末表格还收录了 RepeatModeler2 和 EDTA 两款上游建库工具。前者为新基因组从头构建重复序列库，后者整合 LTR、TIR、Helitron 等检测器并过滤去冗余，是植物基因组 soft-mask 常用的库来源；将其列出只为交代上游库出处，建库工作本身仍归属 TE-Lib 模块。
 
 屏蔽质量首先取决于 TE 库的准确性。屏蔽程序按输入库执行比对，库中残留的误分类会直接传递到基因组的屏蔽区间中。比较自动化建库结果与人工整理库在不同物种里的分类误差，是检验重复库可靠性的常用方式。下图引自 Ou et al. (2019) 的基准评测，对比了水稻、玉米和果蝇中人工整理库与 EDTA 生成库的 TE 错误分类率。
