@@ -2,49 +2,32 @@
 
 # Preface
 
-This book is a study guide for structural annotation of plant genomes. It sits beside the gene-structure-annotation repository and explains what each step does, why it is there, which tools exist for it, and how to judge the result. The runnable workflow, stage IDs and acceptance levels stay in the repository ([`README.md`](../README.md), [`docs/ROADMAP.md`](../docs/ROADMAP.md), [`docs/EVALUATION.md`](../docs/EVALUATION.md)); the book does not change the default route.
-
-## How to read it
-
-- Chapter 1 sets out the concepts: what a gene model is, the kinds of evidence, why repeats are soft-masked, and how quality is measured.
-- Chapters 2 to 16 follow the fifteen type sections of the catalog in the README, one chapter per section. Each chapter repeats the section notes from the README, lists every tool with its paper, lab, tier and a short evaluation, and ends with the benchmark evidence for that step.
-- Chapter 17 covers visualization. Chapter 18 explains how to choose tools for a data situation, Chapter 19 collects pitfalls and quality checks, and Chapter 20 walks through the grapevine teaching example in `examples/plant_sim/01_vitis_s1_s7/`.
-- Appendix A is a glossary.
-
-![Grapevine](../figures/external/P_vitis_airen_vine.jpg)
-
-*Figure. A grapevine (Vitis vinifera ‘Airén’), the example species of this book. Image: “Airén vine.jpg” by BodegasAmbite, public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Airén_vine.jpg).*
-
-![Apollo genome editor](../figures/external/GSA_12_S03_apollo_genome_editor_pcbi2019_fig1.jpg)
-
-*Figure. The Apollo genome editor: navigation, editing and evidence areas and the information panels. From Dunn et al. 2019, PLoS Computational Biology, Fig. 1, [doi:10.1371/journal.pcbi.1006790](https://doi.org/10.1371/journal.pcbi.1006790), CC BY 4.0, unchanged.*
-
-## Sources and how claims are marked
-
-Every statement cites a paper by DOI or a file in this repository. A quote marked “Authors:” is a claim the tool authors make in their own abstract, not an independent result; independent results come from benchmark papers such as G3PO ([doi:10.1186/s12864-020-6707-9](https://doi.org/10.1186/s12864-020-6707-9)), RGASP ([doi:10.1038/nmeth.2714](https://doi.org/10.1038/nmeth.2714)) and LRGASP ([doi:10.1038/s41592-024-02298-3](https://doi.org/10.1038/s41592-024-02298-3)). Tiers and citation counts come from OpenAlex and were retrieved on 2026-11-25; a high count means a tool is widely used, not that it is the most accurate. Chinese teaching notes that go deeper into the repository workflow are in [`docs/zh/`](../docs/zh/README.md).
-
+This book is a study guide to plant genome structural annotation, written as a companion to the gene-structure-annotation repository. Following the annotation pipeline step by step, it explains what each stage does, why it is needed, which tools exist for the task, and how to evaluate the resulting output. The runnable workflow, stage IDs, and acceptance levels remain in the repository itself, documented in [`README.md`](../README.md), [`docs/ROADMAP.md`](../docs/ROADMAP.md), and [`docs/EVALUATION.md`](../docs/EVALUATION.md). This book does not alter the default route.
 
 ![Structural annotation route](../docs/figures/guide/structure_route_map_v2.png)
 
 *Figure. The structural annotation route of this repository: six stages from assembly QC to the release handed to gene-function-annotation, with the default tool at each stage and the six primary branches (S1, S11, S2, S3, S13, S14). Pick one primary branch from the data you have. Schematic drawn for this repository from README (Usage, Branches, Default route); editable SVG: [`structure_route_map_v2.svg`](../docs/figures/guide/structure_route_map_v2.svg).*
 
+## How to read it
+
+Chapter 1 sets out the core concepts. It defines what a gene model is, describes the kinds of evidence used, explains why repeats are soft-masked, and shows how annotation quality is measured. Chapters 2 to 16 follow the fifteen type sections of the README catalog, with one chapter per section. Each chapter opens with the section notes from the README, lists every tool alongside its paper, lab, tier, and a brief evaluation, and closes with the benchmark evidence for that step.
+
+Chapters 17 to 20 move from individual steps to practical application. Chapter 17 covers visualization, Chapter 18 explains how to choose tools for a given data situation, and Chapter 19 collects common pitfalls and quality checks. Chapter 20 then walks through the grapevine teaching example in `examples/plant_sim/01_vitis_s1_s7/`. Appendix A provides a glossary for quick reference.
+
+![Grapevine](../figures/external/P_vitis_airen_vine.jpg)
+
+*Figure. A grapevine (Vitis vinifera ‘Airén’), the example species of this book. Image: “Airén vine.jpg” by BodegasAmbite, public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Airén_vine.jpg).*
+
+## Sources and how claims are marked
+
+Every statement in the text is backed by a paper cited with its DOI or by a file in this repository. Readers should distinguish two kinds of sources. Quotations labeled “Authors:” report claims made by the tool authors in their own abstracts and are not independent results. Independent results come from benchmark papers such as G3PO ([doi:10.1186/s12864-020-6707-9](https://doi.org/10.1186/s12864-020-6707-9)), RGASP ([doi:10.1038/nmeth.2714](https://doi.org/10.1038/nmeth.2714)), and LRGASP ([doi:10.1038/s41592-024-02298-3](https://doi.org/10.1038/s41592-024-02298-3)). Tool tiers and citation counts are taken from OpenAlex, retrieved on 2026-11-25. A high citation count indicates wide use; it does not mean a tool is the most accurate. More detailed Chinese teaching notes on the repository workflow are available in [`docs/zh/`](../docs/zh/README.md).
+
+
 # Chapter 1. Concepts and principles
-
-![ggsashimi versus IGV](../figures/external/ggsashimi2018_fig1_vs_igv.jpg)
-
-*Figure. Sashimi plots from ggsashimi and IGV for 12 ENCODE samples in three cell-type groups. From Garrido-Martín et al. 2018, PLoS Computational Biology, Fig. 1, [doi:10.1371/journal.pcbi.1006360](https://doi.org/10.1371/journal.pcbi.1006360), CC BY 4.0, unchanged.*
-
-![ggtranscript isoform plot](../figures/external/GSA_17_S04_ggtranscript_isoform_visualization_bioinf2022_fig1.jpg)
-
-*Figure. Transcript isoform structures drawn with ggtranscript. From Gustavsson et al. 2022, Bioinformatics, Fig. 1, [doi:10.1093/bioinformatics/btac409](https://doi.org/10.1093/bioinformatics/btac409), CC BY 4.0, unchanged.*
-
-![Alternative splicing isoforms](../figures/external/SCH_GSA_04_alternative_splicing_isoforms.png)
-
-*Figure. Alternative splicing joins exons in different ways and so produces different isoforms and proteins from one gene. Image: “Alternative splicing.png” by Conidiobolus, CC0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Alternative_splicing.png).*
 
 ## 1.1 What structural annotation produces
 
-Structural annotation finds genes on an assembled genome and writes their coordinates as GFF3, together with the predicted proteins (README, Overview). A gene model is a hierarchy: a gene contains one or more transcripts (mRNA), and each transcript is made of exons, coding sequence (CDS) and untranslated regions (UTR). The names of these parts come from the Sequence Ontology, a controlled vocabulary for the parts of a genomic annotation that makes data exchange and automated reasoning possible ([doi:10.1186/gb-2005-6-5-r44](https://doi.org/10.1186/gb-2005-6-5-r44)). Function (GO, KEGG, names) is a separate layer handled in the sibling repository gene-function-annotation (README, Overview).
+Structural annotation locates genes on an assembled genome, records their coordinates in GFF3 format, and generates the corresponding predicted proteins (README, Overview). Each gene model follows a nested hierarchy. A single gene contains one or more transcripts (mRNA), and each transcript consists of exons, coding sequence (CDS), and untranslated regions (UTR). The terms defining these components come from the Sequence Ontology, a controlled vocabulary for genomic annotation features that enables data exchange and automated reasoning ([doi:10.1186/gb-2005-6-5-r44](https://doi.org/10.1186/gb-2005-6-5-r44)). Function (GO, KEGG, and names) occupies a separate layer handled in the sibling repository gene-function-annotation (README, Overview).
 
 ![Gene model and GFF3 rows](../docs/figures/guide/structure_gene_model_gff3_v2.png)
 
@@ -60,7 +43,7 @@ Structural annotation finds genes on an assembled genome and writes their coordi
 
 ## 1.2 Why plant genomes are hard
 
-Plant genomes are large, rich in transposable elements and often polyploid, and annotation software is mostly developed on model organisms without broad benchmarks ([doi:10.1002/aps3.11533](https://doi.org/10.1002/aps3.11533)). Errors spread: a survey of 30 recently annotated genomes found 605 confirmed chimeric gene models, where adjacent genes were fused into one, most of them in invertebrates and plants ([doi:10.1186/s12864-025-11765-w](https://doi.org/10.1186/s12864-025-11765-w)). Annotation choices also change later analyses: four annotation sources for the same genomes gave markedly different orthology inferences ([doi:10.1093/bioinformatics/btaf365](https://doi.org/10.1093/bioinformatics/btaf365)).
+Plant genomes are typically large, dense with transposable elements, and frequently polyploid, yet most annotation tools were developed on model organisms without broad benchmarks ([doi:10.1002/aps3.11533](https://doi.org/10.1002/aps3.11533)). Annotation errors propagate downstream. A survey of 30 recently annotated genomes confirmed 605 chimeric gene models in which adjacent genes had been fused into one, with most instances occurring in invertebrates and plants ([doi:10.1186/s12864-025-11765-w](https://doi.org/10.1186/s12864-025-11765-w)). Choices made during annotation also shift later analyses. Comparing four annotation sources on the same genomes yielded markedly different orthology inferences ([doi:10.1093/bioinformatics/btaf365](https://doi.org/10.1093/bioinformatics/btaf365)).
 
 ![Chimeric mis-annotation distribution](../figures/external/chimeric2025_fig1_distribution.png)
 
@@ -78,56 +61,68 @@ Plant genomes are large, rich in transposable elements and often polyploid, and 
 
 *Figure. Christiane Nüsslein-Volhard, whose genetic screens in a model organism shaped how genes are studied. Image: “Presidential Lecture Series2- Dr. Christiane Nüsslein-Volhard (44327292594).jpg” by OIST, CC BY 2.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Presidential_Lecture_Series2-_Dr._Christiane_Nüsslein-Volhard_(44327292594).jpg).*
 
-![JBrowse 2 grape versus peach dot plot](../figures/external/jbrowse2_fig3_grape_peach_dotplot.jpg)
-
-*Figure. JBrowse 2 dot plot of a grape versus peach whole-genome alignment, with a zoomed synteny view. From Diesh et al. 2023, Genome Biology, Fig. 3, [doi:10.1186/s13059-023-02914-z](https://doi.org/10.1186/s13059-023-02914-z), CC BY 4.0, unchanged.*
-
 ## 1.3 Kinds of evidence
 
-- **Transcript evidence.** Short RNA-seq reads are aligned and assembled into transcripts; long reads can give full-length isoforms. The RGASP benchmark showed that most tools find exons well but assembling complete isoforms remains a major challenge ([doi:10.1038/nmeth.2714](https://doi.org/10.1038/nmeth.2714)).
-- **Protein evidence.** Proteins from related species are aligned to the genome with spliced alignment. The authors of miniprot report that it is tens of times faster than older aligners with comparable accuracy ([doi:10.1093/bioinformatics/btad014](https://doi.org/10.1093/bioinformatics/btad014)).
-- **Ab initio prediction.** Statistical gene finders such as AUGUSTUS and the GeneMark family learn gene structure from the genome itself. The independent G3PO benchmark found ab initio structure prediction very challenging on draft assemblies ([doi:10.1186/s12864-020-6707-9](https://doi.org/10.1186/s12864-020-6707-9)).
-- **Deep learning.** Helixer and Tiberius combine neural networks with a hidden Markov model. Helixer offers pretrained models for fungi, plants, vertebrates and invertebrates that need no RNA-seq ([doi:10.1038/s41592-025-02939-1](https://doi.org/10.1038/s41592-025-02939-1)); Tiberius was trained and tested on mammals ([doi:10.1093/bioinformatics/btae685](https://doi.org/10.1093/bioinformatics/btae685)).
-- **Transfer from a related annotation.** Liftoff maps genes between assemblies of the same or closely related species ([doi:10.1093/bioinformatics/btaa1016](https://doi.org/10.1093/bioinformatics/btaa1016)); LiftOn adds protein alignments to reach more distant species ([doi:10.1101/gr.279620.124](https://doi.org/10.1101/gr.279620.124)).
+External alignment evidence comes in two main forms: transcripts and proteins. For transcript evidence, short RNA-seq reads are aligned to the genome and assembled into candidate transcripts, whereas long reads can capture full-length isoforms directly. Even so, the RGASP benchmark showed that while most tools identify individual exons reliably, reconstructing complete isoforms remains a major challenge ([doi:10.1038/nmeth.2714](https://doi.org/10.1038/nmeth.2714)). Protein evidence aligns proteins from related species to the genome through spliced alignment, and the authors of miniprot report that it runs tens of times faster than older aligners with comparable accuracy ([doi:10.1093/bioinformatics/btad014](https://doi.org/10.1093/bioinformatics/btad014)).
+
+Other methods infer gene boundaries directly from the genomic sequence. Classical ab initio gene finders, including AUGUSTUS and the GeneMark family, fit statistical models to learn gene structure from the genome itself, though the independent G3PO benchmark found ab initio structure prediction very challenging on draft assemblies ([doi:10.1186/s12864-020-6707-9](https://doi.org/10.1186/s12864-020-6707-9)). Deep learning extends this sequence-based route by pairing neural networks with a hidden Markov model, as implemented in Helixer and Tiberius. Helixer supplies pretrained models for fungi, plants, vertebrates, and invertebrates without requiring RNA-seq ([doi:10.1038/s41592-025-02939-1](https://doi.org/10.1038/s41592-025-02939-1)), while Tiberius was trained and tested on mammals ([doi:10.1093/bioinformatics/btae685](https://doi.org/10.1093/bioinformatics/btae685)).
+
+Gene models can also be transferred directly from a related annotation. Liftoff maps genes across assemblies of the same or closely related species ([doi:10.1093/bioinformatics/btaa1016](https://doi.org/10.1093/bioinformatics/btaa1016)). Building on that approach, LiftOn incorporates protein alignments so that annotations can be projected onto more distant species ([doi:10.1101/gr.279620.124](https://doi.org/10.1101/gr.279620.124)).
 
 ![DNA to protein or ncRNA](../figures/external/SCH_GSA_08_dna_to_protein_or_ncrna.png)
 
 *Figure. DNA is transcribed to mRNA and translated to protein, or transcribed to a non-coding RNA; both routes give a functional product. Image: “DNA to protein or ncRNA.svg” by Thomas Shafee, CC BY 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:DNA_to_protein_or_ncRNA.svg).*
 
+![Five evidence classes for gene structure annotation](../figures/external/GSA_01_S07_five_evidence_classes_gene_locus.png)
+
+*Figure: Alignment of the five primary classes of eukaryotic gene structure annotation evidence (transcript reads and full-length cDNAs, homologous protein CDS matches, ab initio HMM state paths, DNA language model splice and coding scores, and syntenic lift-over transfer) across a single three-exon genomic locus. Schematic drawn for this book.*
+
 ## 1.4 Soft-masking repeats
 
-Repeats and transposable elements produce false gene calls if they are left unmarked. Soft-masking writes repeat bases in lower case so that predictors can down-weight them without removing sequence. In this repository the mask uses a trusted TE library built in TE-Lib; the step soft-masks only and never hard-masks for BRAKER or GALBA, and the soft-masked fraction measures similarity to that library, not the TE percentage of the genome (`examples/plant_sim/01_vitis_s1_s7/plan.md` and `env.snippet`).
+Unmarked repeats and transposable elements generate false gene calls during prediction. Soft-masking addresses this problem by writing repetitive bases in lowercase, allowing gene finders to down-weight repeat intervals without deleting underlying sequence. In this repository, masking relies on a trusted TE library built in TE-Lib. The pipeline applies soft-masking exclusively and never hard-masks assemblies before BRAKER or GALBA. The resulting soft-masked fraction reflects sequence similarity to that specific library, and it should not be interpreted as the TE percentage of the genome (`examples/plant_sim/01_vitis_s1_s7/plan.md` and `env.snippet`).
 
 ![Unmasked versus masked genome](../figures/external/GSA_03_softmask_effect_aps2023_fig5_unmasked_vs_masked.jpg)
 
 *Figure. Transcript counts for the unmasked and masked Liriodendron genome, with tracks of RNA reads, predictions on both genomes and LTR elements. From Vuruputoor et al. 2023, Applications in Plant Sciences, Fig. 5, [doi:10.1002/aps3.11533](https://doi.org/10.1002/aps3.11533), CC BY 4.0, unchanged.*
 
+![Soft-masking versus hard-masking in gene prediction](../figures/external/GSA_01_S08_soft_vs_hard_masking_gene_prediction.png)
+
+*Figure: Comparison of hard-masking (NNNN) and soft-masking (lowercase acgt) during gene prediction. Hard-masking obscures exon edges and splice junctions, causing truncated models, while soft-masking downweights transposable element initiation without breaking real exon boundaries. Schematic drawn for this book.*
+
 ## 1.5 Combining evidence
 
-No single kind of evidence is enough. A plant benchmark of BRAKER and MAKER on five genomes found that transcripts from RNA alignments alone are not sufficient and recommends combining evidence-based and ab initio prediction ([doi:10.1002/aps3.11533](https://doi.org/10.1002/aps3.11533)). EVidenceModeler builds a weighted consensus of all evidence, and its authors report quality approaching manual curation on rice and human ([doi:10.1186/gb-2008-9-1-r7](https://doi.org/10.1186/gb-2008-9-1-r7)). BRAKER3 uses RNA-seq and a protein database together and outperformed BRAKER1, BRAKER2, MAKER2, Funannotate and FINDER on 11 genomes ([doi:10.1101/gr.278090.123](https://doi.org/10.1101/gr.278090.123)).
+No single line of evidence suffices on its own. A benchmark comparing BRAKER and MAKER across five plant genomes found that transcripts derived from RNA alignments alone are insufficient and recommends combining evidence-based and ab initio prediction ([doi:10.1002/aps3.11533](https://doi.org/10.1002/aps3.11533)). In weighted consensus frameworks, EVidenceModeler combines all available evidence, and its authors report quality approaching manual curation in rice and human ([doi:10.1186/gb-2008-9-1-r7](https://doi.org/10.1186/gb-2008-9-1-r7)). Using RNA-seq together with a protein database, BRAKER3 likewise outperformed BRAKER1, BRAKER2, MAKER2, Funannotate, and FINDER across 11 genomes ([doi:10.1101/gr.278090.123](https://doi.org/10.1101/gr.278090.123)).
 
 ## 1.6 Measuring quality
 
-Completeness tools (BUSCO, compleasm) count conserved single-copy genes; compleasm reports a 14-fold speed-up over BUSCO on human assemblies ([doi:10.1093/bioinformatics/btad595](https://doi.org/10.1093/bioinformatics/btad595)). OMArk also checks consistency with related species and reports contamination ([doi:10.1038/s41587-024-02147-w](https://doi.org/10.1038/s41587-024-02147-w)). PSAURON scores each protein for how likely it is to be a real coding sequence ([doi:10.1093/nargab/lqae189](https://doi.org/10.1093/nargab/lqae189)). The repository acceptance levels (L0, L1, L2) are defined in [`docs/EVALUATION.md`](../docs/EVALUATION.md).
+Annotation quality is assessed along complementary axes. Completeness tools such as BUSCO and compleasm count conserved single-copy genes, and compleasm reports a 14-fold speed-up over BUSCO on human assemblies ([doi:10.1093/bioinformatics/btad595](https://doi.org/10.1093/bioinformatics/btad595)). Going beyond completeness, OMArk checks consistency with related species and reports contamination ([doi:10.1038/s41587-024-02147-w](https://doi.org/10.1038/s41587-024-02147-w)). At the level of individual sequences, PSAURON scores each protein according to how likely it is to be a real coding sequence ([doi:10.1093/nargab/lqae189](https://doi.org/10.1093/nargab/lqae189)). The acceptance levels used in this repository (L0, L1, L2) are defined in [`docs/EVALUATION.md`](../docs/EVALUATION.md).
+
+![Sensitivity and specificity at base, exon and gene levels](../figures/external/GSA_01_S09_sensitivity_specificity_base_exon_gene.png)
+
+*Figure: Sensitivity (Sn) and specificity (Sp) of gene annotation evaluated at base, exon, and gene levels. Base-level scoring counts partial overlaps, exon-level scoring requires exact 5' and 3' boundaries, and gene-level scoring requires every exon and splice junction of the transcript to match. Schematic drawn for this book.*
 
 ## 1.7 Names
 
-Gene identifiers and names follow community rules; for grapevine the International Grapevine Genome Project set up a nomenclature system ([doi:10.1186/1471-2164-15-1077](https://doi.org/10.1186/1471-2164-15-1077)).
+Gene identifiers and names follow community rules. For grapevine, the International Grapevine Genome Project established a nomenclature system ([doi:10.1186/1471-2164-15-1077](https://doi.org/10.1186/1471-2164-15-1077)).
 
 
 # Chapter 2. Assembly and assembly QC
 
-*This chapter reproduces [README section 1](../README.md#section-1): the section notes, the full tool table with paper, lab, tier and evaluation, and the benchmark notes. Links point back into the repository.*
+This chapter draws together the material from [README section 1](../README.md#section-1), covering the section overview, benchmark notes, and the full tool table with original papers, corresponding laboratories, authority tiers, and evaluations; all repository links point back to the main catalog. The workflow covered here spans stages Asm0 and Asm1, bringing together software that builds haplotype FASTA sequences directly and tools that determine whether an assembly is ready to enter annotation. Every quality check starts with the assembly FASTA. When evaluating k-mer spectra or base-level accuracy, the sequencing reads used to build the assembly must also be supplied. Running BUSCO requires selecting a lineage dataset matched to the target clade (listed in `docs/LINEAGES.md`), and the complete breakdown of prerequisites across workflows is summarized under [Data needs by scenario](../README.md#data-needs).
 
-Tools that decide whether an assembly is ready to annotate, or that produce the haplotype FASTA itself (Asm0, Asm1).
+Before assembly begins, or immediately after a draft is produced, read k-mer profiling establishes baseline expectations for the genome. The two tools in this cluster are complementary. GenomeScope 2.0 / Smudgeplot fits a polyploid-aware mixture model to read k-mer distributions to estimate genome size, heterozygosity, and ploidy across a wide range of genomic complexity. KAT (K-mer Analysis Toolkit) compares k-mer spectra between sequencing reads and the assembly via copy-number plots and GC composition, giving a reference-free quality check on both whole-genome sequencing (WGS) reads and de novo assemblies.
 
-**Needs:** the assembly FASTA; add the assembly reads when checking k-mers or base accuracy. BUSCO needs a lineage that matches the clade (see `docs/LINEAGES.md`). [Data needs by scenario](../README.md#data-needs)
+During sequence reconstruction, the assemble-and-scaffold cluster groups alternatives chosen by read type and target contiguity: hifiasm, Verkko, YaHS, and RagTag. For PacBio HiFi data (including trio, Hi-C, or ultra-long phasing modes), hifiasm is the default haplotype-resolved de novo assembler. When ultra-long ONT reads are also available and the goal is a telomere-to-telomere (T2T) diploid assembly, Verkko combines HiFi and ultra-long ONT reads directly within the assembly graph. On heterozygous genomes, primary assemblies often retain allelic redundancy that should be cleared before annotation. Using read depth, purge_dups removes haplotypic duplicates and overlaps while maintaining primary assembly completeness and improving contiguity, superseding the older coverage-based alternative Purge Haplotigs. Scaffolding follows the same data-driven choice. YaHS anchors contigs into chromosome-scale scaffolds whenever Hi-C data are available. RagTag performs reference-guided correction, scaffolding, and patching, and is reserved for cases with only a close reference.
 
-**Clusters:**
-- *Assemble and scaffold* (alternatives): hifiasm, Verkko, YaHS, RagTag. hifiasm is the default for HiFi (+Hi-C); pick Verkko when ultra-long ONT is available for T2T. Scaffold with YaHS when Hi-C is available; use RagTag only with a close reference.
-- *Accuracy and completeness* (complementary): Merqury, CRAQ, Inspector, GCI, compleasm, LTR Assembly Index (LAI), QUAST, gfastats. Run together: Merqury for QV, compleasm for gene space, and LAI for repeat space; CRAQ and Inspector locate error sites; gfastats and QUAST generate summary tables.
-- *Contamination and chromosome ends* (complementary): NCBI FCS-GX, BlobToolKit, Tiara, tidk, quarTeT. FCS-GX is required before NCBI submission; BlobToolKit and Tiara classify flagged contigs. tidk and quarTeT confirm telomeres on T2T chromosomes.
-- *Read k-mer profiling* (complementary): GenomeScope 2.0 / Smudgeplot, KAT (K-mer Analysis Toolkit). Run before or right after assembly to estimate genome size, heterozygosity and ploidy from reads.
+Once an assembly is built, a complementary suite of tools evaluates accuracy and completeness across orthogonal dimensions: Merqury, CRAQ, Inspector, GCI, compleasm, LTR Assembly Index (LAI), QUAST, and gfastats. No single metric catches every assembly failure. For base-level accuracy and phasing, Merqury compares assembly k-mers against unassembled high-accuracy reads without a reference genome, reporting quality values (QV), k-mer completeness, and phasing statistics. Gene-space completeness is assessed with compleasm, which reimplements BUSCO on top of miniprot using the same lineage sets. On large plant assemblies, it runs much faster and often yields more accurate results; on human assemblies, it runs 14 times faster than BUSCO and reports 99.6% completeness (versus 95.7% for BUSCO), closely matching the 99.5% annotation completeness of T2T-CHM13. Repeat-space continuity is evaluated separately by the LTR Assembly Index (LAI), which is computed by LTR_retriever from a high-confidence filtered set of LTR retrotransposon (LTR-RT) candidates. By scoring the proportion of intact LTR-RT length relative to total LTR-RT length, LAI complements BUSCO before annotation and helps identify low-quality genomic regions.
+
+![Assembly contiguity and gene structure completeness](../figures/external/GSA_02_S03_assembly_contiguity_gene_completeness.png)
+
+*Figure: Impact of assembly contiguity (contig N50, scaffold gaps, and breaks) on gene structure completeness and BUSCO metrics. Continuous contigs preserve full four-exon models, whereas NNNN gaps, contig breaks, and unrecovered sequence cause truncated exons, split gene calls, or missing genes. Schematic drawn for this book.*
+
+Locating local breaks and structural misassemblies depends on read-alignment evidence. CRAQ evaluates assemblies without a reference from clipped-read alignments, identifying regional and structural errors at single-base resolution. Inspector performs reference-free assembly evaluation and error correction from long reads, detecting both large-scale and small-scale assembly errors alongside generic quality metrics. For near-complete assemblies, GCI (Genome Continuity Inspector) uses read mapping to compute a single-base continuity score and measure how close an assembly is to the T2T level. Standard contiguity summaries and multi-assembly comparison tables are produced by gfastats and QUAST. While gfastats handles fast statistics and file manipulation for FASTA and GFA assemblies, QUAST computes contiguity and misassembly metrics with optional comparison against a reference genome.
+
+Before public submission or downstream annotation, assemblies pass through a complementary cluster of contamination and chromosome-end checks comprising NCBI FCS-GX, BlobToolKit, Tiara, tidk, and quarTeT. Running FCS-GX is mandatory before NCBI submission to detect and remove foreign-organism contamination with high sensitivity and specificity. Flagged contigs still require source verification. BlobToolKit plots GC content, coverage, and taxonomy interactively so non-target sequences can be isolated, and Tiara applies deep learning to classify contigs into nuclear, organellar, or prokaryotic origin. Confirming chromosome ends on T2T assemblies relies on tidk and quarTeT. Within that pair, tidk searches and plots telomeric repeats across an assembly and can uncover novel repeat units, whereas quarTeT combines reference-guided assembly, gap filling, and telomere and centromere identification in a modular T2T toolkit. The table below gathers every tool in this chapter along with its role, primary publication, corresponding laboratory, citation tier, and evaluation notes.
 
 ![compleasm versus BUSCO](../docs/figures/catalog/08_compleasm_vs_busco.jpg)
 
@@ -137,214 +132,10 @@ Tools that decide whether an assembly is ready to annotate, or that produce the 
 
 *Figure. Gene Myers, who worked on sequence alignment and genome assembly algorithms. Image: “Gene Myers ISMB 2014.jpg” by ismb, CC BY 2.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Gene_Myers_ISMB_2014.jpg).*
 
-![EDTA library benchmark](../figures/external/edta2019_fig6_benchmark_misclassification.jpg)
-
-*Figure. Benchmark of the EDTA pipeline: TE misclassification rates for curated versus EDTA-generated libraries in rice, maize and Drosophila. From Ou et al. 2019, Genome Biology, Fig. 6, [doi:10.1186/s13059-019-1905-y](https://doi.org/10.1186/s13059-019-1905-y), CC BY 4.0, unchanged.*
-
-![Repeat annotation at a gene locus](../figures/external/GSA_03_S03_hite2024_fig7_smite_gene_locus_igv.jpg)
-
-*Figure. IGV view of a small MITE insertion in the UTR of the rice Ghd2 gene, comparing TE boundaries called by different tools. From Hu et al. 2024, Nature Communications, Fig. 7, [doi:10.1038/s41467-024-49912-8](https://doi.org/10.1038/s41467-024-49912-8), CC BY 4.0, unchanged.*
-
-![SQANTI3 structural categories](../figures/external/sqanti3_2024_fig1_structural_categories.png)
-
-*Figure. Overview of SQANTI3: workflow, the main structural categories FSM, ISM, NIC and NNC, their subcategories, and other QC evidence. From Pardo-Palacios et al. 2024, Nature Methods, Fig. 1, [doi:10.1038/s41592-024-02229-2](https://doi.org/10.1038/s41592-024-02229-2), CC BY 4.0, unchanged.*
-
-![Long-read annotation SQANTI3 categories](../figures/external/longread_annot2025_fig2_sqanti_categories.jpg)
-
-*Figure. Long-read data in evidence-driven annotation: SQANTI3 structural categories, redundancy, and accuracy of gene predictions trained with different evidence. From Paniagua et al. 2025, Genome Research, Fig. 2, [doi:10.1101/gr.279864.124](https://doi.org/10.1101/gr.279864.124), CC BY 4.0, unchanged.*
-
-![Annotation performance versus reads](../figures/external/longread_annot2025_fig3_performance_vs_reads.jpg)
-
-*Figure. Gene prediction performance against the fraction of PacBio reads sampled, comparing ab initio, evidence-based and evidence-driven strategies. From Paniagua et al. 2025, Genome Research, Fig. 3, [doi:10.1101/gr.279864.124](https://doi.org/10.1101/gr.279864.124), CC BY 4.0, unchanged.*
-
-![FLAIR transcript categories](../figures/external/flair2019_fig6_transcript_structural_categories.jpg)
-
-*Figure. Structural categories, exon counts and lengths of transcripts identified by FLAIR from Nanopore data, compared with StringTie on Illumina data. From Soneson et al. 2019, Nature Communications, Fig. 6, [doi:10.1038/s41467-019-11272-z](https://doi.org/10.1038/s41467-019-11272-z), CC BY 4.0, unchanged.*
-
-![ggsashimi versus IGV](../figures/external/ggsashimi2018_fig1_vs_igv.jpg)
-
-*Figure. Sashimi plots from ggsashimi and IGV for 12 ENCODE samples in three cell-type groups. From Garrido-Martín et al. 2018, PLoS Computational Biology, Fig. 1, [doi:10.1371/journal.pcbi.1006360](https://doi.org/10.1371/journal.pcbi.1006360), CC BY 4.0, unchanged.*
-
-![Alternative splicing isoforms](../figures/external/SCH_GSA_04_alternative_splicing_isoforms.png)
-
-*Figure. Alternative splicing joins exons in different ways and so produces different isoforms and proteins from one gene. Image: “Alternative splicing.png” by Conidiobolus, CC0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Alternative_splicing.png).*
-
-![Splicing from DNA to protein](../figures/external/SCH_GSA_05_alternative_splicing_dna_mrna_protein_converted.png)
-
-*Figure. From DNA to pre-mRNA, to mature mRNA after splicing, and to protein. Image: “DNA alternative splicing.gif” by National Human Genome Research Institute, public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:DNA_alternative_splicing.gif).*
-
-![Splice sites and spliceosomes](../figures/external/GSA_04_S11_splice_sites_major_minor_spliceosome.jpg)
-
-*Figure. Splice-site sequences (5' splice site, branch site, 3' splice site) and how the major (U2) and minor (U12) spliceosomes recognize them. Image: “Minor spliceosome.jpg” by Sangak, public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Minor_spliceosome.jpg).*
-
-![GALBA pipeline](../figures/external/galba2023_fig1_pipeline.png)
-
-*Figure. The GALBA pipeline: miniprot aligns proteins to the genome, miniprothint scores the alignments, and AUGUSTUS is trained and run with this protein evidence. From Brůna et al. 2023, BMC Bioinformatics, Fig. 1, [doi:10.1186/s12859-023-05449-z](https://doi.org/10.1186/s12859-023-05449-z), CC BY 4.0, unchanged.*
-
-![GALBA sensitivity and specificity](../figures/external/galba2023_fig3_sn_sp_small_genomes.png)
-
-*Figure. Gene-level sensitivity and specificity of miniprot alignments, GALBA, BRAKER2 and GeneMark variants on seven genomes smaller than 500 Mb. From Brůna et al. 2023, BMC Bioinformatics, Fig. 3, [doi:10.1186/s12859-023-05449-z](https://doi.org/10.1186/s12859-023-05449-z), CC BY 4.0, unchanged.*
-
-![GeMoMa reference species](../figures/external/gemoma2018_fig3_sn_sp_reference_species.jpg)
-
-*Figure. Gene sensitivity and specificity of GeMoMa on D. melanogaster using different or multiple reference species. From Keilwagen et al. 2018, BMC Bioinformatics, Fig. 3, [doi:10.1186/s12859-018-2203-5](https://doi.org/10.1186/s12859-018-2203-5), CC BY 4.0, unchanged.*
-
-![Signals used in gene prediction](../figures/external/SCH_GSA_02_in_silico_gene_prediction.png)
-
-*Figure. Signals that computational gene prediction uses: the polyA signal, a coding-potential curve, and start (ATG) and splice (GT/AG) sites. Image: “In-silico gene prediction.svg” by HumanAlligator, CC BY 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:In-silico_gene_prediction.svg).*
-
-![Tiberius HMM states](../figures/external/tiberius2024_fig2_hmm_states.jpg)
-
-*Figure. States and transitions of the HMM used by Tiberius, with coding states split by reading frame. From Gabriel et al. 2024, Bioinformatics, Fig. 2, [doi:10.1093/bioinformatics/btae685](https://doi.org/10.1093/bioinformatics/btae685), CC BY 4.0, unchanged.*
-
-![Profile hidden Markov model](../figures/external/SCH_GFA_04_profile_hmm.png)
-
-*Figure. States of a profile hidden Markov model: match, insert and delete. Image: “Profile Hidden Markov Model.png” by Accelrys, CC BY 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Profile_Hidden_Markov_Model.png).*
-
-![Helixer precision and recall](../figures/external/helixer2026_fig2_pr_vertebrate_mammals.png)
-
-*Figure. Exon, gene and intron precision and recall of the HelixerPost vertebrate and mammal models and of Tiberius (with and without soft-masked input) in human, cattle and beluga whale. From Holst et al. 2026, Nature Methods, Fig. 2, [doi:10.1038/s41592-025-02939-1](https://doi.org/10.1038/s41592-025-02939-1), CC BY 4.0, unchanged.*
-
-![Tiberius accuracy and divergence](../figures/external/tiberius2024_fig4_accuracy_vs_divergence.jpg)
-
-*Figure. Exon- and gene-level F1 of Tiberius for test species against their divergence time from mouse. From Gabriel et al. 2024, Bioinformatics, Fig. 4, [doi:10.1093/bioinformatics/btae685](https://doi.org/10.1093/bioinformatics/btae685), CC BY 4.0, unchanged.*
-
-![Helixer prediction process](../figures/external/helixer2026_fig3_prediction_process.png)
-
-*Figure. How Helixer predicts gene models: per-base class and phase probabilities from convolutional and bidirectional LSTM layers are turned into gene models by an HMM. From Holst et al. 2026, Nature Methods, Fig. 3, [doi:10.1038/s41592-025-02939-1](https://doi.org/10.1038/s41592-025-02939-1), CC BY 4.0, unchanged.*
-
-![Tiberius CNN-LSTM architecture](../figures/external/tiberius2024_fig1_cnn_lstm_architecture.jpg)
-
-*Figure. The CNN-LSTM architecture of Tiberius, ending in an HMM layer that outputs complete gene structures. From Gabriel et al. 2024, Bioinformatics, Fig. 1, [doi:10.1093/bioinformatics/btae685](https://doi.org/10.1093/bioinformatics/btae685), CC BY 4.0, unchanged.*
-
-![SegmentNT position bias](../figures/external/segmentnt2026_fig2_position_bias_apoe.jpg)
-
-*Figure. SegmentNT exon probabilities across APOE depend on where a nucleotide sits in the input sequence. From Ebbert et al. 2026, Nucleic Acids Research, Fig. 2, [doi:10.1093/nar/gkag704](https://doi.org/10.1093/nar/gkag704), CC BY 4.0, unchanged.*
-
-![Helixer precision and recall](../figures/external/helixer2026_fig2_pr_vertebrate_mammals.png)
-
-*Figure. Exon, gene and intron precision and recall of the HelixerPost vertebrate and mammal models and of Tiberius (with and without soft-masked input) in human, cattle and beluga whale. From Holst et al. 2026, Nature Methods, Fig. 2, [doi:10.1038/s41592-025-02939-1](https://doi.org/10.1038/s41592-025-02939-1), CC BY 4.0, unchanged.*
-
-![Tiberius accuracy and divergence](../figures/external/tiberius2024_fig4_accuracy_vs_divergence.jpg)
-
-*Figure. Exon- and gene-level F1 of Tiberius for test species against their divergence time from mouse. From Gabriel et al. 2024, Bioinformatics, Fig. 4, [doi:10.1093/bioinformatics/btae685](https://doi.org/10.1093/bioinformatics/btae685), CC BY 4.0, unchanged.*
-
-![LiftoffTools gene order dot plot](../figures/external/liftofftools_fig1_grch38_chm13_gene_order_dotplot.jpg)
-
-*Figure. LiftoffTools dot plot of gene order in GRCh38 versus CHM13 after annotation liftover, coloured by sequence identity. From Shumate and Salzberg, LiftoffTools, F1000Research, Fig. 1, [doi:10.12688/f1000research.124059.2](https://doi.org/10.12688/f1000research.124059.2), CC BY 4.0, unchanged.*
-
-![GeMoMa reference species](../figures/external/gemoma2018_fig3_sn_sp_reference_species.jpg)
-
-*Figure. Gene sensitivity and specificity of GeMoMa on D. melanogaster using different or multiple reference species. From Keilwagen et al. 2018, BMC Bioinformatics, Fig. 3, [doi:10.1186/s12859-018-2203-5](https://doi.org/10.1186/s12859-018-2203-5), CC BY 4.0, unchanged.*
-
-![GENESPACE synteny map](../figures/external/genespace2022_fig3_grass_riparian_synteny.jpg)
-
-*Figure. GENESPACE riparian synteny map across eight grass genomes, with the share of maize gene models lacking syntenic orthologs. From Lovell et al. 2022, eLife, Fig. 3, [doi:10.7554/eLife.78526](https://doi.org/10.7554/eLife.78526), CC BY 4.0, unchanged.*
-
-![tRNAscan-SE score distributions](../figures/external/trnascanse2_fig2_score_distributions.jpg)
-
-*Figure. Score distributions of tRNA predictions from tRNAscan-SE 2.0 compared with version 1.3. From Chan et al. 2021, Nucleic Acids Research, Fig. 2, [doi:10.1093/nar/gkab688](https://doi.org/10.1093/nar/gkab688), CC BY 4.0, unchanged.*
-
-![tRNA cloverleaf structure](../figures/external/GSA_10_S08_trna_cloverleaf_openstax.png)
-
-*Figure. The cloverleaf secondary structure of a tRNA charged with an amino acid, and its three-dimensional fold. Image: “Scheme of transfer RNA (tRNA) charged with an amino acid.png” by OpenStax, CC BY 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Scheme_of_transfer_RNA_(tRNA)_charged_with_an_amino_acid.png).*
-
-![Rfam taxonomic distribution](../figures/external/rfam15_fig1_taxonomic_distribution.jpg)
-
-*Figure. Taxonomic distribution of cellular organisms in Rfamseq 15. From Ontiveros-Palacios et al. 2025, Nucleic Acids Research, Fig. 1, [doi:10.1093/nar/gkae1023](https://doi.org/10.1093/nar/gkae1023), CC BY 4.0, unchanged.*
-
-![Types of long non-coding RNA](../figures/external/SCH_GSA_07_lncrna_types.jpg)
-
-*Figure. Types of long non-coding RNA by position: intergenic, intronic, sense, antisense and bidirectional. Image: “Types of long-noncoding.jpg” by Juliane C. R. Fernandes et al., 2019, CC BY 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Types_of_long-noncoding.jpg).*
-
-![microRNA biogenesis](../figures/external/SCH_GFA_01_mirna_biogenesis.png)
-
-*Figure. How microRNAs are made and how they act on target mRNAs. Image: “MiRNA.svg” by Kelvinsong, CC BY 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:MiRNA.svg).*
-
-![DNA to protein or ncRNA](../figures/external/SCH_GSA_08_dna_to_protein_or_ncrna.png)
-
-*Figure. DNA is transcribed to mRNA and translated to protein, or transcribed to a non-coding RNA; both routes give a functional product. Image: “DNA to protein or ncRNA.svg” by Thomas Shafee, CC BY 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:DNA_to_protein_or_ncRNA.svg).*
-
-![Pseudogene formation](../figures/external/GSA_10_S07_pseudogene_formation_ijms2016_fig1.jpg)
-
-*Figure. How processed, duplicated and retrotransposed pseudogenes arise from a functional gene. From Xiao et al. 2016, International Journal of Molecular Sciences, Fig. 1, [doi:10.3390/ijms17121991](https://doi.org/10.3390/ijms17121991), CC BY 4.0, unchanged.*
-
-![Alex Bateman](../figures/external/P_alexbateman_ismb2013.jpg)
-
-*Figure. Alex Bateman, who leads Pfam and Rfam at EMBL-EBI. Image: “Alex Bateman ISMBECCB 2013.jpg” by ismb, CC BY 2.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Alex_Bateman_ISMBECCB_2013.jpg).*
-
-![OMArk on simulated proteomes](../figures/external/omark2024_fig3_simulated_proteomes.jpg)
-
-*Figure. OMArk results on proteomes with simulated incompleteness, erroneous sequences, fragmentation and fusions, compared with BUSCO for completeness. From Nevers et al. 2025, Nature Biotechnology, Fig. 3, [doi:10.1038/s41587-024-02147-w](https://doi.org/10.1038/s41587-024-02147-w), CC BY 4.0, unchanged.*
-
-![Steven Salzberg](../figures/external/P_salzberg_nhgri.jpg)
-
-*Figure. Steven Salzberg, who worked on gene finders and on tools for annotation QC and liftover. Image: “Steven Salzberg.jpg” by Maggie Bartlett, National Human Genome Research Institute, public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Steven_Salzberg.jpg).*
-
-![JBrowse 2 grape versus peach dot plot](../figures/external/jbrowse2_fig3_grape_peach_dotplot.jpg)
-
-*Figure. JBrowse 2 dot plot of a grape versus peach whole-genome alignment, with a zoomed synteny view. From Diesh et al. 2023, Genome Biology, Fig. 3, [doi:10.1186/s13059-023-02914-z](https://doi.org/10.1186/s13059-023-02914-z), CC BY 4.0, unchanged.*
-
-![Ensembl location view](../figures/external/ensembl2025_fig2_hk1_location_view.jpg)
-
-*Figure. Ensembl location view of the human HK1 gene showing MANE Select, MANE Plus Clinical and GENCODE Primary transcripts. From Dyer et al. 2025, Nucleic Acids Research, Fig. 2, [doi:10.1093/nar/gkae1071](https://doi.org/10.1093/nar/gkae1071), CC BY 4.0, unchanged.*
-
-![Apollo genome editor](../figures/external/GSA_12_S03_apollo_genome_editor_pcbi2019_fig1.jpg)
-
-*Figure. The Apollo genome editor: navigation, editing and evidence areas and the information panels. From Dunn et al. 2019, PLoS Computational Biology, Fig. 1, [doi:10.1371/journal.pcbi.1006790](https://doi.org/10.1371/journal.pcbi.1006790), CC BY 4.0, unchanged.*
-
-![Eukaryotic gene structure](../figures/external/SCH_GSA_01_eukaryotic_gene_structure_annotated.png)
-
-*Figure. Parts of a eukaryotic gene: promoter, enhancers, 5' and 3' UTRs, exons, introns, alternative splicing and the protein domains they encode. Image: “Gene structure eukaryote 2 annotated.svg” by Thomas Shafee, CC BY 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Gene_structure_eukaryote_2_annotated.svg).*
-
-![Rfam taxonomic distribution](../figures/external/rfam15_fig1_taxonomic_distribution.jpg)
-
-*Figure. Taxonomic distribution of cellular organisms in Rfamseq 15. From Ontiveros-Palacios et al. 2025, Nucleic Acids Research, Fig. 1, [doi:10.1093/nar/gkae1023](https://doi.org/10.1093/nar/gkae1023), CC BY 4.0, unchanged.*
-
-![Ensembl location view](../figures/external/ensembl2025_fig2_hk1_location_view.jpg)
-
-*Figure. Ensembl location view of the human HK1 gene showing MANE Select, MANE Plus Clinical and GENCODE Primary transcripts. From Dyer et al. 2025, Nucleic Acids Research, Fig. 2, [doi:10.1093/nar/gkae1071](https://doi.org/10.1093/nar/gkae1071), CC BY 4.0, unchanged.*
-
-![Alex Bateman](../figures/external/P_alexbateman_ismb2013.jpg)
-
-*Figure. Alex Bateman, who leads Pfam and Rfam at EMBL-EBI. Image: “Alex Bateman ISMBECCB 2013.jpg” by ismb, CC BY 2.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Alex_Bateman_ISMBECCB_2013.jpg).*
-
-![Genome annotation workflow](../figures/external/GSA_15_S05_genome_annotation_workflow_biology2020_fig1.jpg)
-
-*Figure. Overview of a computational genome annotation workflow, from genome sequence through prediction, visualization, functional annotation and quality control. From Ejigu and Jung 2020, Biology, Fig. 1, [doi:10.3390/biology9090295](https://doi.org/10.3390/biology9090295), CC BY 4.0, unchanged.*
-
-![Eukaryotic gene structure](../figures/external/SCH_GSA_01_eukaryotic_gene_structure_annotated.png)
-
-*Figure. Parts of a eukaryotic gene: promoter, enhancers, 5' and 3' UTRs, exons, introns, alternative splicing and the protein domains they encode. Image: “Gene structure eukaryote 2 annotated.svg” by Thomas Shafee, CC BY 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Gene_structure_eukaryote_2_annotated.svg).*
-
-![Michael Ashburner](../figures/external/P_ashburner_plos.jpg)
-
-*Figure. Michael Ashburner, a founder of the Gene Ontology and an author of the Sequence Ontology. Image: “Plos ashburner.jpg” by PLoS, CC BY 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Plos_ashburner.jpg).*
-
-![Frederick Sanger](../figures/external/P_sanger_nlm.jpg)
-
-*Figure. Frederick Sanger, who developed protein and DNA sequencing. Image: “Frederick Sanger2.jpg” by Unknown author, U.S. National Library of Medicine, public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Frederick_Sanger2.jpg).*
-
-![Christiane Nüsslein-Volhard](../figures/external/P_nussleinvolhard_2018.jpg)
-
-*Figure. Christiane Nüsslein-Volhard, whose genetic screens in a model organism shaped how genes are studied. Image: “Presidential Lecture Series2- Dr. Christiane Nüsslein-Volhard (44327292594).jpg” by OIST, CC BY 2.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Presidential_Lecture_Series2-_Dr._Christiane_Nüsslein-Volhard_(44327292594).jpg).*
-
-![Chimeric mis-annotation example](../figures/external/GSA_16_S01_chimeric_misannotation_example_bmcgenomics2025_fig4.jpg)
-
-*Figure. A chimeric mis-annotation: RefSeq merges two genes into one model, while Helixer predicts them as two genes; RNA-seq coverage and predicted structures are shown. From Bachler et al. 2025, BMC Genomics, Fig. 4, [doi:10.1186/s12864-025-11765-w](https://doi.org/10.1186/s12864-025-11765-w), CC BY 4.0, unchanged.*
-
 
 ![Merqury copy-number spectra](../figures/external/GSA_02_S04_merqury2020_fig1_spectra_cn_arabidopsis.jpg)
 
 *Figure. Merqury copy-number spectrum (spectra-cn) plots for Arabidopsis thaliana assemblies: the read-only k-mer spectrum, with the 1-copy and 2-copy peaks marked, and spectra coloured by the number of times each k-mer occurs in the assembly. From Rhie et al. 2020, Genome Biology, Fig. 1, [doi:10.1186/s13059-020-02134-9](https://doi.org/10.1186/s13059-020-02134-9), CC BY 4.0, unchanged.*
-
-![PlantGFM gene generation and evaluation](../figures/external/GSA_07_S06_plantgfm2026_fig2_gene_prediction_benchmark.jpg)
-
-*Figure. The plant DNA language model PlantGFM used to generate new gene sequences: the generation workflow, the share of natural genes, generated sequences and negative-control sequences in which Helixer and AUGUSTUS predict a gene, screening of candidate generated genes, language embeddings of natural and generated sequences, and AlphaFold2 models of two generated proteins. From Li et al. 2026, Advanced Science, Fig. 2, [doi:10.1002/advs.75772](https://doi.org/10.1002/advs.75772), CC BY 4.0, unchanged.*
-
-![AGAT annotation-merging output](../figures/external/GSA_13_S04_agat_docs_aggregate_two_annotations.png)
-
-*Figure. An AGAT annotation-merging output example: two annotations of the same region (orange and green gene models) and the result of combining them with agat_sp_complement_annotations.pl and with agat_sp_merge_annotations.pl. Image: “aggregate_annotations.png” from the [official AGAT documentation](https://github.com/NBISweden/AGAT/blob/master/docs/howto/how_to_aggregate_annotation.md) (NBISweden/AGAT), GPL-3.0, unchanged.*
 
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|
@@ -374,17 +165,29 @@ Tools that decide whether an assembly is ready to annotate, or that produce the 
 
 # Chapter 3. Soft-mask with a trusted library
 
-*This chapter reproduces [README section 2](../README.md#section-2): the section notes, the full tool table with paper, lab, tier and evaluation, and the benchmark notes. Links point back into the repository.*
+Before gene structural annotation begins, repetitive sequences are soft-masked against a trusted transposable element (TE) library, or low-complexity sequences are masked directly. This chapter corresponds to [README section 2](../README.md#section-2), consolidating the methodological notes, benchmarking criteria, and the complete tool table with original papers, laboratories, authority tiers, and evaluations, with all links pointing back into the repository. Neither this repository nor this section builds TE libraries; this stage handles soft-masking only. Input requires a trusted TE library from TE-Lib or another curated library, and exact prerequisites across analysis scenarios are listed in [Data needs by scenario](../README.md#data-needs).
 
-Masking repeats with a trusted TE library, or low-complexity masking. This repo does not build TE libraries.
+Production masking relies on two complementary tool clusters. In the library and masker cluster, Dfam and RepeatMasker work together. The default path, A0, runs the TE-Lib library through RepeatMasker with `-xsmall` to produce soft-masked sequence, while Dfam adds known TE families and profile HMMs. When centromeres or long satellite arrays are present, a second complementary cluster covering tandem and satellite repeats supplements the mask through Tandem Repeats Finder (TRF), ULTRA, and TRASH. Calls from these tools are added to the mask: ULTRA provides probabilistic labeling of tandem and low-complexity repeats, while TRASH also classifies centromeric arrays and can mask or flag T2T centromeres prior to gene finding. If repeat annotations already exist as BED or GFF intervals, the general-purpose utility BEDTools (maskfasta) converts them into a soft-masked FASTA file with `maskfasta -soft`.
 
-**Needs:** a trusted TE library from TE-Lib (or another curated library). This section only soft-masks; it does not build a TE library. [Data needs by scenario](../README.md#data-needs)
+![Soft-masking workflow with a trusted TE library](../figures/external/GSA_03_S02_trusted_te_library_soft_masking_workflow.png)
 
-**Clusters:**
-- *Library and masker* (complementary): Dfam, RepeatMasker. Default A0: the TE-Lib library (Dfam adds known families) run through RepeatMasker.
-- *Tandem and satellite repeats* (complementary): Tandem Repeats Finder (TRF), ULTRA, TRASH. Add to the mask when centromeres or long satellites are present; TRASH also classifies centromeric arrays.
-- *Library-free and library-build (compare only)* (alternatives): WindowMasker, Red, Earl Grey. WindowMasker and Red mask without a library; Earl Grey builds and applies its own library. All three are only for comparison with the A0 mask and never replace the TE-Lib library on the default path.
+*Figure: Soft-masking workflow using a curated transposable element (TE) library. De novo repeat discovery (EDTA or RepeatModeler2) and homology libraries (Dfam or Repbase) are filtered to remove host coding genes, clustered into a trusted TE library, and applied with RepeatMasker (-xsmall) to output a soft-masked genome. Schematic drawn for this book.*
 
+A third cluster groups library-free and library-building tools that act as alternatives strictly for comparison: WindowMasker, Red, and Earl Grey. WindowMasker masks over-represented k-mers without a library, and Red detects both transposons and simple repeats de novo without relying on a library. Earl Grey wraps RepeatModeler2 and RepeatMasker to build and apply its own repeat library. All three exist solely as comparison tracks against the A0 mask and never replace the TE-Lib library on the default path. The summary table below also lists RepeatModeler2 and EDTA as upstream library sources. RepeatModeler2 constructs a de novo repeat library for a new genome, and EDTA combines LTR, TIR, and Helitron detectors with redundancy filtering to supply plant genome soft-masking libraries; both appear here to trace library provenance, while library construction itself stays in TE-Lib.
+
+Assessing a soft-masking run starts with the accuracy of the underlying TE library. Because a masker aligns the genome against whatever consensus sequences it receives, classification errors in the library propagate directly into masked coordinates. Comparing misclassification rates between manually curated and automated libraries across model species shows how closely a de novo build approaches curated accuracy. The figure below from Ou et al. (2019) compares TE misclassification rates for curated versus EDTA-generated libraries in rice, maize, and *Drosophila*.
+
+![EDTA library benchmark](../figures/external/edta2019_fig6_benchmark_misclassification.jpg)
+
+*Figure. Benchmark of the EDTA pipeline: TE misclassification rates for curated versus EDTA-generated libraries in rice, maize and Drosophila. From Ou et al. 2019, Genome Biology, Fig. 6, [doi:10.1186/s13059-019-1905-y](https://doi.org/10.1186/s13059-019-1905-y), CC BY 4.0, unchanged.*
+
+Genome-wide error summaries should be paired with manual boundary inspection at individual gene loci. Short repetitive elements frequently sit adjacent to coding exons or inside untranslated regions (UTRs), where competing tools often call different start and end coordinates. Spot-checking representative loci in IGV shows whether repeat boundaries remain tight around the insertion or bleed into neighboring gene features. The IGV view below from Hu et al. (2024) compares TE boundaries called by different tools for a small MITE insertion inside the UTR of the rice *Ghd2* gene.
+
+![Repeat annotation at a gene locus](../figures/external/GSA_03_S03_hite2024_fig7_smite_gene_locus_igv.jpg)
+
+*Figure. IGV view of a small MITE insertion in the UTR of the rice Ghd2 gene, comparing TE boundaries called by different tools. From Hu et al. 2024, Nature Communications, Fig. 7, [doi:10.1038/s41467-024-49912-8](https://doi.org/10.1038/s41467-024-49912-8), CC BY 4.0, unchanged.*
+
+The table below catalogs all 11 tools and resources referenced in this chapter, spanning the default masker, public repeat database, tandem and satellite callers, comparison tracks, upstream library builders, and interval conversion utility. Each entry lists its workflow role, primary use case, original paper, corresponding laboratory, authority tier and citation count, and evaluation notes drawn from published abstracts or code repositories.
 
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|
@@ -403,26 +206,65 @@ Masking repeats with a trusted TE library, or low-complexity masking. This repo 
 
 # Chapter 4. RNA and Iso-Seq evidence
 
-*This chapter reproduces [README section 3](../README.md#section-3): the section notes, the full tool table with paper, lab, tier and evaluation, and the benchmark notes. Links point back into the repository.*
+In stage A1b of eukaryotic gene annotation, short-read and long-read RNA alignments, transcript assemblies, and open reading frame (ORF) calls provide direct experimental support for gene models. Purely statistical ab initio predictors struggle to pin down exact exon boundaries, untranslated regions (UTRs), and alternative splice variants from genomic sequence alone, whereas transcriptome reads capture the actual processed transcripts produced in vivo. This chapter brings together the material from [README section 3](../README.md#section-3), including the section notes, the complete tool table with primary papers, corresponding laboratories, authority tiers, and evaluations, and the benchmark findings. All repository links point back to the main catalog.
 
-Short-read and long-read RNA alignment, transcript assembly and ORF calling used as evidence for gene models (A1b).
+Gene structure annotation is shaped by how eukaryotic pre-mRNA is processed. After DNA is transcribed into pre-mRNA, the spliceosome recognizes the 5' splice site, branch site, and 3' splice site of each intron, excises the intervening sequence, and ligates exons into mature mRNA for translation into protein. Alongside the major U2 spliceosome that processes most introns, a minor U12 spliceosome recognizes a distinct set of non-canonical splice motifs. Non-canonical introns are easy to miss without transcript evidence. Because alternative splicing joins exons in multiple combinations, one locus can generate several transcript isoforms and distinct proteins, making static genomic sequence insufficient for reconstructing a complete transcriptome.
 
-**Needs:** short-read RNA-seq from the same genotype where possible (FASTQ or a ready `RNA_BAM`); for the S3 branch, add deep Iso-Seq / long-read RNA. [Data needs by scenario](../README.md#data-needs)
+![Splicing from DNA to protein](../figures/external/SCH_GSA_05_alternative_splicing_dna_mrna_protein_converted.png)
 
-**Clusters:**
-- *Short-read path* (in order): fastp, HISAT2 or STAR, Portcullis, StringTie (v3 line) or Scallop2 or Aletsch. Trim, align, filter junctions with Portcullis before assembly, then assemble: StringTie is the default; Scallop2 or Aletsch for many shallow samples. TransDecoder can then call ORFs on the assembled transcripts.
-- *Trinity route* (in order): Trinity, PASA, TransDecoder. Only when a genome-free transcript assembly is needed: PASA aligns and updates the Trinity assemblies, then TransDecoder calls ORFs.
-- *Long-read isoforms* (in order): IsoSeq (PacBio), IsoQuant or Bambu or FLAIR or Mandalorion or ESPRESSO or TAMA or FLIC (Full-length isoform constructor) or Isocall or TAGET, SQANTI3. IsoSeq preprocessing applies to PacBio reads only. Pick one isoform builder: IsoQuant is the default, FLAIR suits ONT, Mandalorion accurate reads. Always finish with SQANTI3 QC before isoforms become evidence.
-- *Long-read aligners* (alternatives): minimap2, uLTRA, deSALT. minimap2 splice mode is the default; uLTRA improves small-exon alignment when an annotation exists.
-- *Translation evidence* (complementary): RiboCode, Ribo-TISH, RiboBA, PhyloCSF++, KuPID. Use only for small ORFs, uORFs or disputed start sites; requires Ribo-seq or conservation tracks.
+*Figure. From DNA to pre-mRNA, to mature mRNA after splicing, and to protein. Image: “DNA alternative splicing.gif” by National Human Genome Research Institute, public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:DNA_alternative_splicing.gif).*
+
+![Alternative splicing isoforms](../figures/external/SCH_GSA_04_alternative_splicing_isoforms.png)
+
+*Figure. Alternative splicing joins exons in different ways and so produces different isoforms and proteins from one gene. Image: “Alternative splicing.png” by Conidiobolus, CC0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Alternative_splicing.png).*
+
+![Splice sites and spliceosomes](../figures/external/GSA_04_S11_splice_sites_major_minor_spliceosome.jpg)
+
+*Figure. Splice-site sequences (5' splice site, branch site, 3' splice site) and how the major (U2) and minor (U12) spliceosomes recognize them. Image: “Minor spliceosome.jpg” by Sangak, public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Minor_spliceosome.jpg).*
+
+Matching sample genotype to the reference assembly keeps alignment error low. Routine annotation workflows rely on short-read RNA-seq from the same genotype whenever possible, supplied either as raw FASTQ reads or as a pre-aligned `RNA_BAM` file. Using matched material limits single-nucleotide differences and structural divergence, curbing soft-clipping and mismapped junctions across exon boundaries. Projects taking the S3 branch add deep Iso-Seq or other long-read RNA data to resolve full-length transcripts; exact depth and library targets across workflow scenarios are detailed in [data needs by scenario](../README.md#data-needs).
+
+The short-read path runs in a strict sequence from raw reads to candidate coding regions. Reads first pass through fastp for quality control and adapter trimming, then align to the reference genome with either HISAT2 (built on a graph-based index) or STAR (an ultrafast aligner supporting two-pass junction discovery). Filtering splice junctions before assembly prevents false introns from propagating into gene models. Running Portcullis on the alignments removes spurious splice junctions, a cleanup step shared by the REAT and Mikado annotation workflows. Transcript assembly defaults to StringTie (v3 line), which also supplies the compare track in this repository. When a project combines many shallow tissue libraries, Scallop2 (built for paired- and multi-end short reads, substituting for StringTie in S1 evidence) or Aletsch (for joint multi-sample assembly) handles low-coverage transcripts better. Once transcripts are assembled, TransDecoder calls candidate ORFs backed by sequence homology or Pfam domains. When inspecting complex loci by eye, Sashimi plots generated in ggsashimi or IGV let annotators check exon depth and splice-junction counts across samples and cell types.
 
 ![StringTie2 plant RNA-seq](../docs/figures/catalog/03_stringtie2_plant_rnaseq.jpg)
 
 *StringTie2 transcript assembly on plant RNA-seq (Fig. 2). Kovaka et al. 2019, Genome Biol., Fig. 2, doi:10.1186/s13059-019-1910-1, PMC6912988, CC BY.*
 
+![ggsashimi versus IGV](../figures/external/ggsashimi2018_fig1_vs_igv.jpg)
+
+*Figure. Sashimi plots from ggsashimi and IGV for 12 ENCODE samples in three cell-type groups. From Garrido-Martín et al. 2018, PLoS Computational Biology, Fig. 1, [doi:10.1371/journal.pcbi.1006360](https://doi.org/10.1371/journal.pcbi.1006360), CC BY 4.0, unchanged.*
+
+Some assemblies still require transcript reconstruction independent of the reference sequence. When local assembly gaps or high heterozygosity split reference-guided alignments, the Trinity route runs sequentially through Trinity, PASA, and TransDecoder. Trinity performs de novo (or genome-guided) assembly directly from RNA-seq reads, after which PASA (branch S14) aligns and assembles those transcripts onto the genome to construct gene structures and update existing models with UTRs and alternative isoforms. TransDecoder then calls candidate ORFs on the resulting transcripts. Reserve this route strictly for cases where genome-free transcript assembly is genuinely required.
+
+Single-molecule long reads span complete transcripts end to end and bypass the combinatorial ambiguity of short-read exon stitching. The early Sorghum Iso-Seq transcriptome survey and its TAPIS pipeline demonstrated how full-length reads correct existing gene models and recover previously missed splice isoforms in plants. For PacBio data, upstream preprocessing runs through the official IsoSeq (PacBio) workflow (refine, cluster, and collapse). That preprocessing step applies to PacBio reads only. When working across many PacBio Iso-Seq samples at once, Isocall can replace isoseq cluster/collapse for joint isoform calling. Three spliced aligners can be interchanged when mapping long RNA reads to a genome. By default, minimap2 runs in splice mode (`-ax splice`). When a reference annotation already exists, uLTRA uses it as a guide to improve alignment accuracy on small exons (distinct from the ULTRA repeat labeller in section 2), whereas deSALT uses a de Bruijn graph index suited to noisy long RNA reads.
+
+Pick a single isoform builder after preprocessing and alignment. For the S3 branch and general use, IsoQuant is the default: its intron-graph model reconstructs and quantifies transcripts reliably both with and without reference genome annotation. FLAIR fits Oxford Nanopore (ONT) datasets well, correcting, collapsing, and quantifying full-length isoforms against a reference genome, while Mandalorion targets high-accuracy full-length reads such as PacBio Iso-Seq or R2C2. Several specialized alternatives address specific experimental setups. Bambu brings context-aware transcript discovery and quantification to R/Bioconductor, whereas ESPRESSO pools all long-read alignments at a locus alongside individual read error profiles to sharpen junction and isoform calls on error-prone reads. For collapsing redundant models and adding Iso-Seq annotation utilities, TAMA remains an option; FLIC (Full-length isoform constructor) integrates biological replicate concordance with TSS and polyA peak calling when reference annotations are absent; and TAGET pairs CNN-based splice-site correction with isoform classification and expression quantification.
+
 ![IsoQuant real reads](../docs/figures/catalog/07_isoquant_real_reads.jpg)
 
 *IsoQuant on real long RNA reads (Fig. 2). The source panel is short (719×189). Prjibelski et al. 2023, Nat. Biotechnol., Fig. 2, doi:10.1038/s41587-022-01565-y, PMC10344776, CC BY.*
+
+![FLAIR transcript categories](../figures/external/flair2019_fig6_transcript_structural_categories.jpg)
+
+*Figure. Structural categories, exon counts and lengths of transcripts identified by FLAIR from Nanopore data, compared with StringTie on Illumina data. From Soneson et al. 2019, Nature Communications, Fig. 6, [doi:10.1038/s41467-019-11272-z](https://doi.org/10.1038/s41467-019-11272-z), CC BY 4.0, unchanged.*
+
+Long-read models still carry reverse-transcription artifacts and truncated fragments despite spanning single molecules. Every long-read isoform set must pass SQANTI3 quality control (branch S3) before entering gene annotation as evidence. SQANTI3 classifies candidate transcripts against a reference annotation and orthogonal evidence into full splice match (FSM), incomplete splice match (ISM), novel in catalog (NIC), and novel not in catalog (NNC) categories and their subcategories, filtering out low-confidence artifacts and reducing transcript redundancy. Evidence-driven annotation benchmarks confirm that structural-category composition directly affects gene predictor training accuracy, while PacBio read-subsampling curves separate ab initio, evidence-based, and evidence-driven performance across sequencing depths. Do not skip this filtering step.
+
+![SQANTI3 structural categories](../figures/external/sqanti3_2024_fig1_structural_categories.png)
+
+*Figure. Overview of SQANTI3: workflow, the main structural categories FSM, ISM, NIC and NNC, their subcategories, and other QC evidence. From Pardo-Palacios et al. 2024, Nature Methods, Fig. 1, [doi:10.1038/s41592-024-02229-2](https://doi.org/10.1038/s41592-024-02229-2), CC BY 4.0, unchanged.*
+
+![Long-read annotation SQANTI3 categories](../figures/external/longread_annot2025_fig2_sqanti_categories.jpg)
+
+*Figure. Long-read data in evidence-driven annotation: SQANTI3 structural categories, redundancy, and accuracy of gene predictions trained with different evidence. From Paniagua et al. 2025, Genome Research, Fig. 2, [doi:10.1101/gr.279864.124](https://doi.org/10.1101/gr.279864.124), CC BY 4.0, unchanged.*
+
+![Annotation performance versus reads](../figures/external/longread_annot2025_fig3_performance_vs_reads.jpg)
+
+*Figure. Gene prediction performance against the fraction of PacBio reads sampled, comparing ab initio, evidence-based and evidence-driven strategies. From Paniagua et al. 2025, Genome Research, Fig. 3, [doi:10.1101/gr.279864.124](https://doi.org/10.1101/gr.279864.124), CC BY 4.0, unchanged.*
+
+Standard RNA-seq and Iso-Seq models leave open questions around small ORFs, upstream ORFs (uORFs), and disputed translation start sites. Resolving those cases calls for complementary translation or evolutionary conservation tracks. From ribosome-profiling data, RiboCode detects actively translated ORFs, Ribo-TISH identifies translation initiation sites and novel ORFs using QTI-seq or regular Ribo-seq, and RiboBA applies a bias-aware probabilistic model across Ribo-seq protocols to improve exact nucleotide- and codon-level P-site assignment. Where Ribo-seq is unavailable, PhyloCSF++ evaluates protein-coding potential from codon-substitution patterns across multi-species alignments. Grouped in this complementary toolset, KuPID handles k-mer-based upstream preprocessing of long RNA reads to aid downstream discovery of novel isoforms. Once a finished genome annotation is in place, differential alternative splicing across replicated conditions moves downstream to rMATS.
+
+The table below compiles every tool covered in this chapter. Each entry lists its workflow role, typical use case, primary publication, corresponding author and institution, authority tier with citation count, and evaluation notes alongside repository activity.
 
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|
@@ -458,24 +300,46 @@ Short-read and long-read RNA alignment, transcript assembly and ORF calling used
 | Sorghum Iso-Seq transcriptome survey | alternative | Early plant study showing how single-molecule full-length reads revise gene models and uncover missed isoforms. | [Nature Communications 2016](https://doi.org/10.1038/ncomms11706) | Anireddy S. N. Reddy (Colorado State University) | standard · 744 | Paper: “Here we sequenced the sorghum transcriptome using Pacific Biosciences single-molecule real-time long-read isoform sequencing and developed a pipeline called TAPIS (Transcriptome Analysis Pipeline for Isoform Sequencing) to identify full-length splice isoforms …” |
 | [rMATS](https://github.com/Xinglab/rmats-turbo) | alternative | Detects differential alternative splicing events between conditions with replicates; downstream of a finished annotation. | [Proceedings of the National Academy of Sciences 2014](https://doi.org/10.1073/pnas.1419161111) | Yi Xing | standard · 3063 | Authors: “The performance of rMATS is evaluated by the analysis of simulated and real RNA-Seq data. rMATS outperformed two existing methods for replicate RNA-Seq data in all simulation settings, and RT-PCR yielded a high validation rate (94%) in an RNA-Seq dataset of …”; GitHub last push 2026-08 |
 
-> Benchmark note: RGASP benchmark: most tools find exons and junctions well, but assembling complete isoforms stays a major challenge (doi:10.1038/nmeth.2714). LRGASP: longer, more accurate long reads gave more accurate transcripts than extra depth, and reference-based tools did best in well-annotated genomes (doi:10.1038/s41592-024-02298-3).
+Large-scale consortium benchmarks reinforce these workflow choices. In the RGASP benchmark (doi:10.1038/nmeth.2714), most short-read tools located exons and splice junctions accurately, yet assembling complete full-length isoforms remained a major challenge. In the LRGASP benchmark (doi:10.1038/s41592-024-02298-3), longer and more accurate long reads improved transcript accuracy more than extra sequencing depth, and reference-based methods delivered the strongest results in well-annotated genomes.
 
 
 # Chapter 5. Protein evidence
 
-*This chapter reproduces [README section 4](../README.md#section-4): the section notes, the full tool table with paper, lab, tier and evaluation, and the benchmark notes. Links point back into the repository.*
+Aligning external protein sequences to a target genome supplies two forms of structural annotation evidence: exon, intron, and start/stop hints for statistical gene predictors, or homology-based gene drafts used as A2 inputs. Because purifying selection constrains amino acid substitutions more tightly than nucleotide divergence, homologous proteins remain detectable across wider evolutionary distances than transcripts. They recover coding regions even when RNA-seq data are unavailable or when genes are expressed only in unsampled tissues and developmental stages. Extending the catalog notes in [README section 4](../README.md#section-4), this chapter covers protein dataset preparation, tool groupings, and benchmark behavior, followed by the complete tool table with primary papers, laboratories, citation tiers, evaluations, and links pointing back into the repository.
 
-Protein-to-genome alignment that supplies hints or homology drafts (A2 inputs).
+Every protein-evidence workflow begins with a reference protein set (`PROTEIN_DB`), assembled either from closely related annotated species or from a curated public database. Tools such as miniprot, GeneMark-EP, and GALBA / GeMoMa map these proteins directly onto the genome assembly. Building `PROTEIN_DB` involves a practical trade-off. Close relatives provide accurate splice boundaries and lineage-specific orthologs, while curated databases limit false signals from poorly annotated proteomes; including excessive sequence redundancy, however, inflates genome-wide alignment time without adding proportional recall. For concrete input combinations across different sequencing and annotation setups, see [Data needs by scenario](../README.md#data-needs).
 
-**Needs:** a protein set (`PROTEIN_DB`) from close species or a curated database, for alignment to the genome (miniprot, GeneMark-EP, GALBA / GeMoMa). [Data needs by scenario](../README.md#data-needs)
+Protein-to-genome aligners fall into two functional clusters defined by computational scale and output format: genome-wide protein hints and exact per-locus alignment. The genome-wide protein hints cluster consists of interchangeable alternatives including miniprot, ProtHint, MetaEuk, Spaln, and GenomeThreader. In current pipelines, miniprot is the default choice for fast spliced alignment and is the aligner adopted by both GALBA and GALBA2. ProtHint handles the protein-evidence step inside the BRAKER (GeneMark-EP+/ETP) modes, converting spliced cross-species protein alignments into scored intron and start/stop hints. Spaln and GenomeThreader represent earlier spliced aligners capable of mapping either proteins or cDNA, with Spaln incorporating species-specific splice parameters for selected clades. MetaEuk differs in output type. Built on MMseqs2, it emits eukaryotic gene models directly and does not generate hint files, making it suitable solely as a quick protein-only second opinion.
 
-**Clusters:**
-- *Genome-wide protein hints* (alternatives): miniprot, ProtHint, MetaEuk, Spaln, GenomeThreader. miniprot is the default and is what GALBA2 uses; ProtHint is the protein-evidence step of the BRAKER (GeneMark-EP+/ETP) modes. MetaEuk outputs gene models, not hints: use it only as a quick protein-only second opinion.
-- *Exact per-locus alignment* (alternatives): Exonerate, Scipio, GeneWise. Slow; use on a few loci during curation rather than genome-wide.
+![Protein-to-genome spliced alignment and reading-frame diagnostics](../figures/external/GSA_05_S05_protein_genome_spliced_alignment_frameshift_ptc.png)
+
+*Figure: Protein-to-genome spliced alignment and reading-frame diagnostics. Spliced aligners map homologous proteins across canonical GT-AG introns onto coding exons while flagging single-base frameshift indels and internal premature stop codons (PTCs) that indicate assembly errors or candidate pseudogenes. Schematic drawn for this book.*
+
+Plant genomes pose particular difficulty for protein-guided gene prediction because abundant transposable elements and expanded multi-copy gene families produce frequent partial hits and paralogous alignments. To evaluate how well automated protein-evidence pipelines perform under these conditions, Brůna et al. (2023) measured GALBA's gene prediction accuracy on plant datasets using the F1 metric. The figure below shows those plant benchmark results.
 
 ![GALBA plant F1](../docs/figures/catalog/04_galba_f1_plants.jpg)
 
 *GALBA protein-to-genome gene prediction on plant data (Fig. 5). Brůna et al. 2023, BMC Bioinformatics, Fig. 5, doi:10.1186/s12859-023-05449-z, PMC10472564, CC BY.*
+
+Internally, GALBA links fast spliced alignment to hidden Markov model prediction in three sequential stages. First, miniprot maps the reference protein set onto the target genome; next, miniprothint filters and scores the candidate alignments to extract reliable exon and intron hints; finally, AUGUSTUS uses this protein evidence to train species-specific parameters and predict genes genome-wide. Separating alignment from statistical decoding lets miniprot absorb the heavy search workload while AUGUSTUS reconstructs poorly conserved terminal exons and lineage-specific loci.
+
+![GALBA pipeline](../figures/external/galba2023_fig1_pipeline.png)
+
+*Figure. The GALBA pipeline: miniprot aligns proteins to the genome, miniprothint scores the alignments, and AUGUSTUS is trained and run with this protein evidence. From Brůna et al. 2023, BMC Bioinformatics, Fig. 1, [doi:10.1186/s12859-023-05449-z](https://doi.org/10.1186/s12859-023-05449-z), CC BY 4.0, unchanged.*
+
+Across seven genomes smaller than 500 Mb, Brůna et al. (2023) compared gene-level sensitivity and specificity among raw miniprot alignments, GALBA, BRAKER2, and GeneMark variants. Direct protein mappings rarely recover complete gene sets on their own. Although miniprot runs rapidly, raw alignments miss genes absent from `PROTEIN_DB` and often leave non-conserved terminal exons incomplete. Feeding scored protein hints into GALBA, BRAKER2, or GeneMark variants integrates splice-site models and coding composition from the target assembly, yielding a tighter balance between sensitivity and specificity.
+
+![GALBA sensitivity and specificity](../figures/external/galba2023_fig3_sn_sp_small_genomes.png)
+
+*Figure. Gene-level sensitivity and specificity of miniprot alignments, GALBA, BRAKER2 and GeneMark variants on seven genomes smaller than 500 Mb. From Brůna et al. 2023, BMC Bioinformatics, Fig. 3, [doi:10.1186/s12859-023-05449-z](https://doi.org/10.1186/s12859-023-05449-z), CC BY 4.0, unchanged.*
+
+Alongside hint-driven pipelines, homology predictors such as GeMoMa project annotated gene structures and exon phase information directly from reference genomes to construct homology drafts. Keilwagen et al. (2018) evaluated GeMoMa on *D. melanogaster* using different individual or multiple reference species to measure how reference selection affects gene sensitivity and specificity. Reference choice directly sets the ceiling for homology projection. Combining multiple moderately close relatives recovers orthologs missing from any single reference genome, though downstream filtering remains necessary to control false positives from redundant hits.
+
+![GeMoMa reference species](../figures/external/gemoma2018_fig3_sn_sp_reference_species.jpg)
+
+*Figure. Gene sensitivity and specificity of GeMoMa on D. melanogaster using different or multiple reference species. From Keilwagen et al. 2018, BMC Bioinformatics, Fig. 3, [doi:10.1186/s12859-018-2203-5](https://doi.org/10.1186/s12859-018-2203-5), CC BY 4.0, unchanged.*
+
+A second cluster of interchangeable tools addresses exact per-locus alignment, comprising Exonerate, Scipio, and GeneWise. Because dynamic-programming spliced alignment is computationally slow, these programs are reserved for manual curation of a small number of loci and are avoided for genome-wide scans. Exonerate provides generic sequence alignment with flexible protein2genome spliced models; Scipio maps known proteins back to genomic sequences to reconstruct very short exons and exact exon-intron boundaries for selected gene family members; and GeneWise offers classic frameshift-tolerant alignment, remaining useful as a reference check against miniprot and Spaln at difficult loci. The table below summarizes the role, intended use, primary publication, research laboratory, citation tier, and evaluation source for all eight tools.
 
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|
@@ -491,21 +355,21 @@ Protein-to-genome alignment that supplies hints or homology drafts (A2 inputs).
 
 # Chapter 6. Ab initio gene finders
 
-*This chapter reproduces [README section 5](../README.md#section-5): the section notes, the full tool table with paper, lab, tier and evaluation, and the benchmark notes. Links point back into the repository.*
+Once repeat masking is complete, genome annotation enters stage A2, where ab initio and evidence-hinted gene finders construct protein-coding gene models directly on the masked assembly. This chapter corresponds to [README section 5](../README.md#section-5) and brings together its workflow guidance, the complete tool catalog with source papers, laboratories, maturity tiers, and evaluation notes, and the independent benchmark summaries. All relative links point back into the repository.
 
-Ab initio or evidence-hinted gene finders that invent gene models on the masked genome (A2).
+Every predictor in this stage expects a soft-masked genome as its baseline input. Lowercase soft-masking flags transposable elements and low-complexity repeats so gene finders penalize coding predictions inside repetitive regions while keeping the underlying sequence intact for splice-site and coding-potential scoring. When a workflow accepts extrinsic hints, as BRAKER does, RNA-seq alignments, homologous protein sequences, or both should be supplied alongside the assembly; exact input combinations appear under [Data needs by scenario](../README.md#data-needs). Input availability governs tool choice. Helixer and Tiberius can run from genomic DNA alone, yet when RNA-seq data exist, neither tool should silently replace an evidence-based S1 draft.
 
-**Needs:** the soft-masked genome; RNA and/or proteins if the engine can take hints (BRAKER). Helixer / Tiberius can run from the genome alone, but should not silently replace an evidence-based S1 draft. [Data needs by scenario](../README.md#data-needs)
+The gene finders in this chapter fall into four functional clusters based on how they obtain model parameters and handle extrinsic evidence. The first cluster consists of automated evidence-trained pipelines, namely BRAKER4 and GALBA2, which act as alternatives depending on the available datasets. For scenario S1, where both RNA-seq and protein evidence are on hand, BRAKER4 is the default choice and implements the BRAKER3 workflow in Snakemake; if RNA-seq is absent and only proteins are provided, BRAKER4 automatically runs the BRAKER2 mode built on GeneMark-EP+ and AUGUSTUS. When reliable protein sequences from a closely related species are available under scenario S2, GALBA2 offers an alternative route that aligns those close-species proteins with miniprot to train AUGUSTUS. Evidence type determines which pipeline takes the lead.
 
-**Clusters:**
-- *Evidence-trained pipelines* (alternatives): BRAKER4, GALBA2. BRAKER4 for S1 (RNA-seq + proteins, the BRAKER3 method); with proteins only BRAKER4 runs the BRAKER2 mode; GALBA2 for S2 with close-species proteins.
-- *Engines inside the pipelines* (complementary): GeneMark-ETP, AUGUSTUS. GeneMark-ETP trains on the evidence and AUGUSTUS is trained on its predictions; run them on their own only for debugging or comparison.
-- *Deep-learning finders (no training)* (alternatives): Helixer, Tiberius, ANNEVO. The S13 compare track; Helixer has plant models, Tiberius is strongest where trained clades match.
-- *Legacy HMM finders* (complementary): SNAP, GlimmerHMM. Use only as extra inputs for MAKER2 or EVM comparisons.
+The second cluster comprises the complementary prediction engines that run inside these automated pipelines: GeneMark-ETP and AUGUSTUS. Building on the earlier self-training framework of GeneMark-ES and the RNA-guided GeneMark-ET, GeneMark-ETP first integrates transcript and protein alignments to self-train on the target genome and emit high-confidence gene structures. AUGUSTUS then trains its species-specific parameters on those GeneMark-ETP predictions and generates a second set of hint-guided models, after which TSEBRA combines and filters transcripts across both outputs. Run either engine on its own only for debugging or comparison.
+
+The third cluster groups deep-learning gene finders that require no per-genome training: Helixer, Tiberius, and ANNEVO. These three tools operate as alternatives on the S13 comparison track, predicting exon-intron structures straight from genomic sequence using weights pretrained across many species. Each model brings a distinct taxonomic strength. Helixer ships pretrained plant models suited to newly assembled plant genomes, Tiberius performs strongest when the target genome matches its trained clades, and ANNEVO explicitly incorporates evolutionary context across diverse lineages. Even in its early base-wise formulation, Helixer recovered multi-exon plant gene architecture directly from sequence at a cassava locus, as shown below.
 
 ![Helixer cassava locus](../docs/figures/catalog/05_helixer_cassava_locus.jpg)
 
 *Helixer gene models at a cassava locus (Fig. 3). Stiehler et al. 2021, Bioinformatics, Fig. 3, doi:10.1093/bioinformatics/btaa1044, PMC8016489, CC BY.*
+
+Raw base-wise neural predictions often violate eukaryotic gene grammar. Thresholding per-base probabilities directly can produce non-canonical splice junctions, missing start or stop codons, or exons that break the reading frame across introns. Tiberius and newer releases of Helixer address this limitation by coupling a deep neural backbone with a hidden Markov model (HMM) decoding layer. The neural network extracts long-range sequence context, and the HMM enforces valid exon-intron syntax. On mammalian benchmarks, this hybrid architecture substantially narrows the gap with evidence-guided workflows: Tiberius reached a gene-level F1 of 62% on the human genome compared with 21% for the next best ab initio method, matching BRAKER3 accuracy without extrinsic hints. The 2026 Helixer methods paper extends these evaluations to exon-level precision and recall across clades. The next two figures show both benchmark comparisons.
 
 ![Tiberius precision-recall](../docs/figures/catalog/12_tiberius_pr_vs_peers.jpg)
 
@@ -515,36 +379,92 @@ Ab initio or evidence-hinted gene finders that invent gene models on the masked 
 
 *Helixer exon-level precision-recall in the 2026 methods paper (Fig. 1). Holst et al. 2026, Nat. Methods, Fig. 1, doi:10.1038/s41592-025-02939-1, PMC13076211, CC BY.*
 
+Whether implemented as a classical statistical model or a deep neural network, any ab initio gene finder relies on intrinsic sequence signals embedded in genomic DNA. These cues include translation start sites (ATG), conserved donor and acceptor splice dinucleotides (GT/AG), local coding-potential profiles shaped by codon usage, and downstream polyA signals. The fourth cluster consists of legacy HMM finders built directly around these sequence signals: SNAP, a semi-HMM predictor trainable on new genomes, and GlimmerHMM, a generalized HMM (GHMM) designed to model eukaryotic exon and intron length distributions explicitly. Both tools are complementary inputs in modern annotation workflows. Because their standalone accuracy falls behind evidence-trained pipelines and modern neural-HMM hybrids, SNAP and GlimmerHMM are best kept as extra inputs for MAKER2 or EVM comparisons. The figure below diagrams the primary sequence signals used in computational gene prediction.
+
+![Signals used in gene prediction](../figures/external/SCH_GSA_02_in_silico_gene_prediction.png)
+
+*Figure. Signals that computational gene prediction uses: the polyA signal, a coding-potential curve, and start (ATG) and splice (GT/AG) sites. Image: “In-silico gene prediction.svg” by HumanAlligator, CC BY 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:In-silico_gene_prediction.svg).*
+
+Turning local sequence signals into coherent gene structures depends on state-transition topology. Eukaryotic introns can interrupt a codon at phase 0, 1, or 2, so a gene-finding HMM must partition its coding states by reading frame and permit only phase-compatible transitions across exon-intron boundaries. That structure prevents frameshifts in the spliced coding sequence. Tiberius embeds this exact frame-stratified state machine inside its decoding layer. Annotation workflows also make frequent use of a distinct probabilistic model, the profile hidden Markov model, whose match, insert, and delete states capture positional conservation in multiple sequence alignments for domain search and remote homology detection. Keeping structural gene-finding HMMs separate from profile HMMs clarifies the boundary between ab initio gene decoding and homology scoring. The following two figures depict the reading-frame HMM used by Tiberius alongside the basic state architecture of a profile HMM.
+
+![Tiberius HMM states](../figures/external/tiberius2024_fig2_hmm_states.jpg)
+
+*Figure. States and transitions of the HMM used by Tiberius, with coding states split by reading frame. From Gabriel et al. 2024, Bioinformatics, Fig. 2, [doi:10.1093/bioinformatics/btae685](https://doi.org/10.1093/bioinformatics/btae685), CC BY 4.0, unchanged.*
+
+![Profile hidden Markov model](../figures/external/SCH_GFA_04_profile_hmm.png)
+
+*Figure. States of a profile hidden Markov model: match, insert and delete. Image: “Profile Hidden Markov Model.png” by Accelrys, CC BY 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Profile_Hidden_Markov_Model.png).*
+
+For training-free deep-learning predictors, phylogenetic proximity to the training set strongly constrains output quality. Side-by-side evaluations of the HelixerPost vertebrate and mammal models against Tiberius, tested with and without soft-masked input across human, cattle, and beluga whale genomes, show that clade-specific training and proper soft-masking jointly raise exon, intron, and whole-gene precision and recall. Accuracy also decays steadily as evolutionary distance grows. Measured relative to mouse, both exon-level and gene-level F1 in Tiberius fall as species divergence time increases. This decay defines a strict boundary on cross-clade transfer: applying Tiberius to plant genomes requires a plant-trained model instead of reusing mammalian weights. The two figures below illustrate these multi-species precision-recall profiles and the decline in Tiberius F1 with divergence time.
+
+![Helixer precision and recall](../figures/external/helixer2026_fig2_pr_vertebrate_mammals.png)
+
+*Figure. Exon, gene and intron precision and recall of the HelixerPost vertebrate and mammal models and of Tiberius (with and without soft-masked input) in human, cattle and beluga whale. From Holst et al. 2026, Nature Methods, Fig. 2, [doi:10.1038/s41592-025-02939-1](https://doi.org/10.1038/s41592-025-02939-1), CC BY 4.0, unchanged.*
+
+![Tiberius accuracy and divergence](../figures/external/tiberius2024_fig4_accuracy_vs_divergence.jpg)
+
+*Figure. Exon- and gene-level F1 of Tiberius for test species against their divergence time from mouse. From Gabriel et al. 2024, Bioinformatics, Fig. 4, [doi:10.1093/bioinformatics/btae685](https://doi.org/10.1093/bioinformatics/btae685), CC BY 4.0, unchanged.*
+
+Twelve representative ab initio and evidence-hinted gene finders are cataloged below. The table records each tool's pipeline role across stages S1, S2, S13, or alternative tracks, along with its operational scope, primary publication, corresponding laboratory, citation tier, repository activity, and published evaluation notes.
+
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|
 | [AUGUSTUS](https://github.com/Gaius-Augustus/Augustus) | alternative | HMM gene finder with hints from RNA/protein evidence. | [Bioinformatics 2008](https://doi.org/10.1093/bioinformatics/btn013) | Mario Stanke (University of California, Santa Cruz) | standard · 2763 | GitHub last push 2026-11 |
 | [BRAKER4](https://github.com/Gaius-Augustus/BRAKER4) | default (S1) | BRAKER4 is the Snakemake reimplementation of BRAKER3 that runs GeneMark-ETP and AUGUSTUS with RNA-seq and protein evidence and merges predictions with TSEBRA. The method paper is BRAKER3 (below); the braker.pl BRAKER3 release remains the fallback when containers are unavailable. With proteins only, it runs the mode first published as BRAKER2 (GeneMark-EP+, doi:10.1093/nargab/lqaa108). | [Genome Research 2024](https://doi.org/10.1101/gr.278090.123) | Katharina J. Hoff (Universität Greifswald) | standard · 1004 | Cited BRAKER3 paper: beat BRAKER1, BRAKER2, MAKER2, Funannotate and FINDER on 11 genomes; transcript F1 about 20 points above BRAKER1/2 (doi:10.1101/gr.278090.123).; GitHub last push 2026-11 |
-| [GALBA2](https://github.com/Gaius-Augustus/GALBA2) | branch S2 | GALBA2 is the Snakemake port of GALBA that trains AUGUSTUS from miniprot alignments of proteins from a related species (S2). The method paper is GALBA (below); the original GALBA release serves as the fallback. | [BMC Bioinformatics 2023](https://doi.org/10.1186/s12859-023-05449-z) | Katharina J. Hoff (Universität Greifswald) | established · 127 | GitHub last push 2026-11 |
+| [GALBA2](https://github.com/Gaius-Augustus/GALBA2) | branch S2 | GALBA2 is the Snakemake port of GALBA that trains AUGUSTUS from miniprot alignments of proteins from a related species (S2). The method paper is GALBA (below); the original GALBA release remains the fallback. | [BMC Bioinformatics 2023](https://doi.org/10.1186/s12859-023-05449-z) | Katharina J. Hoff (Universität Greifswald) | established · 127 | GitHub last push 2026-11 |
 | [SNAP](https://github.com/KorfLab/SNAP) | alternative | Semi-HMM ab initio gene finder trainable on new genomes. | [BMC Bioinformatics 2004](https://doi.org/10.1186/1471-2105-5-59) | Ian F. Korf (Wellcome Sanger Institute) | standard · 3585 | GitHub last push 2022-10 |
 | [GlimmerHMM](https://ccb.jhu.edu/software/glimmerhmm/) | alternative | Generalized HMM eukaryotic gene finder. | [Bioinformatics 2004](https://doi.org/10.1093/bioinformatics/bth315) | William H. Majoros | standard · 2180 | no abstract or repo text available; see paper |
 | [Tiberius](https://github.com/Gaius-Augustus/Tiberius) | branch S13 | End-to-end deep learning plus HMM ab initio gene prediction. | [Bioinformatics 2024](https://doi.org/10.1093/bioinformatics/btae685) | Lars Gabriel (Universität Greifswald) +1 | newer · 69 | Authors: trained and tested on mammalian genomes; gene-level F1 62% on human versus 21% for the next ab initio tool, and ab initio accuracy matching BRAKER3 there (doi:10.1093/bioinformatics/btae685). Plant use needs a plant-trained model.; Authors: “It significantly outperforms existing ab initio methods, achieving F1 scores of 62% at gene level for the human genome, compared to 21% for the next best ab initio method.”; GitHub last push 2026-11 |
 | [GeneMark-ETP](https://github.com/gatech-genemark/GeneMark-ETP) | alternative | Gene finder integrating transcript and protein evidence with self-training (core of BRAKER3). | [Genome Research 2024](https://doi.org/10.1101/gr.278373.123) | Mark Yu. Borodovsky (Georgia Institute of Technology) | established · 276 | Authors: “GeneMark-ETP outperforms gene finders using a single type of extrinsic evidence.”; GitHub last push 2025-04 |
 | [ANNEVO](https://github.com/xjtu-omics/ANNEVO) | branch S13 | Deep-learning ab initio gene annotation modelling evolutionary context. [preprint] | [Nature Methods 2026](https://doi.org/10.21203/rs.3.rs-6402260/v1) | Kai Ye (First Affiliated Hospital of Xi'an Jiaotong University) | newer · 56 | Authors: “Through extensive benchmarking on 566 species, we demonstrate that ANNEVO significantly outperforms existing ab initio methods and achieves performance comparable to state-of-the-art annotation pipelines.”; GitHub last push 2026-08 |
-| [Helixer](https://github.com/weberlab-hhu/Helixer) | branch S13 | Deep-learning and HMM ab initio gene predictor that runs from genome sequence alone using pretrained plant models; serves as the S13 comparison track. The 2020 paper (doi:10.1093/bioinformatics/btaa1044) describes the earlier base-wise version. | [Nature Methods 2025](https://doi.org/10.1038/s41592-025-02939-1) | Marie Bolger (Forschungszentrum Jülich) | established · 239 | Authors: “The accurate identification of genes is vital for understanding biological function, yet this remains challenging across many newly sequenced or less-studied species.”; GitHub last push 2026-11 |
+| [Helixer](https://github.com/weberlab-hhu/Helixer) | branch S13 | Deep-learning and HMM ab initio gene predictor that runs from genome sequence alone using pretrained plant models; provides the S13 comparison track. The 2020 paper (doi:10.1093/bioinformatics/btaa1044) describes the earlier base-wise version. | [Nature Methods 2025](https://doi.org/10.1038/s41592-025-02939-1) | Marie Bolger (Forschungszentrum Jülich) | established · 239 | Authors: “The accurate identification of genes is vital for understanding biological function, yet this remains challenging across many newly sequenced or less-studied species.”; GitHub last push 2026-11 |
 | [GeneMark-ES](https://github.com/gatech-genemark/GeneMark-E-Docs) | alternative | Self-trained ab initio gene finder that needs no external evidence; the base of GeneMark-ET/EP+/ETP. | [Nucleic Acids Research 2005](https://doi.org/10.1093/nar/gki937) | Alexandre Lomsadze (Georgia Institute of Technology) | standard · 1098 | GitHub last push 2020-10 |
 | [GeneMark-ET](https://github.com/gatech-genemark/GeneMark-E-Docs) | alternative | GeneMark self-training guided by RNA-seq intron hints; used inside BRAKER1. | [Nucleic Acids Research 2014](https://doi.org/10.1093/nar/gku557) | Mark Yu. Borodovsky (Georgia Institute of Technology) | standard · 607 | Authors: “We demonstrated in computational experiments that the proposed method of incorporation of 'unassembled' RNA-Seq reads improves the accuracy of gene prediction; particularly, for the 1.3 GB genome of Aedes aegypti the mean value of prediction Sensitivity and …”; GitHub last push 2020-10 |
 | [BRAKER2](https://github.com/Gaius-Augustus/BRAKER) | alternative | BRAKER mode trained from protein hints (GeneMark-EP+ and AUGUSTUS) when RNA-seq is missing. | [NAR Genomics and Bioinformatics 2021](https://doi.org/10.1093/nargab/lqaa108) | Mark Yu. Borodovsky (Georgia Institute of Technology) | standard · 1815 | GitHub last push 2026-11 |
 
-> Benchmark note: G3PO, an independent benchmark of widely used ab initio predictors on curated genes from 147 organisms, found ab initio structure prediction very challenging on draft assemblies (doi:10.1186/s12864-020-6707-9). The plant benchmark of BRAKER and MAKER on five plant genomes recommends combining evidence-based and ab initio prediction (doi:10.1002/aps3.11533).
+Independent cross-species benchmarks show that assembly contiguity and extrinsic evidence still govern real-world annotation accuracy. In G3PO, an independent evaluation of widely used ab initio predictors against manually curated genes from 147 organisms, ab initio structure prediction proved very challenging on draft genome assemblies (doi:10.1186/s12864-020-6707-9). Assembly gaps and scaffold breaks split exons across contigs. Base errors introduce frameshifts and false splice sites that pure sequence models struggle to correct. A comparative plant benchmark evaluating BRAKER and MAKER across five plant genomes reached a consistent conclusion, recommending that annotation projects combine evidence-based and ab initio prediction (doi:10.1002/aps3.11533). When RNA-seq or close-relative protein datasets are available, evidence-trained workflows on S1 or S2 remain the primary annotation track, while pretrained deep-learning predictors on S13 provide an independent check for missed loci and boundary discrepancies.
 
 
 # Chapter 7. DNA language-model predictors
 
-*This chapter reproduces [README section 6](../README.md#section-6): the section notes, the full tool table with paper, lab, tier and evaluation, and the benchmark notes. Links point back into the repository.*
+DNA language models offer a distinct sequence-only route to eukaryotic gene prediction. This chapter corresponds to [README section 6](../README.md#section-6), bringing together the section notes, benchmark observations, and the full catalog of tools with original papers, laboratories, authority tiers, and evaluation sources, with all relative links pointing back into the repository. Their operational role here is deliberately narrow. Unless a documented exception applies, DNA language-model gene predictors run strictly as an S13 compare track, and their outputs stay confined to comparison tracks. Running the usual S13 compare requires a soft-masked genome and a GPU; scenario-specific input requirements are collected under [Data needs by scenario](../README.md#data-needs).
 
-DNA language-model gene predictors, used here as an S13 compare track unless a documented exception applies.
+Existing tools fall into three functional clusters according to their output format and downstream role. The first cluster covers gene callers built on language models, which act as alternatives to one another: Carbon-A + Carbon Annotation Database (CADB) and GENATATORs. Both call gene structures directly from DNA sequence, yet in this pipeline they remain comparison tracks only, and any predictions must be checked against BUSCO and PSAURON before trusting. The second cluster consists of nucleotide-level segmenters, also mutual alternatives, comprising SegmentNT, Nucleotide Transformer v3 (NTv3), and GENA-LM. These models output per-base exon, intron, and splice-site probabilities suited for downstream hints. They cannot stand in as final gene models.
 
-**Needs:** the soft-masked genome and a GPU for the usual S13 compare. Treat the output as a compare track unless a documented exception applies. [Data needs by scenario](../README.md#data-needs)
+The third cluster is complementary to the first two. These feature-only foundation models include the plant-trained AgroNT and PlantCaduceus alongside the cross-domain Evo 2, supplying sequence embeddings and variant-effect predictions without emitting gene models. Outside those three primary clusters, the chapter table also catalogs DNABERT, the earlier v1/v2 Nucleotide Transformer line that preceded NTv3, and the long-context HyenaDNA model. Each belongs to the class of general pre-trained backbones or long-sequence research architectures that require task-specific fine-tuning or probing; none is an out-of-the-box gene caller.
 
-**Clusters:**
-- *Gene callers built on language models* (alternatives): Carbon-A + Carbon Annotation Database (CADB), GENATATORs. Use as comparison tracks only; check against BUSCO and PSAURON before trusting.
-- *Nucleotide-level segmenters* (alternatives): SegmentNT, Nucleotide Transformer v3 (NTv3), GENA-LM. Output per-base exon, intron and splice-site probabilities; useful as hints, not as final models.
-- *Foundation models (features only)* (complementary): AgroNT, PlantCaduceus, Evo 2. Plant-trained AgroNT and PlantCaduceus, plus cross-domain Evo 2: provide embeddings and variant effects, not gene models.
+Before judging how well DNA language models call genes, it helps to inspect established neural gene-prediction architectures. Per-base scores alone do not guarantee coherent gene models. In Helixer, convolutional and bidirectional LSTM layers estimate per-base class and phase probabilities, and an HMM post-processing step assembles those probabilities into complete gene models. Tiberius follows a closely related CNN-LSTM design that ends directly in an HMM layer to emit full gene structures. The two diagrams below show how both pipelines link sequence-level neural scoring to structured decoding.
+
+![Helixer prediction process](../figures/external/helixer2026_fig3_prediction_process.png)
+
+*Figure. How Helixer predicts gene models: per-base class and phase probabilities from convolutional and bidirectional LSTM layers are turned into gene models by an HMM. From Holst et al. 2026, Nature Methods, Fig. 3, [doi:10.1038/s41592-025-02939-1](https://doi.org/10.1038/s41592-025-02939-1), CC BY 4.0, unchanged.*
+
+![Tiberius CNN-LSTM architecture](../figures/external/tiberius2024_fig1_cnn_lstm_architecture.jpg)
+
+*Figure. The CNN-LSTM architecture of Tiberius, ending in an HMM layer that outputs complete gene structures. From Gabriel et al. 2024, Bioinformatics, Fig. 1, [doi:10.1093/bioinformatics/btae685](https://doi.org/10.1093/bioinformatics/btae685), CC BY 4.0, unchanged.*
+
+Direct base-level segmentation with a DNA language model lacks an explicit HMM decoding layer and remains sensitive to input framing. In Ebbert et al.'s evaluation of SegmentNT across APOE, predicted exon probabilities vary depending on where a given nucleotide sits within the input sequence window. That position bias makes raw window probabilities unstable near sequence boundaries. Treat those outputs as annotation hints, not as final models.
+
+![SegmentNT position bias](../figures/external/segmentnt2026_fig2_position_bias_apoe.jpg)
+
+*Figure. SegmentNT exon probabilities across APOE depend on where a nucleotide sits in the input sequence. From Ebbert et al. 2026, Nucleic Acids Research, Fig. 2, [doi:10.1093/nar/gkag704](https://doi.org/10.1093/nar/gkag704), CC BY 4.0, unchanged.*
+
+Benchmarking neural or language-model gene predictors demands multi-level metrics across multiple species. High exon accuracy does not ensure accurate full-length genes. In Holst et al.'s evaluation across human, cattle, and beluga whale genomes, comparing the HelixerPost vertebrate and mammal models against Tiberius (with and without soft-masked input) shows clear gaps among exon-, intron-, and gene-level precision and recall, reflecting sensitivity to both taxonomic training scope and repeat soft-masking. Gabriel et al. plot exon- and gene-level F1 for Tiberius against divergence time from mouse, demonstrating how prediction accuracy declines as evolutionary distance increases. When annotating non-model species without close training relatives, restricting language-model predictions to the S13 compare track and auditing candidates with BUSCO and PSAURON keeps systematic errors visible.
+
+![Helixer precision and recall](../figures/external/helixer2026_fig2_pr_vertebrate_mammals.png)
+
+*Figure. Exon, gene and intron precision and recall of the HelixerPost vertebrate and mammal models and of Tiberius (with and without soft-masked input) in human, cattle and beluga whale. From Holst et al. 2026, Nature Methods, Fig. 2, [doi:10.1038/s41592-025-02939-1](https://doi.org/10.1038/s41592-025-02939-1), CC BY 4.0, unchanged.*
+
+![Tiberius accuracy and divergence](../figures/external/tiberius2024_fig4_accuracy_vs_divergence.jpg)
+
+*Figure. Exon- and gene-level F1 of Tiberius for test species against their divergence time from mouse. From Gabriel et al. 2024, Bioinformatics, Fig. 4, [doi:10.1093/bioinformatics/btae685](https://doi.org/10.1093/bioinformatics/btae685), CC BY 4.0, unchanged.*
+
+
+![PlantGFM gene generation and evaluation](../figures/external/GSA_07_S06_plantgfm2026_fig2_gene_prediction_benchmark.jpg)
+
+*Figure. The plant DNA language model PlantGFM used to generate new gene sequences: the generation workflow, the share of natural genes, generated sequences and negative-control sequences in which Helixer and AUGUSTUS predict a gene, screening of candidate generated genes, language embeddings of natural and generated sequences, and AlphaFold2 models of two generated proteins. From Li et al. 2026, Advanced Science, Fig. 2, [doi:10.1002/advs.75772](https://doi.org/10.1002/advs.75772), CC BY 4.0, unchanged.*
+
+The table below gathers all 11 tools covered in this chapter. Each entry lists the primary paper, corresponding author and institution, authority tier, citation count, and evaluation source, so maturity and provenance stay visible side by side. DNABERT, the v1/v2 Nucleotide Transformer line, and Evo 2 carry standard-tier citation counts, while AgroNT, PlantCaduceus, GENA-LM, and HyenaDNA represent established baselines with substantial community uptake; SegmentNT has appeared in a peer-reviewed journal yet remains newer in citation history. By contrast, the gene-calling language models Carbon-A, NTv3, and GENATATORs are recent preprints or early releases whose reported evaluations rely largely on author abstracts (with no abstract or repository documentation available to quote for GENATATORs), meaning independent checks on the target species remain essential before adopting any prediction.
 
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|
@@ -555,7 +475,7 @@ DNA language-model gene predictors, used here as an S13 compare track unless a d
 | [PlantCaduceus](https://github.com/kuleshov-group/PlantCaduceus) | alternative | Cross-species plant DNA language model at single-nucleotide resolution (splice/TIS/TTS annotation tasks). | [Proceedings of the National Academy of Sciences 2025](https://doi.org/10.1073/pnas.2421738122) | Jingjing Zhai (Cornell University) +3 | established · 114 | Paper: “We introduce PlantCaduceus, a plant DNA LM that learns evolutionary conservation patterns in 16 angiosperm genomes by modeling both DNA strands simultaneously.”; GitHub last push 2026-11 |
 | [Evo 2](https://github.com/ArcInstitute/evo2) | alternative | Genome language model across domains of life; zero-shot features for exon/intron and variant effect. | [Nature 2026](https://doi.org/10.1101/2025.02.18.638918) | Patrick D. Hsu (Arc Research Institute) +1 | standard · 722 | Authors: “Evo 2 learns to accurately predict the functional impacts of genetic variation—from noncoding pathogenic mutations to clinically significant BRCA1 variants—without task-specific fine-tuning.”; GitHub last push 2026-06 |
 | [SegmentNT](https://github.com/instadeepai/nucleotide-transformer) | alternative | Segments DNA at single-base resolution into exons, introns, splice sites and regulatory elements on a Nucleotide Transformer backbone. | [Nature Methods 2025](https://doi.org/10.1038/s41592-025-02881-2) | Thomas Pierrot | newer · 47 | Paper: “Here we frame the genome annotation problem as multilabel semantic segmentation and introduce a methodology for fine-tuning pretrained DNA foundation models to segment 14 different genic and regulatory elements at single-nucleotide resolution.”; GitHub last push 2026-11 |
-| [GENA-LM](https://github.com/AIRI-Institute/GENA_LM) | alternative | Open DNA language models for long inputs with fine-tuned splice-site and annotation tasks; a research comparison track rather than a gene caller. | [Nucleic Acids Research 2025](https://doi.org/10.1093/nar/gkae1310) | Veniamin Fishman (Institute of Cytology and Genetics) +2 | established · 196 | Paper: “To address this need, we introduce GENA language model (GENA-LM), a suite of transformer-based foundational DNA language models capable of handling input lengths up to 36 000 base pairs.”; GitHub last push 2026-11 |
+| [GENA-LM](https://github.com/AIRI-Institute/GENA_LM) | alternative | Open DNA language models for long inputs with fine-tuned splice-site and annotation tasks; a research comparison track, not a gene caller. | [Nucleic Acids Research 2025](https://doi.org/10.1093/nar/gkae1310) | Veniamin Fishman (Institute of Cytology and Genetics) +2 | established · 196 | Paper: “To address this need, we introduce GENA language model (GENA-LM), a suite of transformer-based foundational DNA language models capable of handling input lengths up to 36 000 base pairs.”; GitHub last push 2026-11 |
 | [DNABERT](https://github.com/jerryji1993/DNABERT) | alternative | Early BERT-style DNA language model; a base model that must be fine-tuned per task, not a gene caller. | [Bioinformatics 2021](https://doi.org/10.1093/bioinformatics/btab083) | Han Liu (Northwestern University) +1 | standard · 1789 | Authors: “We compared DNABERT to the most widely used programs for genome-wide regulatory elements prediction and demonstrate its ease of use, accuracy and efficiency.”; GitHub last push 2026-01 |
 | [Nucleotide Transformer](https://github.com/instadeepai/nucleotide-transformer) | alternative | Multi-species DNA foundation models (the v1/v2 line before NTv3); fine-tune or probe for splice sites and similar tasks. | [Nature Methods 2024](https://doi.org/10.1038/s41592-024-02523-z) | M. Lopez +1 | standard · 1083 | Authors: “Here, we present an extensive study of foundation models pre-trained on DNA sequences, named Nucleotide Transformer, ranging from 50 million up to 2.5 billion parameters and integrating information from 3,202 human genomes and 850 genomes from diverse species.”; GitHub last push 2026-11 |
 | [HyenaDNA](https://github.com/HazyResearch/hyena-dna) | alternative | Long-context DNA model at single-nucleotide resolution (preprint); research use. | [arXiv 2023](https://doi.org/10.48550/arxiv.2306.15794) | Chris Ré | established · 385 | Authors: “HyenaDNA scales sub-quadratically in sequence length (training up to 160x faster than Transformer), uses single nucleotide tokens, and has full global context at each layer.”; GitHub last push 2025-04 |
@@ -563,17 +483,33 @@ DNA language-model gene predictors, used here as an S13 compare track unless a d
 
 # Chapter 8. Lift-over and annotation transfer
 
-*This chapter reproduces [README section 7](../README.md#section-7): the section notes, the full tool table with paper, lab, tier and evaluation, and the benchmark notes. Links point back into the repository.*
+When a closely related, curated annotation is already available, transferring those gene models onto a new assembly avoids rebuilding every locus from scratch. This workflow corresponds to stages A2b / S11 / S4 in the broader annotation framework, drawing its section overview, benchmark notes, and full tool inventory from [README section 7](../README.md#section-7) in the repository. Input quality governs transfer accuracy. At minimum, the procedure requires a close, curated reference GFF (from the same species or a trusted haplotype) alongside the target genome assembly. Claiming a full S11 annotation also requires gap-fill evidence, whereas S11-lite omits that extra layer. Exact input combinations for each annotation setting are cataloged under [Data needs by scenario](../README.md#data-needs).
 
-Transfer of a close, curated annotation onto a new assembly (A2b / S11 / S4).
+In practice, annotation-transfer methods fall into three groups: coordinate lift, homology-based prediction, and post-transfer checking and polishing. When reference and target assemblies belong to the same species or closely related haplotypes, sequence collinearity stays high enough for direct coordinate lift. Four alternative tools occupy this cluster: Liftoff, LiftOn, Comparative Annotation Toolkit (CAT), and GrAnnoT. Liftoff projects reference gene models directly onto a same-species or closely related target assembly, mapping 99.9% of genes between two human reference versions at an average sequence identity above 99.9%. For a close, curated reference under branch S11, LiftOn is the stronger default. By combining DNA alignments from Liftoff with protein alignments from miniprot, LiftOn tightens gene-structure accuracy at genome scale and extends transfer across somewhat more divergent species.
 
-**Needs:** a close, curated reference GFF (same species or a trusted haplotype) plus the target genome; gap-fill evidence if claiming full S11 rather than S11-lite. [Data needs by scenario](../README.md#data-needs)
+Multi-genome alignments and pangenome graphs call for dedicated representations. When multiple assemblies have already been aligned with Cactus into a HAL file, Comparative Annotation Toolkit (CAT) projects annotations through that whole-genome alignment, merges the projections with *ab initio* calls, and runs AugustusCGP (the comparative mode of AUGUSTUS) to predict genes simultaneously across aligned genomes. Variation graphs take another path. When assemblies are embedded inside a pangenome graph in GFA format, GrAnnoT transfers GFF3 annotations across the graph onto every embedded genome, writing both graph annotations (GAF) and per-genome GFF3 files. Once coordinate lift finishes, plotting mapped gene order across assemblies gives an immediate visual check of transfer fidelity; for human assemblies such as GRCh38 and CHM13, a LiftoffTools dot plot colored by sequence identity shows collinearity and local divergence at a glance.
 
-**Clusters:**
-- *Coordinate lift* (alternatives): Liftoff, LiftOn, Comparative Annotation Toolkit (CAT), GrAnnoT. Prefer LiftOn (protein-aware) over Liftoff for a close curated reference (S11); use CAT for multiple genomes via a HAL alignment, and GrAnnoT across a pangenome graph.
-- *Homology-based prediction* (alternatives): GeMoMa, TOGA2. GeMoMa predicts new models from reference proteins and intron positions; TOGA2 projects genes through whole-genome alignment chains and infers orthology. Both suit more distant references than a coordinate lift.
-- *Check and polish after transfer* (complementary): LiftoffTools, GENESPACE, SynGAP. LiftoffTools reports changed genes and GENESPACE shows synteny gaps (checks); SynGAP then fixes missing or split models.
+![LiftoffTools gene order dot plot](../figures/external/liftofftools_fig1_grch38_chm13_gene_order_dotplot.jpg)
 
+*Figure. LiftoffTools dot plot of gene order in GRCh38 versus CHM13 after annotation liftover, coloured by sequence identity. From Shumate and Salzberg, LiftoffTools, F1000Research, Fig. 1, [doi:10.12688/f1000research.124059.2](https://doi.org/10.12688/f1000research.124059.2), CC BY 4.0, unchanged.*
+
+Pure coordinate projection degrades as evolutionary distance grows. Once sequence divergence erodes direct nucleotide alignment, homology-based prediction becomes the better strategy, with GeMoMa and TOGA2 operating as alternative tools suited to more distant references than a coordinate lift. GeMoMa anchors branch S2 and builds new gene models from reference proteins, conserved intron positions, and optional RNA-seq evidence. Benchmark tests on *D. melanogaster* show how strongly reference choice and multi-species reference panels shape gene-level sensitivity and specificity. TOGA2, the faster successor to TOGA (whose method paper remains the 2023 *Science* publication), projects gene annotations through whole-genome alignment chains while jointly inferring orthology across aligned genomes.
+
+![GeMoMa reference species](../figures/external/gemoma2018_fig3_sn_sp_reference_species.jpg)
+
+*Figure. Gene sensitivity and specificity of GeMoMa on D. melanogaster using different or multiple reference species. From Keilwagen et al. 2018, BMC Bioinformatics, Fig. 3, [doi:10.1186/s12859-018-2203-5](https://doi.org/10.1186/s12859-018-2203-5), CC BY 4.0, unchanged.*
+
+Whether produced by coordinate lift or homology-based prediction, first-pass gene sets still carry structural errors, including sequence variants, missing loci, split models, or unintended merges. Checking and polishing follow in sequence. LiftoffTools, GENESPACE, and SynGAP form a complementary cluster for this stage, diagnosing discrepancies first and repairing broken models afterward. LiftoffTools compares mapped annotations between assemblies to detect gene sequence variants, synteny shifts, and copy-number changes, flagging loci that changed during transfer. GENESPACE integrates conserved gene order and orthology across multiple genomes to define expected physical positions, exposing synteny gaps and pinpointing missing or extra genes; across eight grass genomes, this syntenic framing measures the fraction of maize gene models lacking syntenic orthologs in each genome. Once those checks locate problematic loci, SynGAP uses synteny against a related annotated genome to identify and fix missing, split, or merged gene models, carrying out the cross-haplotype LM05 polish step.
+
+![GENESPACE synteny map](../figures/external/genespace2022_fig3_grass_riparian_synteny.jpg)
+
+*Figure. GENESPACE riparian synteny map across eight grass genomes, with the share of maize gene models lacking syntenic orthologs. From Lovell et al. 2022, eLife, Fig. 3, [doi:10.7554/eLife.78526](https://doi.org/10.7554/eLife.78526), CC BY 4.0, unchanged.*
+
+![Lift-over annotation transfer and structural variant validation](../figures/external/GSA_08_S04_liftover_transfer_structural_variant_validation.png)
+
+*Figure: Lift-over annotation transfer and structural variant validation. Syntenic loci transfer cleanly in a 1:1 mapping, tandem duplications require extra-copy detection and ORF verification, and deletions or inversions flag broken ORFs or lost genes for post-transfer review. Schematic drawn for this book.*
+
+The table below gathers all ten tools covered in this chapter, listing their workflow roles (branch S2, branch S11, or alternative), primary use cases, original papers, corresponding laboratories, citation tiers, and published or repository evaluation notes. Use it to compare options directly.
 
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|
@@ -585,37 +521,47 @@ Transfer of a close, curated annotation onto a new assembly (A2b / S11 / S4).
 | [TOGA2](https://github.com/hillerlab/TOGA2) | alternative | TOGA2 is the faster successor to TOGA that integrates annotation projection with orthology inference from whole-genome alignments. The method paper is TOGA (below). | [Science 2023](https://doi.org/10.1126/science.abn3107) | Michael Hiller (Goethe University Frankfurt) +1 | established · 237 | GitHub last push 2026-11 |
 | [LiftoffTools](https://github.com/agshumate/LiftoffTools) | alternative | Compares annotations mapped between assemblies: sequence variants in genes, synteny, copy-number changes. | [F1000Research 2022](https://doi.org/10.12688/f1000research.124059.2) | Alaina Shumate (Johns Hopkins University) | niche · 22 | Paper: “Here we present LiftoffTools, a toolkit to automate the detection and analysis of gene sequence variants, synteny, and gene copy number changes.”; GitHub last push 2023-08 |
 | [GENESPACE](https://github.com/jtlovell/GENESPACE) | alternative | Synteny-constrained orthology across genomes; finds missing/extra genes in syntenic context. | [eLife 2022](https://doi.org/10.7554/eLife.78526) | John T. Lovell (Lawrence Berkeley National Laboratory) | established · 439 | Paper: “Here, we present GENESPACE, which addresses these challenges by integrating conserved gene order and orthology to define the expected physical position of all genes across multiple genomes.”; GitHub last push 2025-01 |
-| [SynGAP](https://github.com/yanyew/SynGAP) | alternative | Uses synteny with a related annotated genome to identify and fix missing, split or merged gene models; serves as the LM05 polish step across haplotypes. | [Genome biology 2024](https://doi.org/10.1186/s13059-024-03359-8) | Chengjie Chen (South China Agricultural University) +1 | newer · 18 | Authors: “SynGAP offers exceptional capabilities in the improvement of gene structure annotation quality and the profiling of integrative gene synteny between species.”; GitHub last push 2025-12 |
+| [SynGAP](https://github.com/yanyew/SynGAP) | alternative | Uses synteny with a related annotated genome to identify and fix missing, split or merged gene models; performs the LM05 polish step across haplotypes. | [Genome biology 2024](https://doi.org/10.1186/s13059-024-03359-8) | Chengjie Chen (South China Agricultural University) +1 | newer · 18 | Authors: “SynGAP offers exceptional capabilities in the improvement of gene structure annotation quality and the profiling of integrative gene synteny between species.”; GitHub last push 2025-12 |
 | [AugustusCGP](https://github.com/Gaius-Augustus/Augustus) | alternative | Comparative mode of AUGUSTUS that predicts genes in several aligned genomes at once; used by CAT. | [Bioinformatics 2016](https://doi.org/10.1093/bioinformatics/btw494) | Stefanie König (Universität Greifswald) +1 | niche · 70 | GitHub last push 2026-11 |
 
 
 # Chapter 9. Combiners and annotation pipelines
 
-*This chapter reproduces [README section 8](../README.md#section-8): the section notes, the full tool table with paper, lab, tier and evaluation, and the benchmark notes. Links point back into the repository.*
+At stage A4 of eukaryotic structural annotation, a workflow typically faces two distinct choices: merge several draft gene sets into one consensus annotation, or adopt a complete pipeline that wraps alignment, prediction, and filtering into a single stack. This chapter corresponds to [README section 8](../README.md#section-8), bringing together its usage guidance, the full reference table of tools with their papers, labs, authority tiers, and evaluations, and the comparative benchmark findings, with relative links pointing back into the repository. The two tool families fill very different roles.
 
-Tools that merge several draft gene sets or wrap a whole annotation stack (A4).
-
-**Needs:** two or more draft gene sets and/or transcript assemblies, plus the evidence used to score them (RNA, proteins, junctions). EVM is for S14 or a true dual-track merge, not every genome. [Data needs by scenario](../README.md#data-needs)
+Running a combiner requires at least two draft gene sets, transcript assemblies, or both, paired with scoring evidence such as RNA alignments, protein alignments, and splice junctions. Exact input requirements for each workflow branch appear in [Data needs by scenario](../README.md#data-needs). At an individual locus, evidence from transcripts, proteins, ab initio predictors, deep-learning models, and lift-over frequently conflicts; one source may add an extra exon or fuse an adjacent gene into the same model. Combiners such as EVidenceModeler (EVM), TSEBRA, and Mikado, together with PASA updates, resolve these discrepancies by retaining the exon-intron structure backed by the strongest consensus of evidence. Even so, EVM is unnecessary for most routine genomes. Reserve it for branch S14 or a genuine dual-track merge.
 
 ![Evidence combination at one locus](../docs/figures/guide/structure_evidence_combination_v2.png)
 
 *Figure. What a combiner does at one locus: transcript, protein, ab initio, deep-learning and lift-over evidence often disagree (an extra exon from one source, a neighbouring gene fused in). EVidenceModeler, TSEBRA, Mikado or a PASA update keep the structure that most evidence supports. Toy locus; schematic drawn for this repository, not redrawn from a published figure.*
 
-**Clusters:**
-- *Combiners (pick by inputs)* (alternatives): TSEBRA, Mikado, EVidenceModeler (EVM). Use TSEBRA for BRAKER outputs, Mikado for multiple transcript sets, and EVM for multiple weighted sources (S14).
-- *End-to-end pipelines* (alternatives): MAKER2, funannotate, EGAPx, GETA, REAT, EASEL, Sylvan, Ensembl automatic annotation pipeline (ensembl-anno), EviAnn. EGAPx is the S8 parallel run; EviAnn provides a fast evidence-only check. The remaining pipelines are alternatives to the BRAKER3 trunk, not add-ons.
+The tools in this chapter divide into two substitutable clusters: input-specific combiners and full end-to-end annotation pipelines. Within the combiner cluster, TSEBRA, Mikado, and EVidenceModeler (EVM) match distinct upstream inputs. Projects merging multiple BRAKER prediction sets turn to TSEBRA, those reconciling several transcript assemblies use Mikado, and workflows requiring weighted integration across diverse evidence tracks rely on EVM (S14). TSEBRA is a transcript selector that filters and merges multiple BRAKER runs using extrinsic evidence. In computational evaluations spanning 11 species genomes, it achieved higher accuracy than running BRAKER1 or BRAKER2 alone and compared favorably with EVidenceModeler (Gabriel et al. 2021, doi:10.1186/s12859-021-04482-0). Its sensitivity and specificity profile on Arabidopsis appears below.
 
 ![TSEBRA Arabidopsis](../docs/figures/catalog/09_tsebra_sn_sp_arabidopsis.jpg)
 
 *TSEBRA sensitivity and specificity on Arabidopsis (Fig. 3). Gabriel et al. 2021, BMC Bioinformatics, Fig. 3, doi:10.1186/s12859-021-04482-0, PMC8620231, CC BY.*
 
+When the primary inputs are multiple transcript assemblies or predictions, Mikado is the targeted combiner. It evaluates candidate structures locus by locus and selects the best transcript model at each site. Combining multiple reconstruction methods into a single coherent transcript annotation improves transcript accuracy over individual RNA-seq assemblies (Venturini et al. 2018, doi:10.1093/gigascience/giy093). The figure below traces Mikado's selection behavior at a single Arabidopsis locus.
+
 ![Mikado Arabidopsis locus](../docs/figures/catalog/10_mikado_arabidopsis_locus.jpg)
 
 *Mikado transcript selection at an Arabidopsis locus (Fig. 1). Venturini et al. 2018, GigaScience, Fig. 1, doi:10.1093/gigascience/giy093, PMC6105091, CC BY.*
 
+For heterogeneous inputs combining gene predictions and sequence alignments, EVidenceModeler (EVM) builds a weighted consensus gene model (Haas et al. 2008, doi:10.1186/gb-2008-9-1-r7). Assigned to branch S14 (A4), EVM combines predictions and alignments using user-defined weights and remains a standard combiner for multi-source reconciliation. An example consensus model constructed by EVM at a rice locus is shown below.
+
 ![EVidenceModeler rice locus](../docs/figures/catalog/13_evm_rice_locus.jpg)
 
 *EVidenceModeler gene-model consensus at a rice locus (Fig. 5). Haas et al. 2008, Genome Biol., Fig. 5, doi:10.1186/gb-2008-9-1-r7, PMC2395244, CC BY.*
+
+The second cluster consists of end-to-end annotation pipelines, including MAKER2, funannotate, EGAPx, GETA, REAT, EASEL, Sylvan, Ensembl automatic annotation pipeline (ensembl-anno), and EviAnn. Clarifying how each fits beside the BRAKER3 trunk prevents redundant runs. Only two pipelines in this group pair directly with the main workflow. EGAPx, the public release of NCBI's Eukaryotic Genome Annotation Pipeline, is the S8 parallel run. EviAnn (Nature Methods 2026, doi:10.1038/s41592-026-03156-0) constructs gene models straight from RNA and protein evidence without ab initio training, giving a fast evidence-only check against BRAKER4. Every other pipeline in the cluster is a standalone alternative to the BRAKER3 trunk, never an add-on step.
+
+![BRAKER3 automated evidence integration pipeline](../figures/external/GSA_09_S06_braker3_evidence_integration_pipeline.png)
+
+*Figure: Automated evidence integration in BRAKER3. A soft-masked genome, RNA-seq alignments, and homologous proteins feed GeneMark-ETP to build high-confidence training genes and predictions, which train AUGUSTUS for hint-guided prediction before TSEBRA ranks and merges both model sets into a final GTF/GFF3 release. Schematic drawn for this book.*
+
+Established published pipelines follow several distinct designs. MAKER2 combines evidence alignments with ab initio predictors and reports AED scores, aiming to produce accurate annotations for novel genomes where training data are limited, of low quality, or non-existent (BMC Bioinformatics 2011, doi:10.1186/1471-2105-12-491). Its plant-tuned variant, MAKER-P, adapts the engine to large plant genomes by adding repeat and ncRNA handling (Plant Physiology 2013, doi:10.1104/pp.113.230144). Built on EVM and PASA, funannotate splits eukaryotic annotation into predict, update, and annotate modules (Zenodo 2018, doi:10.5281/zenodo.1134477), whereas FINDER automates eukaryotic gene annotation directly from RNA-seq data and associated protein sequences (BMC Bioinformatics 2021, doi:10.1186/s12859-021-04120-9). Teams avoiding local software installation can use GenSAS, a web platform that handles repeat masking, gene prediction, and evidence combination online (Methods in Molecular Biology 2019, doi:10.1007/978-1-4939-9173-0_3).
+
+Major annotation centers and open-source groups also maintain pipelines distributed as code repositories without standalone papers. Alongside NCBI's EGAPx, Ensembl publishes its automated codebase as Ensembl automatic annotation pipeline (ensembl-anno). Among community workflows, GETA (Genome-wide Electronic Transcript Annotation) chains transcripts, homology alignments, and AUGUSTUS, while REAT (Robust Eukaryotic Annotation Toolkit) builds on Mikado to unite transcriptome, homology, and prediction tracks. Newer workflow-manager pipelines add machine-learning filters on top of multi-source integration. EASEL runs in Nextflow, combining StringTie2/PsiCLASS transcript assemblies, TransDecoder, and AUGUSTUS trained on transcript and OrthoDB protein hints before applying random-forest filtering informed by RNA-folding and other features. Sylvan runs in Snakemake for plant genomes, bringing together EVM/PASA, GETA, Helixer, Liftoff, and miniprot evidence ahead of semi-supervised random-forest filtering and boundary refinement. The table below summarizes all 15 tools in this chapter, listing each tool's role, scope, primary paper, corresponding lab, maturity tier, and maintenance record.
 
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|
@@ -635,23 +581,56 @@ Tools that merge several draft gene sets or wrap a whole annotation stack (A4).
 | [FINDER](https://github.com/sagnikbanerjee15/Finder) | alternative | Automated eukaryotic gene annotation from RNA-seq data and associated protein sequences. | [BMC Bioinformatics 2021](https://doi.org/10.1186/s12859-021-04120-9) | Carson M. Andorf (Agricultural Research Service) | niche · 47 | Scored below BRAKER3 in the 11-genome BRAKER3 benchmark (doi:10.1101/gr.278090.123).; Authors: “This hinders the creation of an accurate and holistic representation of the transcriptomic landscape across multiple tissue types and experimental conditions.”; GitHub last push 2023-07 |
 | [GenSAS](https://www.gensas.org/) | alternative | Web platform that runs repeat masking, gene prediction and evidence combination without local installs. | [Methods in molecular biology 2019](https://doi.org/10.1007/978-1-4939-9173-0_3) | Jodi L. Humann (Washington State University) | established · 173 | no abstract or repo text available; see paper |
 
-> Benchmark note: The plant benchmark of BRAKER and MAKER workflows found that transcripts from RNA alignments alone are not enough, and that combining evidence-based and ab initio prediction, with short plus long reads, improves annotation (doi:10.1002/aps3.11533).
+Independent benchmarks place clear constraints on pipeline selection. A plant evaluation comparing BRAKER and MAKER workflows showed that transcripts built from RNA alignments alone are insufficient; combining evidence-based and ab initio prediction, paired with both short and long reads, improves annotation quality (doi:10.1002/aps3.11533). Across the 11-genome BRAKER3 benchmark, MAKER2, funannotate, and FINDER all scored below BRAKER3 (doi:10.1101/gr.278090.123). Together, these benchmarks favor running standard projects on a modern trunk such as BRAKER3. Combiners (TSEBRA, Mikado, or EVM in branch S14) and parallel checks (EGAPx in branch S8, or EviAnn) belong in the workflow when multi-source conflicts or independent validation justify the extra run.
 
 
 # Chapter 10. Non-coding RNA and pseudogene loci
 
-*This chapter reproduces [README section 9](../README.md#section-9): the section notes, the full tool table with paper, lab, tier and evaluation, and the benchmark notes. Links point back into the repository.*
+Genomic transcription produces far more than protein-coding messenger RNAs. Beyond the protein-coding draft, structural genome annotation accounts for transfer RNAs (tRNAs), ribosomal RNAs (rRNAs), microRNAs (miRNAs), long non-coding RNAs (lncRNAs), and pseudogenes. This chapter expands on [README section 9](../README.md#section-9), gathering the section notes, benchmark notes, and the full tool table with papers, laboratories, authority tiers, and evaluations; relative links throughout the text and table point back into the repository. Running these annotations requires the genome assembly at minimum, and many ncRNA tools also rely on covariance models or reference RNA sets. Full input lists for different annotation workflows appear under [Data needs by scenario](../README.md#data-needs). Both outputs stay separate by default. Keep the protein-coding draft and ncRNA loci as distinct products unless a documented merge rule specifies how to combine them.
 
-Loci that are not the protein-coding draft: tRNA, rRNA, miRNA, lncRNA and pseudogenes.
+![DNA to protein or ncRNA](../figures/external/SCH_GSA_08_dna_to_protein_or_ncrna.png)
 
-**Needs:** the genome plus, for many ncRNA tools, a covariance-model or reference RNA set; keep protein-coding draft and ncRNA loci as separate products unless a documented merge rule exists. [Data needs by scenario](../README.md#data-needs)
+*Figure. DNA is transcribed to mRNA and translated to protein, or transcribed to a non-coding RNA; both routes give a functional product. Image: “DNA to protein or ncRNA.svg” by Thomas Shafee, CC BY 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:DNA_to_protein_or_ncRNA.svg).*
 
-**Clusters:**
-- *Structured ncRNA* (complementary): Infernal 1.1, tRNAscan-SE 2.0, ARAGORN, barrnap, RNAmmer. Infernal with Rfam covers most families; use tRNAscan-SE for tRNA and barrnap for rRNA.
-- *Small-RNA loci* (alternatives): ShortStack 4, miRDeep-P2. Require small-RNA-seq; evaluate miRNAs against the plant criteria in section 14.
-- *Coding potential (vote)* (complementary): CPC2, CPAT, LncFinder, FEELnc, PlantLncBoost, RNAsamba, PLEKv2. Use two or three and keep agreements; PlantLncBoost is trained on plants.
-- *Pseudogenes* (alternatives): PseudoPipe, P-GRe, Shiu lab PseudogenePipeline. Run after the protein-coding set is frozen.
+Based on molecular class and detection strategy, the tools in this chapter fall into four clusters: structured ncRNA, small-RNA loci, coding-potential voting, and pseudogenes. The structured ncRNA cluster groups Infernal 1.1, tRNAscan-SE 2.0, ARAGORN, barrnap, and RNAmmer as complementary tools that pipelines typically combine across RNA families. Primary sequence similarity alone misses many of these genes. Transfer RNAs, for instance, fold through base pairing into a conserved cloverleaf secondary structure and a compact three-dimensional architecture, so homology searches must score both sequence and structure. Standard pipelines assign tRNA loci with tRNAscan-SE 2.0, which uses an expanded training set to build nearly one hundred specialized isotype- and clade-specific models. Compared with version 1.3, it improves identification and classification of both typical and atypical tRNAs, reports anticodon isotypes, and flags pseudo-tRNAs. When a project also needs tmRNA detection or a second tRNA finder, ARAGORN provides a long-standing alternative.
 
+![tRNA cloverleaf structure](../figures/external/GSA_10_S08_trna_cloverleaf_openstax.png)
+
+*Figure. The cloverleaf secondary structure of a tRNA charged with an amino acid, and its three-dimensional fold. Image: “Scheme of transfer RNA (tRNA) charged with an amino acid.png” by OpenStax, CC BY 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Scheme_of_transfer_RNA_(tRNA)_charged_with_an_amino_acid.png).*
+
+![tRNAscan-SE score distributions](../figures/external/trnascanse2_fig2_score_distributions.jpg)
+
+*Figure. Score distributions of tRNA predictions from tRNAscan-SE 2.0 compared with version 1.3. From Chan et al. 2021, Nucleic Acids Research, Fig. 2, [doi:10.1093/nar/gkab688](https://doi.org/10.1093/nar/gkab688), CC BY 4.0, unchanged.*
+
+Across most non-tRNA structured families, Infernal 1.1 paired with Rfam covers the bulk of the annotation task. Infernal 1.1 is the covariance-model search engine behind Rfam, scoring sequence conservation alongside paired secondary structure. At EMBL-EBI, Alex Bateman leads both Pfam and Rfam, and the Rfamseq 15 sequence collection spans cellular organisms across diverse taxonomic lineages. Ribosomal RNA loci are usually delegated to dedicated predictors. Because barrnap runs quickly and ships with built-in eukaryotic models, pipelines commonly rely on it for rRNA annotation, while HMM-based RNAmmer remains a well-known alternative.
+
+![Rfam taxonomic distribution](../figures/external/rfam15_fig1_taxonomic_distribution.jpg)
+
+*Figure. Taxonomic distribution of cellular organisms in Rfamseq 15. From Ontiveros-Palacios et al. 2025, Nucleic Acids Research, Fig. 1, [doi:10.1093/nar/gkae1023](https://doi.org/10.1093/nar/gkae1023), CC BY 4.0, unchanged.*
+
+![Alex Bateman](../figures/external/P_alexbateman_ismb2013.jpg)
+
+*Figure. Alex Bateman, who leads Pfam and Rfam at EMBL-EBI. Image: “Alex Bateman ISMBECCB 2013.jpg” by ismb, CC BY 2.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Alex_Bateman_ISMBECCB_2013.jpg).*
+
+Small-RNA loci cannot be annotated reliably from genomic DNA alone. Identifying them requires small-RNA-seq (sRNA-seq) data so that expression pileups and precursor processing signatures can define active loci, including microRNAs that regulate target mRNAs. Within this cluster, ShortStack 4 and miRDeep-P2 are interchangeable alternatives, so a workflow picks one based on taxon and preference. ShortStack 4 annotates diverse small-RNA loci and calls MIRNA genes from sRNA-seq, with demonstrated accuracy across four plants (*Arabidopsis*, tomato, rice, and maize) and three animals (*Drosophila*, mice, and humans). For plant transcriptomes specifically, miRDeep-P2 offers fast miRNA locus discovery built around updated plant annotation rules. Regardless of which caller produces the candidates, plant miRNAs must be evaluated against the plant criteria in section 14.
+
+![microRNA biogenesis](../figures/external/SCH_GFA_01_mirna_biogenesis.png)
+
+*Figure. How microRNAs are made and how they act on target mRNAs. Image: “MiRNA.svg” by Kelvinsong, CC BY 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:MiRNA.svg).*
+
+Long non-coding RNAs are classified by genomic position into intergenic, intronic, sense, antisense, and bidirectional transcripts, and annotating them hinges on separating genuine non-coding loci from protein-coding mRNAs. Single classifiers carry training-set bias. The coding-potential cluster therefore pairs seven complementary tools for consensus voting: CPC2, CPAT, LncFinder, FEELnc, PlantLncBoost, RNAsamba, and PLEKv2. Practical pipelines run two or three of these tools and retain transcripts where the predictions agree. Tool choice depends on both input structure and lineage. CPAT scores coding potential without sequence alignment, whereas CPC2 calculates coding potential roughly 1000 times faster than CPC1 with stronger accuracy on long non-coding transcripts. LncFinder provides an R package combining heterologous sequence features with machine learning, while FEELnc processes transcript assemblies through integrated filtering, Random Forest coding-potential scoring, and classification modules. RNAsamba applies a neural network to the full transcript and its open reading frame (ORF), adding an extra vote between lncRNA and mRNA. For plant genomes, PlantLncBoost uses gradient boosting trained on plant data to improve generalization across species. The alignment-free PLEKv2 replaces the 2014 k-mer PLEK (doi:10.1186/1471-2105-15-311) with a coding-net model built separately for animals and plants, which helps when no close protein database exists.
+
+![Types of long non-coding RNA](../figures/external/SCH_GSA_07_lncrna_types.jpg)
+
+*Figure. Types of long non-coding RNA by position: intergenic, intronic, sense, antisense and bidirectional. Image: “Types of long-noncoding.jpg” by Juliane C. R. Fernandes et al., 2019, CC BY 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Types_of_long-noncoding.jpg).*
+
+Pseudogenes descend from functional genes that have lost coding integrity through processed, duplicated, or retrotransposed routes. Timing matters for this step. Because detection pipelines scan intergenic regions for homology against intact parent proteins, pseudogene calling must run only after the protein-coding gene set is frozen; running it earlier risks mislabeling unfinished gene models. Three alternative pipelines cover this task: PseudoPipe, P-GRe, and Shiu lab PseudogenePipeline. PseudoPipe implements a classic homology-based workflow, and Shiu lab PseudogenePipeline offers a long-standing plant pipeline with repeat filtering and GFF output. P-GRe integrates the fast, sensitive aligner miniprot to locate candidate loci from parent proteins, rebuild pseudo-CDS structures, report frameshifts and premature stops, and write GFF output.
+
+![Pseudogene formation](../figures/external/GSA_10_S07_pseudogene_formation_ijms2016_fig1.jpg)
+
+*Figure. How processed, duplicated and retrotransposed pseudogenes arise from a functional gene. From Xiao et al. 2016, International Journal of Molecular Sciences, Fig. 1, [doi:10.3390/ijms17121991](https://doi.org/10.3390/ijms17121991), CC BY 4.0, unchanged.*
+
+The table below compiles all seventeen tools covered in this chapter. Each entry records the tool role, practical use case, primary paper, corresponding laboratory, authority tier with citation count, and evaluation notes drawn from the original abstract or repository.
 
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|
@@ -676,32 +655,41 @@ Loci that are not the protein-coding draft: tRNA, rRNA, miRNA, lncRNA and pseudo
 
 # Chapter 11. Gene-model QC
 
-*This chapter reproduces [README section 10](../README.md#section-10): the section notes, the full tool table with paper, lab, tier and evaluation, and the benchmark notes. Links point back into the repository.*
+Gene-model quality control runs after structural annotation and before downstream functional or comparative analyses, covering stages A3, A5, and last-mile 01–02; this chapter draws on the repository notes, tool catalog, and benchmark evaluations compiled in [README section 10](../README.md#section-10). Both the GFF coordinates and their translated proteins need checking. The core inputs are the translated protein FASTA (`PROTEINS_FA`) and a matching BUSCO lineage dataset, with PSAURON and OMArk reusing that same protein set. An RNA BAM alignment file is optional, though including it makes checking transcriptomic support across predicted loci straightforward; full input specifications across workflows appear in [Data needs by scenario](../README.md#data-needs).
 
-Checks on gene models and the proteins translated from them (A3, A5, last-mile 01–02).
-
-**Needs:** proteins translated from the GFF (`PROTEINS_FA`) and a BUSCO lineage; PSAURON and OMArk use the same proteins. RNA BAM is optional but useful for support checks. [Data needs by scenario](../README.md#data-needs)
+Practical gene-model QC spans three complementary dimensions: format hygiene and version comparison, proteome-wide completeness and consistency, and per-model scoring. Most pipelines start with file cleanup and annotation diffing. AGAT handles GFF/GTF summary statistics, structural fixes, longest-isoform selection, ID management, and format conversion (doi:10.5281/zenodo.3552717), keeping annotation files clean before sequence extraction. Once the coordinates are standardized, gffread extracts CDS or protein sequences from the GFF, while gffcompare evaluates two annotations at the base, exon, and locus levels (Pertea and Pertea 2020, doi:10.12688/f1000research.23297.2). Running gffcompare against a previous release or reference annotation assigns transcript class codes that separate exact intron-chain matches from partial splice-junction overlaps and newly predicted intergenic loci.
 
 ![GffCompare transcript class codes](../docs/figures/guide/published/gffcompare_2020_fig1.jpg)
 
 *Figure. Transcript class codes that GffCompare reports when a predicted or assembled transcript set is compared with a reference annotation (for example `=` complete intron-chain match, `j` at least one junction match, `u` intergenic). Reproduced without changes from Pertea G and Pertea M (2020), GFF Utilities: GffRead and GffCompare, F1000Research 9:304, Fig. 1, doi:10.12688/f1000research.23297.2, PMC7222033, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).*
 
-**Clusters:**
-- *Completeness* (complementary): BUSCO, OMArk. Use BUSCO for the standard score; OMArk adds contamination and fragment checks.
-- *Per-model scores* (complementary): PSAURON, GeneValidator, ABAQS. Rank models by score and check the weakest ones first.
-- *Format and compare* (complementary): gffread / gffcompare, AGAT. Use gffcompare against a previous release, and AGAT for summary statistics and fixes.
+Completeness is usually the first proteome-wide metric examined. BUSCO evaluates a predicted gene set in protein mode against conserved lineage single-copy orthologs and remains the standard benchmark across eukaryotic genomes (Manni et al. 2021, doi:10.1093/molbev/msab199). Its 2021 release introduced major software updates alongside datasets synchronized with OrthoDB v10, while current lineage datasets derive from OrthoDB v12 (2024 update, doi:10.1093/nar/gkae987). When runtime becomes a bottleneck across large genomes or repeated annotation rounds, compleasm (section 1) queries those same lineage sets much faster. On human assemblies, compleasm ran 14 times faster than BUSCO and reported 99.6% versus 95.7% completeness on T2T-CHM13 (doi:10.1093/bioinformatics/btad595).
 
 ![BUSCO v5 eukaryote workflows](../docs/figures/catalog/01_busco_v5_eukaryote_workflows.jpg)
 
 *BUSCO v5 workflows for eukaryotic assessments (Fig. 2). Manni et al. 2021, Mol. Biol. Evol., Fig. 2, doi:10.1093/molbev/msab199, PMC8476166, CC BY.*
 
+High completeness alone does not guarantee a clean annotation. Because BUSCO tests whether conserved single-copy orthologs are present, it misses fragmented genes, merged models, spurious predictions, and cross-species contamination elsewhere in the proteome. OMArk closes that gap through fast, alignment-free sequence comparisons between a query proteome and precomputed OMA gene families across the tree of life (Nevers et al. 2025, online 2024, doi:10.1038/s41587-024-02147-w). Alongside completeness, OMArk quantifies taxonomic consistency and foreign contamination, flagging fragmented and dubious gene models that BUSCO leaves undetected. Benchmarks on UniProt reference proteomes and on simulated proteomes containing missing, erroneous, fragmented, and fused proteins show how OMArk separates these distinct error classes side by side with BUSCO completeness.
+
 ![OMArk UniProt proteomes](../docs/figures/catalog/02_omark_uniprot_proteomes.jpg)
 
 *OMArk consistency on UniProt reference proteomes (Fig. 4). Nevers et al. 2025, Nat. Biotechnol. 43(1):124-133, Fig. 4, doi:10.1038/s41587-024-02147-w (online 2024-02-21), PMC11738984, CC BY.*
 
+![OMArk on simulated proteomes](../figures/external/omark2024_fig3_simulated_proteomes.jpg)
+
+*Figure. OMArk results on proteomes with simulated incompleteness, erroneous sequences, fragmentation and fusions, compared with BUSCO for completeness. From Nevers et al. 2025, Nature Biotechnology, Fig. 3, [doi:10.1038/s41587-024-02147-w](https://doi.org/10.1038/s41587-024-02147-w), CC BY 4.0, unchanged.*
+
+Global metrics cannot pinpoint individual bad models. To prioritize manual review, analysts score every predicted gene and inspect the weakest candidates first. PSAURON, developed in Steven Salzberg's group at Johns Hopkins University, applies a machine-learning classifier to score each predicted protein-coding model on how closely it resembles a genuine coding sequence (Sommer, Zimin and Salzberg 2025, doi:10.1093/nargab/lqae189). Benchmark validation confirmed that PSAURON scores correlate with recognized measures of protein quality, providing a practical gauge of annotation precision that flags likely spurious predictions at the bottom of the distribution. GeneValidator (GV) takes a homology-based route, comparing each translated protein against database homologs to detect length anomalies, poor coverage, duplications, and merged genes in support of manual curation (doi:10.1093/bioinformatics/btw015). ABAQS (Accuracy-Based Annotation Quality Score) complements both tools by combining completeness, gene-model validity, and protein-profile checks.
+
 ![PSAURON TAIR10 CDS](../docs/figures/catalog/11_psauron_tair10_cds.jpg)
 
 *PSAURON scores on TAIR10 CDS (Fig. 5). Sommer, Zimin and Salzberg 2025, NAR Genom. Bioinform., Fig. 5, doi:10.1093/nargab/lqae189, PMC11704789, CC BY.*
+
+![Steven Salzberg](../figures/external/P_salzberg_nhgri.jpg)
+
+*Figure. Steven Salzberg, who worked on gene finders and on tools for annotation QC and liftover. Image: “Steven Salzberg.jpg” by Maggie Bartlett, National Human Genome Research Institute, public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Steven_Salzberg.jpg).*
+
+The table below summarizes the seven QC and annotation-processing entries covered in this chapter. For each entry, it lists workflow role, intended scope, primary publication, corresponding laboratory, citation tier, and evaluation or maintenance notes.
 
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|
@@ -713,21 +701,36 @@ Checks on gene models and the proteins translated from them (A3, A5, last-mile 0
 | [OMArk](https://github.com/DessimozLab/OMArk) | alternative | Assesses a predicted proteome for completeness, lineage consistency and contamination against OMA gene families; flags fragments and spurious genes missed by BUSCO. | [Nature Biotechnology 2024](https://doi.org/10.1038/s41587-024-02147-w) | Yannis Nevers (SIB Swiss Institute of Bioinformatics) | established · 228 | Authors: also checks consistency and contamination, which completeness scores such as BUSCO do not catch (doi:10.1038/s41587-024-02147-w).; Paper: “We introduce OMArk, a software package that relies on fast, alignment-free sequence comparisons between a query proteome and precomputed gene families across the tree of life.”; GitHub last push 2026-10 |
 | [PSAURON](https://github.com/salzberg-lab/PSAURON) | alternative | Scores each predicted protein-coding model using a machine-learning classifier; low scores flag likely spurious genes for checking. | [NAR Genomics and Bioinformatics 2025](https://doi.org/10.1093/nargab/lqae189) | Markus J. Sommer (Johns Hopkins University) | newer · 40 | Authors: “Validation against established benchmarks demonstrates PSAURON's effectiveness and correlation with recognized measures of protein quality, highlighting its potential use as a widely applicable method to evaluate precision in gene annotation.”; GitHub last push 2026-05 |
 
-> Benchmark note: No single QC number is enough: BUSCO/compleasm measure completeness, OMArk adds consistency and contamination (doi:10.1038/s41587-024-02147-w), and PSAURON scores whether each protein looks like a real coding sequence (doi:10.1093/nargab/lqae189).
+No single QC number suffices on its own. BUSCO/compleasm measure conserved gene completeness, OMArk adds proteome-wide consistency and contamination checks (doi:10.1038/s41587-024-02147-w), and PSAURON scores whether each translated protein looks like a real coding sequence (doi:10.1093/nargab/lqae189). Combining these orthogonal checks with upfront GFF cleanup and release-to-release comparison catches missing genes, foreign contamination, and spurious models before an annotation is finalized.
 
 
 # Chapter 12. Curation and browsers
 
-*This chapter reproduces [README section 11](../README.md#section-11): the section notes, the full tool table with paper, lab, tier and evaluation, and the benchmark notes. Links point back into the repository.*
+Automated annotation pipelines rarely resolve every locus cleanly. During last-mile curation (LM03–LM04), annotators rely on evidence packs, genome browsers, and model editors to inspect ambiguous genes visually and correct local structural errors before release. Drawn from [README section 11](../README.md#section-11), this chapter gathers the section notes, benchmark notes, and the full tool table covering original papers, corresponding laboratories, tiers, and source evaluations, with links pointing back into the repository.
 
-Evidence packs, browsers and editors used in last-mile curation (LM03–LM04).
+Manual curation depends on having complete empirical support loaded alongside the draft annotations. Before starting a GSAman or genome browser session, assemble the draft GFF, the reference genome sequence, and an evidence pack containing BAM alignments, protein alignments, and RNA coverage tracks. Overlaying predicted structures directly on empirical alignments lets annotators verify exon boundaries, splice junctions, and split or merged gene calls on a shared coordinate axis. The exact input combinations required across different workflows are listed under [Data needs by scenario](../README.md#data-needs).
 
-**Needs:** the draft GFF, genome, and an evidence pack (BAM, protein alignments, RNA coverage) before GSAman or a browser session. [Data needs by scenario](../README.md#data-needs)
+Across annotation projects, curation tools fall into two practical clusters defined by scale and collaboration model: collaborative web curation and desktop manual curation. The collaborative web cluster pairs Apollo 3 and JBrowse 2 as complementary tools. Apollo 3 runs as a plugin on JBrowse 2, and teams use the two together during shared curation campaigns. Rebuilt from the ground up with modern web technology, JBrowse 2 hosts diverse evidence tracks for visual review and supports synteny and structural variant views. When checking gene models across closely related species or rearranged intervals, whole-genome dot plots and zoomed synteny views show large-scale homologous correspondences directly, helping annotators distinguish genuine genomic rearrangements from prediction artifacts.
 
-**Clusters:**
-- *Collaborative web curation* (complementary): Apollo 3, JBrowse 2. Apollo 3 runs as a plugin on JBrowse 2; use the two together for team curation.
-- *Desktop and manual curators* (alternatives): IGV, Artemis / ACT, GSAman, TBtools-II. Use for local inspection of a few loci; GSAman handles LM04 edits.
+![JBrowse 2 grape versus peach dot plot](../figures/external/jbrowse2_fig3_grape_peach_dotplot.jpg)
 
+*Figure. JBrowse 2 dot plot of a grape versus peach whole-genome alignment, with a zoomed synteny view. From Diesh et al. 2023, Genome Biology, Fig. 3, [doi:10.1186/s13059-023-02914-z](https://doi.org/10.1186/s13059-023-02914-z), CC BY 4.0, unchanged.*
+
+At the scale of an individual locus, alternative splicing often produces multiple overlapping transcripts that a browser must lay out clearly along genomic coordinates. In the Ensembl location view of the human HK1 gene below, stacked transcript tracks separate alternative isoforms and label reference models such as MANE Select, MANE Plus Clinical, and GENCODE Primary. Last-mile curation applies the same visual logic: inspecting draft isoforms side by side against aligned read coverage and protein homology allows annotators to retain or repair well-supported representative models.
+
+![Ensembl location view](../figures/external/ensembl2025_fig2_hk1_location_view.jpg)
+
+*Figure. Ensembl location view of the human HK1 gene showing MANE Select, MANE Plus Clinical and GENCODE Primary transcripts. From Dyer et al. 2025, Nucleic Acids Research, Fig. 2, [doi:10.1093/nar/gkae1071](https://doi.org/10.1093/nar/gkae1071), CC BY 4.0, unchanged.*
+
+Once visual inspection identifies a broken gene model, the workflow moves from read-only browsing to interactive editing. Collaborative editors arrange coordinate navigation, active editing tracks, empirical evidence tracks, and feature information panels in a single workspace, as shown in the Apollo layout below, so annotators can adjust exon structures directly against supporting alignments. Drawing on earlier manual annotation tools such as Apollo, Artemis, and Otter, Apollo 3 brings those editing workflows into a scalable modern architecture on top of JBrowse 2 and supports both local and server deployment. The older server release, Apollo 2 (2019 paper, doi:10.1371/journal.pcbi.1006790), remains relevant only where an existing community portal still runs it. Projects that prefer a wiki-style web platform for community curation of gene models can also use ORCAE.
+
+![Apollo genome editor](../figures/external/GSA_12_S03_apollo_genome_editor_pcbi2019_fig1.jpg)
+
+*Figure. The Apollo genome editor: navigation, editing and evidence areas and the information panels. From Dunn et al. 2019, PLoS Computational Biology, Fig. 1, [doi:10.1371/journal.pcbi.1006790](https://doi.org/10.1371/journal.pcbi.1006790), CC BY 4.0, unchanged.*
+
+Small-scale verification rarely warrants maintaining a web server. For local inspection of a few candidate loci, the desktop and manual curation cluster offers alternative tools including IGV, Artemis / ACT, GSAman, and TBtools-II. IGV is a widely adopted desktop genome viewer for inspecting sequence alignments and gene annotations; when specific loci need to be shared with collaborators, igv.js embeds the viewer in web pages and igv-reports packages target intervals with their evidence tracks into self-contained HTML files. Artemis / ACT combines genome browsing, annotation editing, and sequence comparison, supporting integrated visualization and analysis of high-throughput sequencing datasets against a reference genome and its annotation. In plant genomics workflows, TBtools-II provides a convenient desktop toolkit for viewing GFF files, extracting sequences, and plotting gene structures during rapid checks on a few loci.
+
+For manual gene-structure edits in step LM04, this workflow uses GSAman. Unlike web-based platforms such as Apollo 2 that typically require server deployment and lack full offline capability, GSAman provides a fully local, responsive desktop interface for refining gene models in real time against aligned evidence. The table below compiles every tool covered in this chapter, detailing its role, intended use, original paper, corresponding laboratory, tier, citation count, and source evaluation.
 
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|
@@ -743,21 +746,37 @@ Evidence packs, browsers and editors used in last-mile curation (LM03–LM04).
 
 # Chapter 13. GFF3 cleanup and release
 
-*This chapter reproduces [README section 12](../README.md#section-12): the section notes, the full tool table with paper, lab, tier and evaluation, and the benchmark notes. Links point back into the repository.*
+Raw annotation outputs are seldom ready for release. Even after gene prediction, evidence integration, and manual curation finish, GFF3 files routinely carry duplicate identifiers, broken parent-child hierarchies, out-of-bounds coordinates, or miscalculated reading-frame phases that break genome browsers and trigger automatic rejection at public archives. Drawing on the tool inventory, literature record, and benchmark notes cataloged in [README section 12](../README.md#section-12), this chapter covers the closing stages of GFF3 cleanup, format validation, and repository submission (last-mile 06, A6).
 
-GFF3 cleanup, validation and submission (last-mile 06, A6).
-
-**Needs:** the curated GFF and genome only, plus the METHODS / checklist fields already listed in `docs/PLAYBOOK.md`. [Data needs by scenario](../README.md#data-needs)
+Entering the release workflow requires only the curated GFF file and its matching genome assembly, alongside the METHODS text and checklist fields already defined in `docs/PLAYBOOK.md`; readers preparing project-specific inputs can verify upstream dependencies under [Data needs by scenario](../README.md#data-needs). Every downstream check rests on GFF3 hierarchy rules. Each annotated gene locus branches into one or more mRNA transcripts composed of exon, UTR, and CDS features, where `ID` and `Parent` tags encode containment links across rows and the CDS phase tracks reading-frame continuity across splice junctions, as shown below.
 
 ![Gene model and GFF3 rows](../docs/figures/guide/structure_gene_model_gff3_v2.png)
 
 *Figure. A gene model is a hierarchy: one gene, one or more transcripts (mRNA), and exons made of UTR and CDS parts. The table shows the same model as GFF3 rows linked by `ID` and `Parent`, with the CDS phase. Toy coordinates, not a real locus; schematic drawn for this repository.*
 
-**Clusters:**
-- *Validate* (complementary): GenomeTools (gt gff3validator), GFF3toolkit, gxfkit, noodles. Validate before every release.
-- *Submission converters* (alternatives): table2asn, EMBLmyGFF3, Genome Annotation Generator (GAG). Use table2asn for NCBI and EMBLmyGFF3 for ENA.
-- *Utilities* (complementary): SeqKit 2, GTFtools, CrossMap. Handle sequence extraction, summary statistics and coordinate conversion between assembly versions.
+Before any file leaves the lab, a validation pass checks column syntax, feature nesting, coordinate bounds, and attribute consistency across complementary tools. GenomeTools (gt gff3validator) enforces strict GFF3 specification checks while sorting and tidying annotation graphs, whereas GFF3toolkit from the i5k Workspace@NAL provides Python utilities for quality control, structural repair, and file merging. For large genomes or high-throughput pipelines, gxfkit offers a fast Rust implementation of GFF3 and GTF conversion targeting AGAT-compatible output, while noodles supplies low-level Rust I/O libraries with GFF3 and GTF readers and writers for custom validation workflows. Validate before every release.
 
+![GFF3 pre-release cleanup before and after standardization](../figures/external/GSA_13_S03_gff3_prerelease_cleanup_before_after.png)
+
+*Figure: GFF3 pre-release cleanup before and after standardization. Validation and normalization tools such as AGAT repair broken Parent links and reversed coordinates, collapse identical redundant isoforms, and enforce a strict gene -> mRNA -> UTR/exon/CDS hierarchy with uniform locus identifiers. Schematic drawn for this book.*
+
+Passing local syntax checks does not make a GFF3 file directly acceptable to public sequence archives, because major databases require repository-specific serialization and discrepancy reports. Submission converters act as direct alternatives chosen by target archive. For NCBI submissions, use table2asn, the official NCBI utility that converts GFF3 and FASTA inputs into ASN.1 submission files and generates a validation report; in legacy curation pipelines, Genome Annotation Generator (GAG) can also generate and correct NCBI `.tbl` annotation tables from GFF3. For ENA submissions, use EMBLmyGFF3 to translate GFF3 and FASTA inputs into EMBL flat files matching European Nucleotide Archive rules.
+
+Beyond validation and archive packaging, releasing a genome annotation calls for sequence extraction, summary tables, assembly coordinate lifts, and browser-ready sorting across a complementary set of utilities. SeqKit 2 handles high-speed FASTA and FASTQ processing, including sequence statistics, pattern search, translation, and deduplication, while GTFtools computes gene lengths, independent introns, UTR sets, and isoform statistics from GTF files to populate release summaries. When a reference genome moves to a newer assembly version, CrossMap transfers GFF, BED, VCF, and BAM coordinates through a chain file, for example lifting coordinates from PN40024 v4 to T2T. For genome browser deployment, GFF3sort orders records so parent features precede their children as required for tabix indexing. Teams combine these utilities as release needs dictate.
+
+Every format rule maps back to gene biology. Eukaryotic genes combine promoters, enhancers, 5' and 3' UTRs, exons, and introns, generating distinct protein domain architectures through alternative splicing. Auditing feature boundaries and CDS phases before release keeps the flat-file coordinates aligned with those underlying structural elements, summarized in the diagram below.
+
+![Eukaryotic gene structure](../figures/external/SCH_GSA_01_eukaryotic_gene_structure_annotated.png)
+
+*Figure. Parts of a eukaryotic gene: promoter, enhancers, 5' and 3' UTRs, exons, introns, alternative splicing and the protein domains they encode. Image: “Gene structure eukaryote 2 annotated.svg” by Thomas Shafee, CC BY 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Gene_structure_eukaryote_2_annotated.svg).*
+
+Annotation projects frequently reconcile models from separate pipelines or curation passes before final cleanup, which creates overlapping gene calls that must be resolved cleanly to prevent duplicate IDs or malformed hierarchies. AGAT separates this reconciliation into two distinct modes. Running `agat_sp_complement_annotations.pl` adds models only where the primary annotation lacks a locus, whereas `agat_sp_merge_annotations.pl` merges overlapping gene models into a unified locus structure, producing the contrasting outputs shown below.
+
+![AGAT annotation-merging output](../figures/external/GSA_13_S04_agat_docs_aggregate_two_annotations.png)
+
+*Figure. An AGAT annotation-merging output example: two annotations of the same region (orange and green gene models) and the result of combining them with agat_sp_complement_annotations.pl and with agat_sp_merge_annotations.pl. Image: “aggregate_annotations.png” from the [official AGAT documentation](https://github.com/NBISweden/AGAT/blob/master/docs/howto/how_to_aggregate_annotation.md) (NBISweden/AGAT), GPL-3.0, unchanged.*
+
+The table below compiles all 11 cleanup, validation, conversion, sorting, and utility tools covered in this chapter, recording each tool's role, primary use case, original publication, corresponding laboratory, citation tier, and source notes. Match tools directly to your archive and dataset size.
 
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|
@@ -776,17 +795,29 @@ GFF3 cleanup, validation and submission (last-mile 06, A6).
 
 # Chapter 14. Reference databases
 
-*This chapter reproduces [README section 13](../README.md#section-13): the section notes, the full tool table with paper, lab, tier and evaluation, and the benchmark notes. Links point back into the repository.*
+Structural genome annotation relies on external reference genomes and annotation libraries, which supply homology evidence during gene prediction and close GFF models for comparative checks. This chapter corresponds to [README section 13](../README.md#section-13), gathering its section notes, benchmark notes, and the full tool table with papers, laboratories, authority tiers, and evaluations; all internal links point back into the repository. Using these public resources requires no extra sequencing. Project-specific input requirements are organized under [Data needs by scenario](../README.md#data-needs). Because public databases update frequently, verify before running a pipeline that every downloaded release matches the exact version named in METHODS.
 
-Reference genomes and annotations used as evidence or as a close GFF.
+For protein-coding gene prediction, OrthoDB v12 and UniProt 2025 form a complementary pair of protein evidence sets. OrthoDB v12 is an ortholog catalog whose Viridiplantae protein partition is the standard protein evidence for BRAKER3/BRAKER4, and the same release also refreshes BUSCO lineages. Input requirements differ across pipelines. GALBA/GALBA2 needs one or a few close-species proteomes instead of a broad clade-wide partition. When a workflow calls for a small, clean evidence set, adding curated Swiss-Prot plant proteins from UniProt 2025 provides compact support for protein hints and GeneValidator checks. Ongoing changes to the UniProt 2025 production pipeline also limit the sequences available in UniProtKB to high-quality, non-redundant reference proteomes.
 
-**Needs:** no extra sequencing — these are reference genomes and annotations used as evidence or as a close GFF. Check that the version matches the one named in METHODS. [Data needs by scenario](../README.md#data-needs)
+Non-coding RNA annotation similarly relies on a complementary pair of ncRNA references: Rfam 15 and RNAcentral. The two databases handle consecutive steps in the workflow. Rfam 15 provides RNA family covariance models that pair with Infernal cmscan to scan a genome for rRNA, snoRNA, and riboswitch-like loci. That release expanded Rfamseq by 76% to 26 106 genomes by incorporating the latest UniProt reference proteomes and additional viral genomes, yielding the cellular taxonomic coverage shown below. Once homology searches finish, RNAcentral provides the integrated non-coding RNA sequence database used to assign names to hits.
 
-**Clusters:**
-- *Protein evidence sets* (complementary): OrthoDB v12, UniProt 2025. OrthoDB Viridiplantae is the standard protein set for BRAKER3/BRAKER4; GALBA2 needs one or a few close-species proteomes instead; add Swiss-Prot for a small clean set.
-- *Comparison gene sets* (complementary): Phytozome, Ensembl Plants (Ensembl Genomes 2022), PLAZA 5.0, NCBI RefSeq, Araport11, PN40024 reference annotation (PN_T2T / v5). Compare gene counts and structures against related species and the grape reference.
-- *ncRNA references* (complementary): Rfam 15, RNAcentral. Use Rfam models with Infernal, and RNAcentral to assign names to hits.
+![Rfam taxonomic distribution](../figures/external/rfam15_fig1_taxonomic_distribution.jpg)
 
+*Figure. Taxonomic distribution of cellular organisms in Rfamseq 15. From Ontiveros-Palacios et al. 2025, Nucleic Acids Research, Fig. 1, [doi:10.1093/nar/gkae1023](https://doi.org/10.1093/nar/gkae1023), CC BY 4.0, unchanged.*
+
+Once candidate gene models are built, complementary comparison gene sets allow gene counts and structures to be checked against related species and the grape reference. Cross-species auditing typically begins with broad plant portals. Phytozome is the plant genome and annotation portal maintained by JGI, while Ensembl Plants (Ensembl Genomes 2022) compiles plant genomes, gene models, and comparative data following the project's largest expansion across plant, metazoan, and fungal genomes alongside redundancy reductions in its Bacteria portal. As an alternative, Gramene 2021 integrates with Ensembl Plants to offer a plant comparative genomics and pathway portal. For diagnosing split or merged gene models and checking gene counts across species, PLAZA 5.0 contributes gene families and synteny, paired with workbench BED import and updated interactive visualizations for functional enrichments and genome-wide mapping. Teams running the S8 EGAPx path rely on NCBI RefSeq, which supplies curated and Gnomon-predicted transcripts and proteins across viral, prokaryotic, and eukaryotic branches as the comparison set. Genome portals also display canonical and alternative isoforms together on a shared locus track, as illustrated by the Ensembl location view of the human HK1 gene below.
+
+![Ensembl location view](../figures/external/ensembl2025_fig2_hk1_location_view.jpg)
+
+*Figure. Ensembl location view of the human HK1 gene showing MANE Select, MANE Plus Clinical and GENCODE Primary transcripts. From Dyer et al. 2025, Nucleic Acids Research, Fig. 2, [doi:10.1093/nar/gkae1071](https://doi.org/10.1093/nar/gkae1071), CC BY 4.0, unchanged.*
+
+Alongside multi-species portals, single-species reference annotations provide direct baselines for model plants and target clades. Araport11 provides the re-annotated reference for the Arabidopsis Col-0 genome. For grapevine work, the PN40024 reference annotation (PN_T2T / v5) is the comparison set for any new Vitis annotation, anchoring current gene sets on PN_T2T (v5) alongside earlier v4 (doi:10.1093/g3journal/jkad067) and VCost.v3 on 12X.v2 (doi:10.1016/j.gdata.2017.09.002). Even though PN40024 derives from nine generations of selfing, its genome retains nine hotspots of heterozygous sites linked to biological processes including oxidation-reduction and protein phosphorylation. From protein and RNA family catalogs to curated genome portals, maintaining these public benchmarks depends on sustained institutional curation, such as the Pfam and Rfam teams led by Alex Bateman at EMBL-EBI.
+
+![Alex Bateman](../figures/external/P_alexbateman_ismb2013.jpg)
+
+*Figure. Alex Bateman, who leads Pfam and Rfam at EMBL-EBI. Image: “Alex Bateman ISMBECCB 2013.jpg” by ismb, CC BY 2.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Alex_Bateman_ISMBECCB_2013.jpg).*
+
+The table below summarizes all eleven reference databases covered in this chapter, listing each resource's role, typical use case, primary publication, corresponding laboratory, authority tier and citation count, and source evaluation notes.
 
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|
@@ -798,23 +829,44 @@ Reference genomes and annotations used as evidence or as a close GFF.
 | [OrthoDB v12](https://www.orthodb.org/) | resource | Ortholog catalog whose Viridiplantae protein partition is the standard protein evidence for BRAKER3/BRAKER4 (GALBA/GALBA2 should use one or a few close-species proteomes instead); the same update also refreshes BUSCO lineages. | [Nucleic Acids Research 2024](https://doi.org/10.1093/nar/gkae987) | Evgeny M. Zdobnov (University of Geneva) +1 | standard · 592 | no abstract or repo text available; see paper |
 | [UniProt 2025](https://www.uniprot.org/) | resource | Curated Swiss-Prot plant proteins provide a compact, clean evidence set for protein hints and GeneValidator checks. | [Nucleic Acids Research 2024](https://doi.org/10.1093/nar/gkae1010) | Jian Zhang | standard · 3617 | Paper: “In this publication, we describe ongoing changes to our production pipeline to limit the sequences available in UniProtKB to high-quality, non-redundant reference proteomes.” |
 | [PLAZA 5.0](https://bioinformatics.psb.ugent.be/plaza/) | resource | Plant comparative genomics platform with gene families and synteny; useful for checking gene counts and split or merged models across species. | [Nucleic Acids Research 2021](https://doi.org/10.1093/nar/gkab1024) | Klaas Vandepoele (Ghent University) | established · 281 | Authors: “This latest release also comes with a set of new and updated features: a new BED import functionality for the workbench, improved interactive visualizations for functional enrichments and genome-wide mapping of gene sets, and a fully redesigned and extended …” |
-| [NCBI RefSeq](https://www.ncbi.nlm.nih.gov/refseq/) | resource | Curated and Gnomon-predicted transcripts and proteins; serves as the comparison set when running the S8 EGAPx path. | [Nucleic Acids Research 2015](https://doi.org/10.1093/nar/gkv1189) | Kim D. Pruitt (National Institutes of Health) | standard · 7254 | Authors: “This paper summarizes the current status of the viral, prokaryotic, and eukaryotic branches of the RefSeq project, reports on improvements to data access and details efforts to further expand the taxonomic representation of the collection.” |
+| [NCBI RefSeq](https://www.ncbi.nlm.nih.gov/refseq/) | resource | Curated and Gnomon-predicted transcripts and proteins; used as the comparison set when running the S8 EGAPx path. | [Nucleic Acids Research 2015](https://doi.org/10.1093/nar/gkv1189) | Kim D. Pruitt (National Institutes of Health) | standard · 7254 | Authors: “This paper summarizes the current status of the viral, prokaryotic, and eukaryotic branches of the RefSeq project, reports on improvements to data access and details efforts to further expand the taxonomic representation of the collection.” |
 | [PN40024 reference annotation (PN_T2T / v5)](https://grapedia.org/) | resource | Current grape reference gene sets on PN_T2T (v5), alongside earlier v4 (doi:10.1093/g3journal/jkad067) and VCost.v3 on 12X.v2 (doi:10.1016/j.gdata.2017.09.002); the comparison set for any new Vitis annotation. | [Horticulture Research 2023](https://doi.org/10.1093/hr/uhad061) | Camille Rustenholz (Institut National de Recherche pour l'Agriculture, l'Alimentation et l'Environnement) +3 | established · 294 | Authors: “Even though PN40024 derives from nine generations of selfing, we still found nine genomic hotspots of heterozygous sites associated with biological processes, such as the oxidation-reduction process and protein phosphorylation.” |
 | [Gramene 2021](https://www.gramene.org/) | alternative | Plant comparative genomics and pathway portal integrated with Ensembl Plants. | [Nucleic Acids Research 2020](https://doi.org/10.1093/nar/gkaa979) | Doreen Ware (Agricultural Research Service) | established · 136 | no abstract or repo text available; see paper |
 
 
 # Chapter 15. Standards and overview papers
 
-*This chapter reproduces [README section 14](../README.md#section-14): the section notes, the full tool table with paper, lab, tier and evaluation, and the benchmark notes. Links point back into the repository.*
+Structural genome annotation combines multiple evidence streams across multi-step pipelines, and running software to completion alone does not guarantee that a release can be shared or reused across labs. This chapter is not a data recipe. Corresponding to [README section 14](../README.md#section-14), it brings together the section notes, the full reference table listing original papers, corresponding-author laboratories, authority tiers, citation counts, and source evaluations, along with the main benchmark takeaways, while keeping all links pointed back into the repository. Every entry collected here covers standards, file formats, practical guides, or benchmark overviews that inform workflow design before execution and support compliance checks prior to publication. Readers looking for input data combinations tailored to a specific species or sequencing setup should consult [Data needs by scenario](../README.md#data-needs).
 
-Standards, formats and overview papers. Not a data recipe.
+![Genome annotation workflow](../figures/external/GSA_15_S05_genome_annotation_workflow_biology2020_fig1.jpg)
 
-**Needs:** not a data recipe. These are standards, formats and overview papers. [Data needs by scenario](../README.md#data-needs)
+*Figure. Overview of a computational genome annotation workflow, from genome sequence through prediction, visualization, functional annotation and quality control. From Ejigu and Jung 2020, Biology, Fig. 1, [doi:10.3390/biology9090295](https://doi.org/10.3390/biology9090295), CC BY 4.0, unchanged.*
 
-**Clusters:**
-- *Formats and naming* (complementary): Sequence Ontology, GFF3 specification, The grapevine gene nomenclature system. Rules that every release must follow.
-- *Guides and benchmarks* (complementary): A beginner's guide to eukaryotic genome annotation, Ten steps to get started in genome assembly and annotation, Twelve quick steps for genome assembly and annotation, Tips for improving genome annotation quality, Welcome to the big leaves (plant annotation best practice), Ab initio gene predictor benchmark, LRGASP benchmark, EBP annotation standards report, Plant microRNA annotation criteria. Read the plant best-practice paper first; the benchmarks show where each tool fails.
+Organized around reproducible release practices in computational annotation workflows, the resources in this chapter fall into two complementary clusters, beginning with formats and naming rules. Eukaryotic genes consist of promoters, enhancers, 5' and 3' UTRs, exons, introns, and alternative splice products, so downstream parsers require shared vocabularies and strict file syntax to represent these biological features consistently. Sequence Ontology defines the controlled vocabulary of feature types used in column 3 of GFF3 files, keeping gene, transcript, and coding-region labels semantically uniform across programs. GFF3 specification provides the formal format specification governing coordinates, parent-child hierarchies, and attribute encoding. At the species level, The grapevine gene nomenclature system proposes coordinated naming rules for grapevine genes and genomic loci, offering a concrete model for avoiding identifier collisions across sequenced genomes. These three standards complement one another. Every genome annotation release must follow them.
 
+![Eukaryotic gene structure](../figures/external/SCH_GSA_01_eukaryotic_gene_structure_annotated.png)
+
+*Figure. Parts of a eukaryotic gene: promoter, enhancers, 5' and 3' UTRs, exons, introns, alternative splicing and the protein domains they encode. Image: “Gene structure eukaryote 2 annotated.svg” by Thomas Shafee, CC BY 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Gene_structure_eukaryote_2_annotated.svg).*
+
+![Michael Ashburner](../figures/external/P_ashburner_plos.jpg)
+
+*Figure. Michael Ashburner, a founder of the Gene Ontology and an author of the Sequence Ontology. Image: “Plos ashburner.jpg” by PLoS, CC BY 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Plos_ashburner.jpg).*
+
+The second complementary cluster pairs operational guides with empirical community benchmarks. For plant projects, read the plant best-practice paper first: Welcome to the big leaves (plant annotation best practice) evaluates major plant annotation pipelines and provides practical advice on evidence preparation, repeat masking, and BUSCO assessment for non-model plants. Readers building a foundational understanding of eukaryotic annotation can turn to A beginner's guide to eukaryotic genome annotation, a standard introductory review covering evidence types, common pipelines, and quality metrics such as AED. When moving into pipeline setup, Ten steps to get started in genome assembly and annotation lays out a practical ten-step path from assembly through annotation, while Twelve quick steps for genome assembly and annotation offers a concise walkthrough of assembly, masking, annotation, and QC as a short companion to the beginner guides. Once an initial gene set is generated, Tips for improving genome annotation quality provides a hands-on checklist covering evidence selection, masking level, manual checking, evaluation metrics, and error-prone details inside widely used tools such as MAKER and EvidenceModeler.
+
+Alongside operational guides, international consortia and specialized subfields define explicit acceptance standards. EBP annotation standards report sets out the Earth BioGenome Project recommendations for minimum annotation standards and metadata, while Plant microRNA annotation criteria establishes the community rules for validating plant miRNA loci from small-RNA data and sets the entry bar for any miRNA calls included in a release. Complementary benchmark studies show where individual tools fail in practice. Ab initio gene predictor benchmark tests ab initio gene finders across diverse eukaryotes and explains why exon-level accuracy drops on long, intron-rich genes. For transcript reconstruction, RGASP transcript reconstruction assessment evaluates RNA-seq transcript assemblers, showing how the complexity of higher eukaryotic genomes limits transcript recall and splice product discrimination when selecting assembly software. Extending that evaluation to long reads, LRGASP benchmark assesses long-read RNA-seq methods for transcript identification and quantification and maps out the trade-offs among read depth, read length, and accuracy.
+
+Modern annotation standards rest on decades of experimental groundwork. The development of protein and DNA sequencing made large-scale sequence acquisition possible, and systematic genetic screens in model organisms shaped how researchers define and study genes. The two pioneers shown below represent those twin experimental foundations.
+
+![Frederick Sanger](../figures/external/P_sanger_nlm.jpg)
+
+*Figure. Frederick Sanger, who developed protein and DNA sequencing. Image: “Frederick Sanger2.jpg” by Unknown author, U.S. National Library of Medicine, public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Frederick_Sanger2.jpg).*
+
+![Christiane Nüsslein-Volhard](../figures/external/P_nussleinvolhard_2018.jpg)
+
+*Figure. Christiane Nüsslein-Volhard, whose genetic screens in a model organism shaped how genes are studied. Image: “Presidential Lecture Series2- Dr. Christiane Nüsslein-Volhard (44327292594).jpg” by OIST, CC BY 2.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Presidential_Lecture_Series2-_Dr._Christiane_Nüsslein-Volhard_(44327292594).jpg).*
+
+The table below summarizes all thirteen standards, format specifications, guides, and benchmark papers covered in this chapter, listing each entry's role, primary use case, original publication, corresponding-author laboratory, authority tier with citation count, and repository activity or source excerpt. Use it to locate the relevant reference directly during workflow design or release review.
 
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|
@@ -835,17 +887,17 @@ Standards, formats and overview papers. Not a data recipe.
 
 # Chapter 16. Ideas not yet tied to one tool
 
-*This chapter reproduces [README section 15](../README.md#section-15): the section notes, the full tool table with paper, lab, tier and evaluation, and the benchmark notes. Links point back into the repository.*
+Several annotation improvements recorded during the 2026-11 survey do not yet belong to a single standalone tool. This chapter brings together the material from [README section 15](../README.md#section-15), covering its section notes, benchmark notes, and the full tool table (paper, lab, tier, and evaluation), with all links pointing back into the repository. None of these proposals alters the default annotation path until empirical testing confirms their value. Input requirements depend on the specific idea under evaluation; readers can consult [Data needs by scenario](../README.md#data-needs) for exact prerequisites. Across the annotation pipeline, the eight entries fall into three functional clusters: workflow rules, known error modes, and AI-assisted curation.
 
-Ideas recorded in the 2026-11 survey. Nothing here changes the default path until it is tested.
+The first cluster groups four complementary workflow rules slated for adoption in this repository once benchmarked. At the repeat-masking boundary, Soft-mask hand-off rule (idea) specifies that structural annotation should consume a curated TE library generated upstream, log the library name, version, and sha256 checksum in METHODS, and verify that NLR and other gene-family sequences have been excluded in line with the existing ProtExcluder note. Downstream of initial prediction, Family-window check using function results (idea) lets Scenario S7 ingest an NLR/TF window list produced in gene-function-annotation and re-inspect gene models within those windows while keeping the family classifiers in the function catalog. To prioritize manual review, Track annotation edit distance (AED) per model carries forward the AED metric defined by Eilbeck et al. (2009) and reported by MAKER2, storing each model's agreement with supporting evidence as a dedicated release column so curators can inspect weak models first. For comparative pangenome work, Harmonise models across haplotypes before pangenome PAV calls for reciprocal synteny-based polishing between haplotypes in the style of SynGAP prior to passing proteins to vitis-pangenome, so that gene PAV calls reflect biological variation with minimal annotation noise.
 
-**Needs:** depends on the idea; nothing here changes the default path until it is tested. [Data needs by scenario](../README.md#data-needs)
+A second complementary cluster examines known error modes, tracing how structural annotation defects propagate into orthology inference and functional analysis. In Chimeric mis-annotation survey, Bachler et al. (2025) document that fused, or chimeric, gene models remain widespread across non-model eukaryote annotations and propose heuristics to flag them. The example below illustrates this failure mode alongside RNA-seq coverage: RefSeq merges two adjacent genes into a single model, whereas Helixer predicts them as two separate genes. Extending the consequences downstream, Annotation affects orthology (idea) draws on Prieto-Baños et al. (2025), who report substantial discrepancies across annotation sources in the proportion of orthologous genes per genome, the completeness of Hierarchical Orthologous Groups, and both accuracy and recall on a standard orthology benchmark. Comparing structural annotation pipelines is therefore necessary before making cross-species claims.
 
-**Clusters:**
-- *Workflow rules* (complementary): Soft-mask hand-off rule (idea), Family-window check using function results (idea), Track annotation edit distance (AED) per model, Harmonise models across haplotypes before pangenome PAV. Rules to adopt in this repo's workflow once tested.
-- *Known error modes* (complementary): Chimeric mis-annotation survey, Annotation affects orthology (idea). Explain how gene-model errors propagate into orthology and functional analysis.
-- *AI-assisted curation* (alternatives): GeneWhisperer, Human-AI collaborative annotation framework. Proposals only; always require human sign-off.
+![Chimeric mis-annotation example](../figures/external/GSA_16_S01_chimeric_misannotation_example_bmcgenomics2025_fig4.jpg)
 
+*Figure. A chimeric mis-annotation: RefSeq merges two genes into one model, while Helixer predicts them as two genes; RNA-seq coverage and predicted structures are shown. From Bachler et al. 2025, BMC Genomics, Fig. 4, [doi:10.1186/s12864-025-11765-w](https://doi.org/10.1186/s12864-025-11765-w), CC BY 4.0, unchanged.*
+
+The third cluster covers alternative approaches to AI-assisted curation. Both entries remain proposals only and require human sign-off whenever adopted. GeneWhisperer, introduced in a 2025 bioRxiv preprint by Xiaomei Li and colleagues, pairs an LLM assistant with dedicated task tools to support manual gene functional annotation. Taking a broader workflow view, Human-AI collaborative annotation framework (Xiaomei Li et al., 2025) outlines how genome-annotation work can be divided between AI tools and curators, combining human expertise with AI capabilities to improve both accuracy and efficiency. Neither approach enters the default pipeline without validation. The table below summarizes all eight ideas alongside their roles, scope, primary papers, corresponding-author laboratories, tiers, citation counts, and source evaluations for reference during benchmarking.
 
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|
@@ -861,12 +913,16 @@ Ideas recorded in the 2026-11 survey. Nothing here changes the default path unti
 
 # Chapter 17. Visualization tools
 
-*This chapter reproduces [README section Visualization tools](../README.md#visualization): the section notes, the full tool table with paper, lab, tier and evaluation, and the benchmark notes. Links point back into the repository.*
+Structural annotation pipelines output GFF3 coordinate tables alongside summary statistics such as BUSCO completeness, exon length distributions, and Annotation Edit Distance (AED). Global numbers often hide local defects. Fused neighboring loci, single genes split into fragments, shifted untranslated-region (UTR) boundaries, and unannotated splice isoforms become obvious only when predicted gene models sit directly against RNA-seq alignments, homologous protein hits, and repeat annotations on a shared coordinate axis. Once quality checks finish, visualization software also supports publication figures and comparative analyses, turning dense coordinate records into readable exon-intron schematics, multi-track profiles, chromosome-wide plots, and synteny diagrams.
 
-Tools for looking at gene models and for figures. Rows marked general-purpose are not specific to annotation. Rows that already appear in a type section are listed again here with a pointer and are not counted twice.
+This chapter corresponds to [README section Visualization tools](../README.md#visualization) in the repository and organizes tools for inspecting gene models and preparing figures into four groups by analytical scale: genome browsers and editors, gene-structure and isoform diagrams, track and chromosome plots, and synteny and dot plots. Each section provides the complete tool catalog (listing original paper, corresponding laboratory, tier and citation count, and evaluation notes) together with practical selection guidance and benchmark notes. Two cataloging conventions apply throughout the tables. Entries labeled general-purpose are not specific to structural annotation and apply equally to transcriptomic, epigenomic, or comparative workflows; tools that already appear in an earlier functional section (such as sections 7 and 11) are listed again here with a section pointer for unified reference and are not counted twice in the repository total.
 
 <a id="viz-1"></a>
 ## Genome browsers and editors
+
+An interactive genome browser is the primary workspace for auditing automated annotations by hand. Unlike static plotting scripts that require fixed coordinates in advance, a browser lets curators zoom smoothly from whole chromosomes down to individual nucleotides and six-frame translations. Stacking GFF3 predictions with RNA-seq read alignments, splice-junction arcs, full-length cDNA transcripts, protein alignments, and transposable element tracks along one coordinate axis exposes frameshifts, non-canonical splice sites, missing terminal exons, and intronic repeat insertions immediately. Scripts rarely catch all of these fine-scale defects on their own.
+
+All five tools in this section also appear in section 11, yet they divide cleanly by deployment model and editing capability. For fast local inspection of BAM alignments and GFF3 tracks on a workstation, IGV remains the default desktop viewer, loading indexed files with minimal setup. When a few candidate loci and their supporting tracks need to be shared with collaborators or reviewers who cannot download gigabytes of raw alignment files, igv.js embeds interactive views directly into web pages, while igv-reports packages target regions and their evidence tracks into self-contained HTML documents. JBrowse 2 rebuilt web-based browsing on modern browser technology, adding native structural-variant and cross-genome synteny views alongside standard linear evidence tracks for curation. When inspection shifts to collaborative gene-model editing, Apollo 3 runs on top of JBrowse 2 for either local or server deployment; the older server release Apollo 2 (2019 paper, doi:10.1371/journal.pcbi.1006790) remains relevant only where legacy community portals still host it. Artemis paired with the Artemis Comparison Tool (ACT) combines browsing, manual editing, and pairwise sequence comparison inside a single desktop client, remaining common in microbial, organellar, and compact eukaryotic genome projects.
 
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|
@@ -876,8 +932,18 @@ Tools for looking at gene models and for figures. Rows marked general-purpose ar
 | [Apollo 3](https://github.com/GMOD/Apollo3) | alternative | Collaborative gene-model editor built on JBrowse 2 for local or server deployment. Apollo 2 (2019 paper, doi:10.1371/journal.pcbi.1006790) is the older server release; use it only when a community portal still runs it. (see section 11) | [bioRxiv (Cold Spring Harbor Laboratory) 2026](https://doi.org/10.64898/2026.06.08.730970) | Ian H Holmes (University of California, Berkeley) | newer · 1 | Authors: “Its functionality is inspired by existing manual genome annotation tools such as Apollo, Artemis, and Otter, combining features from those tools with an updated and more scalable architecture and technology stack.”; GitHub last push 2026-11 |
 | [Artemis / ACT](https://github.com/sanger-pathogens/Artemis) | alternative, general-purpose | Genome browser/annotation editor and comparison tool. (see section 11) | [Bioinformatics 2011](https://doi.org/10.1093/bioinformatics/btr703) | Tim J. Carver (Wellcome Sanger Institute) | standard · 1410 | Paper: “We present Artemis as a tool for integrated visualization and computational analysis of different types of HTS datasets in the context of a reference genome and its corresponding annotation.”; GitHub last push 2025-12 |
 
+Manual curation interfaces keep read-only evidence separate from editable working models. In the Apollo genome editor layout shown below, the workspace divides into navigation, editing, and evidence areas alongside dedicated information panels. The navigation area handles chromosome selection and coordinate zooming, while the evidence area stacks RNA-seq alignments, ab initio predictions, and homology tracks on a shared reference scale. Curators promote candidate models into the editing area to refine exon boundaries, splice junctions, and reading frames, and the information panels record locus attributes and annotation details. Separating immutable evidence tracks from the editing canvas keeps manual revisions traceable and prevents accidental changes to source files.
+
+![Apollo genome editor](../figures/external/GSA_12_S03_apollo_genome_editor_pcbi2019_fig1.jpg)
+
+*Figure. The Apollo genome editor: navigation, editing and evidence areas and the information panels. From Dunn et al. 2019, PLoS Computational Biology, Fig. 1, [doi:10.1371/journal.pcbi.1006790](https://doi.org/10.1371/journal.pcbi.1006790), CC BY 4.0, unchanged.*
+
 <a id="viz-2"></a>
 ## Gene-structure and isoform diagrams
+
+Interactive browser views work well during exploration, yet raw screenshots rarely translate cleanly into publication figures. Browser chrome wastes space, labels shrink when reduced to journal column widths, and aligning multiple genes side by side becomes tedious. Dedicated diagram tools bypass browser interfaces and read coordinates or read-depth values directly from GFF, BED, or BAM files, producing clean vector schematics of exon-intron layouts, protein domains, and alternative splice isoforms.
+
+The six entries in the table span web interfaces, desktop toolkits, and programmatic packages. For gene-family papers that require quick exon-intron schematics or combined nucleotide and protein domain diagrams, the web servers GSDS 2.0 and IBS 2.0 accept standard annotation tables and include built-in visual editors that remove the need for custom plotting code. In plant genomics projects, the desktop toolkit TBtools-II (also listed in section 11) groups GFF viewing, sequence extraction, and gene-structure plotting into one application suited for rapid spot-checks on a small set of loci. Batch generation and reproducible manuscript pipelines favor code-driven packages in the R ggplot2 ecosystem. Within that ecosystem, gggenes renders directional gene arrow maps for compact loci or clusters, whereas ggtranscript plots transcript isoform structures cleanly and simplifies visual comparisons against a reference annotation. When raw RNA-seq splicing evidence across experimental groups must be plotted directly from alignments, the command-line tool ggsashimi generates multi-sample sashimi plots from BAM files.
 
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|
@@ -888,8 +954,28 @@ Tools for looking at gene models and for figures. Rows marked general-purpose ar
 | [ggsashimi](https://github.com/guigolab/ggsashimi) | alternative, general-purpose | Command-line sashimi plots of splice junction coverage from BAM files. | [PLoS Computational Biology 2018](https://doi.org/10.1371/journal.pcbi.1006360) | Alessandra Breschi (Universitat Pompeu Fabra) | established · 314 | Paper: “We present ggsashimi, a command-line tool for the visualization of splicing events across multiple samples.”; GitHub last push 2024-06 |
 | [TBtools-II](https://github.com/CJ-Chen/TBtools-II) | alternative, general-purpose | Plant-focused desktop toolkit for GFF viewing, sequence extraction and gene-structure plotting; convenient for quick checks on a few loci. (see section 11) | [Molecular Plant 2023](https://doi.org/10.1016/j.molp.2023.09.010) | Chengjie Chen (South China Agricultural University) +1 | standard · 4462 | GitHub last push 2026-10 |
 
+Validating alternative splicing across biological replicates or tissues quickly overwhelms linear browser stacks. Grouping samples by condition keeps quantitative junction comparisons legible. In the comparison below across 12 ENCODE samples divided into three cell-type groups, IGV renders each sample as a separate track of coverage and junction arcs, whereas ggsashimi aggregates depth profiles and splice-junction counts per group from the command line, condensing figure height while keeping numerical junction support explicit.
+
+![ggsashimi versus IGV](../figures/external/ggsashimi2018_fig1_vs_igv.jpg)
+
+*Figure. Sashimi plots from ggsashimi and IGV for 12 ENCODE samples in three cell-type groups. From Garrido-Martín et al. 2018, PLoS Computational Biology, Fig. 1, [doi:10.1371/journal.pcbi.1006360](https://doi.org/10.1371/journal.pcbi.1006360), CC BY 4.0, unchanged.*
+
+In eukaryotes, alternative splicing joins different combinations of exons from a single locus to produce distinct transcript isoforms and protein products. Judging whether a newly assembled transcript differs meaningfully from a reference model requires aligned exon coordinates. Below, the ggtranscript example displays multi-isoform exon and intron layouts at one gene locus, followed by a schematic of how alternative splicing generates multiple isoforms and proteins. Stacking transcripts along aligned exon, coding-sequence, and intron coordinates makes skipped exons, shifted donor or acceptor sites, and retained introns immediately visible.
+
+![ggtranscript isoform plot](../figures/external/GSA_17_S04_ggtranscript_isoform_visualization_bioinf2022_fig1.jpg)
+
+*Figure. Transcript isoform structures drawn with ggtranscript. From Gustavsson et al. 2022, Bioinformatics, Fig. 1, [doi:10.1093/bioinformatics/btac409](https://doi.org/10.1093/bioinformatics/btac409), CC BY 4.0, unchanged.*
+
+![Alternative splicing isoforms](../figures/external/SCH_GSA_04_alternative_splicing_isoforms.png)
+
+*Figure. Alternative splicing joins exons in different ways and so produces different isoforms and proteins from one gene. Image: “Alternative splicing.png” by Conidiobolus, CC0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Alternative_splicing.png).*
+
 <a id="viz-3"></a>
 ## Track and chromosome plots
+
+Once a figure covers hundreds of kilobases or an entire karyotype, manual screenshots struggle to keep coordinate scales, color ramps, and typography consistent across panels. Reproducible figures at these scales depend on scripted plotting. Programmatic track and chromosome packages ingest standard formats such as GFF3, BED, bigWig, and Hi-C contact matrices through configuration files or scripts, so after a genome assembly or annotation release changes, re-running the same code refreshes every panel consistently.
+
+The five general-purpose packages in this section cover both regional multi-track views and chromosome-wide summaries. For regional browser-style figures driven by plain-text configuration files, pyGenomeTracks stacks gene models, read coverage, and Hi-C interaction triangles from the command line, fitting naturally into automated workflows. Inside R, Gviz builds regional genomic tracks from Bioconductor data structures, while plotgardener uses explicit physical page coordinates to place multiple genomic panels and auxiliary plots on one canvas, cutting down post-processing in vector editors. Whole-chromosome overviews split between linear and circular layouts. karyoploteR plots continuous variables such as gene density along linear chromosome ideograms, whereas Circos arranges concentric density tracks, cross-chromosome links, and synteny ribbons inside a circular frame.
 
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|
@@ -899,8 +985,14 @@ Tools for looking at gene models and for figures. Rows marked general-purpose ar
 | [plotgardener](https://github.com/PhanstielLab/plotgardener) | alternative, general-purpose | R package for precise multi-panel genomic figures. | [Bioinformatics 2022](https://doi.org/10.1093/bioinformatics/btac057) | Douglas H. Phanstiel (University of North Carolina at Chapel Hill) | established · 170 | Paper: “We present plotgardener, a coordinate-based genomic data visualization package that offers a new paradigm for multi-plot figure generation in R.”; GitHub last push 2026-07 |
 | Circos | alternative, general-purpose | Circular genome plots for densities, links and synteny. | [Genome Research 2009](https://doi.org/10.1101/gr.092759.109) | Martin I. Krzywinski (Canada's Michael Smith Genome Sciences Centre) | standard · 12544 | no abstract or repo text available; see paper |
 
+Layout geometry shapes how accurately readers interpret chromosome-scale signals. Linear ideograms preserve uniform coordinate scales across chromosomes, making spatial gradients such as the inverse distribution of gene density and transposable element density straightforward to compare by eye. Circular layouts compress inner rings as radii shrink, and dense inter-chromosomal ribbons can quickly obscure fine quantitative patterns when a genome has many chromosomes. In routine annotation quality-control reports, linear chromosome plots or scripted regional track stacks communicate quantitative distributions more reliably, leaving circular Circos plots for overview figures that emphasize inter-chromosomal links or whole-genome duplication blocks.
+
 <a id="viz-4"></a>
 ## Synteny and dot plots
+
+Internal metrics from a single genome rarely separate genuine lineage-specific genes from annotation dropouts. Cross-species synteny supplies an evolutionary baseline. Before gene prediction even starts, whole-genome alignment dot plots expose inversions, translocations, assembly misjoins, and whole-genome duplication ratios against a related reference. Once gene models are available, macro-synteny and micro-synteny plots built from orthologous gene order verify whether local syntenic blocks stay intact, helping curators distinguish true gene gains and losses from split calls, merged loci, or lift-over failures.
+
+The three tools in the table operate at progressively finer analytical granularity. D-GENIES works directly on whole-genome nucleotide alignments to render interactive dot plots, allowing rapid inspection of chromosome correspondences and large rearrangements during assembly and annotation handoff. JCVI (MCscan) operates in Python on annotated gene coordinates and coding or protein sequences, producing whole-genome dot plots, multi-species macro-synteny karyotype ribbons, and gene-level micro-synteny panels within conserved blocks. GENESPACE (introduced in section 7) combines conserved gene order with orthology inference across multiple genomes, predicting the expected physical position of every gene so missing or extra loci stand out directly in their syntenic context. Many comparative annotation projects run these three tools in sequence from coarse alignment checks down to locus-level audits.
 
 | Tool | Role | What it does / when to use | Paper | Lab (corresponding author, institution) | Tier · citations | Evaluation (source) |
 |---|---|---|---|---|---|---|
@@ -908,10 +1000,16 @@ Tools for looking at gene models and for figures. Rows marked general-purpose ar
 | [D-GENIES](https://github.com/genotoul-bioinfo/dgenies) | alternative, general-purpose | Interactive dot plots of whole-genome alignments. | [PeerJ 2018](https://doi.org/10.7717/peerj.4958) | Christophe Klopp (Institut National de Recherche pour l'Agriculture, l'Alimentation et l'Environnement) | standard · 892 | GitHub last push 2026-09 |
 | [GENESPACE](https://github.com/jtlovell/GENESPACE) | alternative | Synteny-constrained orthology across genomes; finds missing/extra genes in syntenic context. (see section 7) | [eLife 2022](https://doi.org/10.7554/eLife.78526) | John T. Lovell (Lawrence Berkeley National Laboratory) | established · 439 | Paper: “Here, we present GENESPACE, which addresses these challenges by integrating conserved gene order and orthology to define the expected physical position of all genes across multiple genomes.”; GitHub last push 2025-01 |
 
+Alongside standalone synteny packages, modern genome browsers connect whole-genome overviews directly to local track inspection. Linked views shorten the path from spotting an anomaly to diagnosing its cause. In the JBrowse 2 grape versus peach whole-genome alignment shown below, an analyst can locate diagonal syntenic blocks or structural breakpoints on the dot plot and zoom straight into a linked synteny view to examine local correspondences. Pairing interactive dot-plot exploration with scripted synteny plotting covers the full span from annotation auditing to final manuscript figures.
+
+![JBrowse 2 grape versus peach dot plot](../figures/external/jbrowse2_fig3_grape_peach_dotplot.jpg)
+
+*Figure. JBrowse 2 dot plot of a grape versus peach whole-genome alignment, with a zoomed synteny view. From Diesh et al. 2023, Genome Biology, Fig. 3, [doi:10.1186/s13059-023-02914-z](https://doi.org/10.1186/s13059-023-02914-z), CC BY 4.0, unchanged.*
+
 
 # Chapter 18. Choosing tools
 
-The repository chooses one primary route per genome from the data at hand (README, Default route and Branches; `docs/SCENARIOS.md`). The table below restates that choice and adds the evidence behind each first tool.
+Structural annotation offers dozens of competing programs, yet tool selection works best when driven by the available evidence. The repository applies a direct rule: each genome follows one primary route chosen from the data at hand, as outlined in the README (Default route and Branches) and in `docs/SCENARIOS.md`. Depending on whether a project holds RNA-seq paired with proteins, protein sequences alone, a trusted curated annotation from the same species or cultivar, or deep long-read RNA, it enters a different primary branch. GPU-based ab initio comparisons, classic multi-evidence stacks, and second-haplotype workflows run beside the primary draft to cross-check or refine it. The table below restates these route choices alongside the published evidence behind each first tool and the main check required for each branch.
 
 | Data situation | Route | First tools | Why (source) | Main check |
 |---|---|---|---|---|
@@ -929,7 +1027,9 @@ The repository chooses one primary route per genome from the data at hand (READM
 
 ## How to read the tiers
 
-The tier in every table (standard 500 or more citations, established 100 to 499, newer under 100 and published 2023 or later, niche under 100 and older) measures how widely a paper is cited. It says nothing about accuracy on your genome. General-purpose tools such as aligners and browsers collect citations from every field. Before switching a default, read the benchmark notes at the end of each step chapter and run the comparison on your own data, as the README asks (README, Data needed: notes do not change the default until a change is tested).
+Every table in this book assigns each tool a tier from its citation count and publication year: standard denotes 500 or more citations, established covers 100 to 499, newer marks papers with under 100 citations published in 2023 or later, and niche covers older papers with under 100 citations. That label measures how widely a paper is cited. It says nothing about accuracy on your genome. General-purpose tools such as aligners and browsers collect citations from every field, making raw citation volume a poor proxy for annotation accuracy.
+
+Replacing a default tool therefore calls for direct testing. Before switching a default, read the benchmark notes at the end of each step chapter and run the comparison on your own data. This matches the policy in the README (Data needed): notes do not change the default until a change is tested.
 
 ![Publication year against citations](../docs/figures/guide/structure_catalog_year_citations_v2.png)
 
@@ -937,25 +1037,22 @@ The tier in every table (standard 500 or more citations, established 100 to 499,
 
 ## Questions to ask before adding a tool
 
-1. Which stage does it replace or add, and does the README already name a tool for that stage?
-2. Is there an independent benchmark, or only the authors claim? Independent examples: G3PO for ab initio prediction ([doi:10.1186/s12864-020-6707-9](https://doi.org/10.1186/s12864-020-6707-9)), the plant benchmark of BRAKER and MAKER ([doi:10.1002/aps3.11533](https://doi.org/10.1002/aps3.11533)), RGASP and LRGASP for transcripts.
-3. Was it tested on plants? Tiberius, for example, was trained for mammals ([doi:10.1093/bioinformatics/btae685](https://doi.org/10.1093/bioinformatics/btae685)).
-4. Is the code maintained? The GitHub last-push date in the tables is a quick check.
+Adding a new program to a workflow starts with locating its exact role. Determine which stage it replaces or adds, and check whether the README already names a tool for that stage. Once that boundary is clear, examine the evidence supporting the method. Ask whether the tool has been evaluated in an independent benchmark or rests only on the authors' claims. Several established benchmarks already cover major annotation tasks: G3PO evaluates ab initio prediction ([doi:10.1186/s12864-020-6707-9](https://doi.org/10.1186/s12864-020-6707-9)), a dedicated plant benchmark compares BRAKER and MAKER ([doi:10.1002/aps3.11533](https://doi.org/10.1002/aps3.11533)), and RGASP and LRGASP cover transcripts.
+
+Two practical checks remain before adopting a candidate: taxonomic scope and ongoing maintenance. Verify whether the tool was tested on plants, because models trained on other clades may transfer poorly; Tiberius, for example, was trained for mammals ([doi:10.1093/bioinformatics/btae685](https://doi.org/10.1093/bioinformatics/btae685)). Finally, confirm that the code is still maintained. The GitHub last-push date in the tables provides a quick check.
 
 
 # Chapter 19. Pitfalls and quality control
 
+Structural annotation errors rarely halt a pipeline. Instead, they pass silently into downstream comparative analyses and distort orthology inference. This chapter brings together the scope boundaries and operational pitfalls already documented in this repository, the recurring annotation errors established in the methods literature, and a multi-stage quality-control checklist for release verification.
+
 ## 19.1 Pitfalls the repository already names
 
-These come from the README section Data needed alongside the genome and from `docs/EVALUATION.md`.
+Clear scope boundaries prevent wasted effort before any gene predictor runs. The operational caveats collected here draw from the README section Data needed alongside the genome and from `docs/EVALUATION.md`. Upstream repeat modeling sits outside this workflow: TE library construction is handled separately in TE-Lib, while this repository only applies a trusted library for soft-masking. Downstream functional assignment is likewise separate, so functional labels (GO, KEGG, domains, names, NLR and TF classes) belong in gene-function-annotation. Terminology across adjacent bioinformatics domains also calls for care. When a protein tool refers to structure, it usually means 3D structure and has nothing to do with gene models.
 
-- TE library construction is a separate job in TE-Lib; this repository only soft-masks with a trusted library.
-- Functional labels (GO, KEGG, domains, names, NLR and TF classes) belong in gene-function-annotation. A protein tool that says structure usually means 3D structure, not gene models.
-- `grade=` and `status=` are separate fields; a provisional set is not L1.
-- A close reference means the same species or cultivar (or a near-identical haplotype) with a curated GFF you trust, not any GFF from the same family.
-- The BUSCO lineage must match the clade, and odb10 versus odb12 must be recorded (`docs/LINEAGES.md`). Compleasm is a useful comparison, not an automatic replacement.
-- High BUSCO duplication can be real haplotypes (S9); do not purge haplotypes only to lower it.
-- If gene counts collapse after TSEBRA, run the A5d mono-exonic to multi-exonic ratio check before accepting the merge.
+Careful bookkeeping and strict reference selection avert early classification errors. In release tracking, `grade=` and `status=` operate as distinct fields with separate meanings, and a provisional set never qualifies as L1. Equal discipline applies when selecting a close reference. That term strictly means the same species or cultivar (or a near-identical haplotype) backed by a curated GFF you trust; borrowing any convenient GFF from the same family does not meet the bar.
+
+Summary metrics also require biological and workflow context before triggering edits. Any BUSCO run must pair the genome with a lineage matching its clade, and the analysis record must state whether odb10 or odb12 was used, following `docs/LINEAGES.md`. Compleasm provides a useful comparison, yet it cannot automatically replace BUSCO. Elevated BUSCO duplication likewise calls for restraint: real haplotypes can produce high duplication (S9), so haplotypes should never be purged solely to lower that metric. In the merging stage, a sharp collapse in total gene counts after TSEBRA should never be accepted blindly. Run the A5d mono-exonic to multi-exonic ratio check first to verify exon structure before accepting the merge.
 
 ![Read-through chimeric RNA](../figures/external/SCH_GSA_06_readthrough_chimeric_rna.png)
 
@@ -963,12 +1060,15 @@ These come from the README section Data needed alongside the genome and from `do
 
 ## 19.2 Pitfalls from the literature
 
-- **Chimeric genes.** Adjacent genes fused into one model are common in plant annotations and persist because later work copies them; machine-learning predictors such as Helixer helped to find them ([doi:10.1186/s12864-025-11765-w](https://doi.org/10.1186/s12864-025-11765-w)).
-- **RNA alone is not enough.** Transcripts from RNA alignments alone are not sufficient; combine evidence-based and ab initio prediction ([doi:10.1002/aps3.11533](https://doi.org/10.1002/aps3.11533)).
-- **Isoforms are hard.** Exons are found well, but complete isoforms remain a challenge ([doi:10.1038/nmeth.2714](https://doi.org/10.1038/nmeth.2714)); with long reads, read length and accuracy matter more than depth for transcript discovery ([doi:10.1038/s41592-024-02298-3](https://doi.org/10.1038/s41592-024-02298-3)).
-- **Small RNA calls.** Many plant miRNA annotations are questionable because siRNAs were called miRNAs; updated criteria require replication and small RNA sequencing ([doi:10.1105/tpc.17.00851](https://doi.org/10.1105/tpc.17.00851)).
-- **Downstream effects.** Different annotation sources give markedly different orthology results ([doi:10.1093/bioinformatics/btaf365](https://doi.org/10.1093/bioinformatics/btaf365)), so record the annotation source and version in METHODS.
-- **Duplicated haplotigs.** Heterozygous regions can be assembled twice, which breaks contiguity and confuses annotation ([doi:10.1093/bioinformatics/btaa025](https://doi.org/10.1093/bioinformatics/btaa025)); check this in assembly QC, not by deleting genes.
+Beyond workflow-specific caveats, published studies document structural errors that recur across eukaryotic genomes. Chimeric genes are widespread in plant annotations. Adjacent genes fused into one model tend to persist across releases because later work copies earlier errors, though machine-learning predictors such as Helixer helped to uncover these fusions ([doi:10.1186/s12864-025-11765-w](https://doi.org/10.1186/s12864-025-11765-w)). Transcripts derived from RNA alignments alone are insufficient, so structural workflows need to combine evidence-based and ab initio prediction ([doi:10.1002/aps3.11533](https://doi.org/10.1002/aps3.11533)). Reconstructing full-length isoforms poses an even harder problem. Even when individual exons are identified accurately, assembling complete isoforms remains a challenge ([doi:10.1038/nmeth.2714](https://doi.org/10.1038/nmeth.2714)). For long-read transcript discovery, read length and accuracy matter more than depth ([doi:10.1038/s41592-024-02298-3](https://doi.org/10.1038/s41592-024-02298-3)).
+
+![Common gene structure annotation errors versus true reference models](../figures/external/GSA_19_S04_common_gene_structure_errors_vs_reference.png)
+
+*Figure: Four frequent gene structure annotation errors compared against true reference models: merged adjacent genes caused by read-through transcripts, split genes across long introns or assembly breaks, omitted exons from short or masked regions, and missing or over-extended UTRs. Schematic drawn for this book.*
+
+Non-coding annotations and assembly artifacts introduce parallel failure modes. Small RNA calls warrant particular skepticism in plants. Many plant miRNA annotations are questionable because siRNAs were called miRNAs, which prompted updated criteria requiring replication and small RNA sequencing ([doi:10.1105/tpc.17.00851](https://doi.org/10.1105/tpc.17.00851)). Upstream assembly errors can also masquerade as gene-content anomalies. Heterozygous regions can be assembled twice as duplicated haplotigs, which breaks contiguity and confuses annotation ([doi:10.1093/bioinformatics/btaa025](https://doi.org/10.1093/bioinformatics/btaa025)). Check for duplicated haplotigs during assembly QC, and never attempt to mask them by deleting genes.
+
+Annotation choices carry direct consequences beyond the GFF file itself. Different annotation sources yield markedly different orthology results ([doi:10.1093/bioinformatics/btaf365](https://doi.org/10.1093/bioinformatics/btaf365)). Reproducible comparative genomics therefore depends on recording the annotation source and version in METHODS. The two figures below show the taxonomic distribution of chimeric mis-annotations across RefSeq reference annotations and how OMArk evaluates simulated proteome errors alongside BUSCO completeness.
 
 ![Chimeric mis-annotation distribution](../figures/external/chimeric2025_fig1_distribution.png)
 
@@ -980,6 +1080,8 @@ These come from the README section Data needed alongside the genome and from `do
 
 ## 19.3 A quality-control checklist
 
+No single summary statistic catches every annotation defect. Reliable release verification combines checks across the input assembly, predicted proteome, gene-model structure, and direct browser inspection. The sequence starts by measuring genome completeness before annotation, then compares proteome completeness against the genome baseline to expose missed genes. From there, lineage consistency and contamination screening, per-protein plausibility scoring, global structural counts, and exon-ratio audits narrow down systematic anomalies before visual inspection at hard loci against RNA and protein tracks. The checklist below maps each check to its tools, diagnostic warning signs, and primary references.
+
 | Check | Tool | What a problem looks like | Source |
 |---|---|---|---|
 | Genome completeness before annotation | BUSCO genome mode, compleasm | Many missing BUSCOs: fix the assembly first | [doi:10.1093/molbev/msab199](https://doi.org/10.1093/molbev/msab199), [doi:10.1093/bioinformatics/btad595](https://doi.org/10.1093/bioinformatics/btad595) |
@@ -990,22 +1092,26 @@ These come from the README section Data needed alongside the genome and from `do
 | Mono-exonic to multi-exonic ratio | A5d stage counts | A jump after a merge | [doi:10.1002/aps3.11533](https://doi.org/10.1002/aps3.11533); `docs/TOOLS.md` |
 | Visual check of hard loci | JBrowse 2, GSAman, Apollo 3 | Fused or split models against RNA and protein tracks | [doi:10.1186/s13059-023-02914-z](https://doi.org/10.1186/s13059-023-02914-z), [doi:10.1016/j.xinn.2026.101471](https://doi.org/10.1016/j.xinn.2026.101471) |
 
-Acceptance levels and gates are defined in [`docs/EVALUATION.md`](../docs/EVALUATION.md) and [`docs/EVALUATION_CHECKLIST.md`](../docs/EVALUATION_CHECKLIST.md).
+Running these checks establishes what needs attention, while release approval depends on formal thresholds. Concrete acceptance levels and gates are defined in [`docs/EVALUATION.md`](../docs/EVALUATION.md) and [`docs/EVALUATION_CHECKLIST.md`](../docs/EVALUATION_CHECKLIST.md).
 
 
 # Chapter 20. Worked example: a grapevine genome on route S1
 
-This chapter walks through the teaching plan in [`examples/plant_sim/01_vitis_s1_s7/plan.md`](../examples/plant_sim/01_vitis_s1_s7/plan.md). The genome is simulated (Vitis_vinifera_sim); the point is the order of decisions, not real numbers. The plan was produced by `pipeline/flow_tool/flow.py`.
+This chapter traces a complete grapevine annotation workflow by following the teaching plan in [`examples/plant_sim/01_vitis_s1_s7/plan.md`](../examples/plant_sim/01_vitis_s1_s7/plan.md), generated by `pipeline/flow_tool/flow.py`. Because the input genome (Vitis_vinifera_sim) is simulated, its summary figures do not represent real sequencing numbers. The focus stays on the order of decisions.
 
 ## 20.1 The chooser decision
 
-The answers say: RNA and proteins are available, there is no close curated reference, no deep Iso-Seq, no GPU comparison and no EVM stack, and the project cares about tandem disease-gene windows. The flow tool therefore picks S1 as the primary draft, adds overlay S7 for tandem and disease windows, and targets grade L1. This matches Chapter 18: BRAKER with RNA and proteins is the default when no close reference exists ([doi:10.1101/gr.278090.123](https://doi.org/10.1101/gr.278090.123)).
+Every route begins with an inventory of available evidence and project priorities. In this simulated project, RNA and protein evidence are available, whereas a close curated reference and deep Iso-Seq data are absent. On the modeling side, the plan omits a GPU comparison and an EVM stack, while flagging tandem disease-gene windows as loci of interest.
+
+From these answers, the flow tool assigns S1 as the primary draft route, attaches overlay S7 for tandem and disease windows, and sets the target grade to L1. That outcome follows Chapter 18 directly. When no close reference annotation exists, running BRAKER with RNA and proteins is the default baseline ([doi:10.1101/gr.278090.123](https://doi.org/10.1101/gr.278090.123)).
 
 ![Grapevine](../figures/external/P_vitis_airen_vine.jpg)
 
 *Figure. A grapevine (Vitis vinifera ‘Airén’), the example species of this book. Image: “Airén vine.jpg” by BodegasAmbite, public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Airén_vine.jpg).*
 
 ## 20.2 The stages
+
+Execution unfolds across 14 numbered steps spanning assembly intake and QC, repeat soft-masking, RNA alignment, S1 draft prediction, quality screening, S7 priority-locus curation, release, and functional hand-off. Each stage specifies both the metadata to log and the rationale behind it so the workflow remains auditable across runs. The table below summarizes the full sequence.
 
 | No. | Stage | Tools | What to record | Why |
 |---|---|---|---|---|
@@ -1022,36 +1128,41 @@ The answers say: RNA and proteins are available, there is no close curated refer
 | 13 | Release | gffread validation, release folder, METHODS | Release tag and QC snapshot | Gates in `docs/EVALUATION.md` |
 | 14 | A6 hand-off | gene-function-annotation, frame F1 | RELEASE_TAG and proteins | Function labels are added in the sibling repository |
 
+The workflow divides into automated drafting and targeted manual curation. Steps 1 through 9 build and evaluate a single primary gene set. After repeat soft-masking and RNA alignment, BRAKER4/3 produces DRAFT_GFF while StringTie and TransDecoder generate an independent comparison track for examining transcript structural categories, exon counts, and lengths, as shown in the figure below. Because only one primary draft exists, stage A4 is skipped and MERGED_GFF is set directly to DRAFT_GFF, allowing the run to advance straight to feature counting, representative protein extraction, completeness evaluation, and spurious-protein triage. Steps 10 to 12 then apply overlay S7, combining families.tsv, `pipeline/02_priority_loci.py --families`, and GSAman to rank and manually curate tandem NLR and QTL windows. After gffread validation clears the release gates in `docs/EVALUATION.md`, the curated proteins pass under frame F1 to the sibling repository gene-function-annotation for downstream functional labeling.
+
 ![FLAIR transcript categories](../figures/external/flair2019_fig6_transcript_structural_categories.jpg)
 
 *Figure. Structural categories, exon counts and lengths of transcripts identified by FLAIR from Nanopore data, compared with StringTie on Illumina data. From Soneson et al. 2019, Nature Communications, Fig. 6, [doi:10.1038/s41467-019-11272-z](https://doi.org/10.1038/s41467-019-11272-z), CC BY 4.0, unchanged.*
 
 ## 20.3 What to take away
 
-- The decision comes from the data, and every overlay is written down beside the primary route.
-- Comparison tracks (StringTie here) are kept for checking, not merged silently.
-- Manual curation is limited to windows that matter for the project; the rest can stay a draft if METHODS says so.
-- A real case on a T2T grapevine genome is described in [`docs/cases/vitis-t2t-s1-s5.md`](../docs/cases/vitis-t2t-s1-s5.md).
+Three practical principles carry over from this example to real annotation projects. Route selection follows directly from the available data, and any specialized overlay belongs explicitly beside the primary route in the workflow record. Independent comparison tracks, represented here by StringTie, stay strictly separate for diagnostic checking and are never merged silently into the main gene set. Manual curation stays confined to windows that matter for the project; the rest of the genome can remain an automated draft provided METHODS states that scope explicitly.
+
+Because this walkthrough uses simulated data, a complete real-world example on a T2T grapevine genome is documented in [`docs/cases/vitis-t2t-s1-s5.md`](../docs/cases/vitis-t2t-s1-s5.md).
 
 
 # Appendix A. Glossary
 
+This appendix collects core structural annotation terms used throughout the book. The entries cover gene-structure components, annotation file standards, assembly redundancy and repeat handling, gene prediction and evidence integration, and quality-assessment metrics. Each entry cites its source in the primary literature or companion repository documents for quick reference across chapters.
+
 | Term | Meaning | Source |
 |---|---|---|
-| AED | Annotation edit distance, a 0 to 1 score of how well a gene model agrees with its evidence, used by MAKER. | `README.md (MAKER2 entry and the AED idea entry in section 15)` |
-| Ab initio prediction | Gene finding from the genome sequence with a statistical model, without aligned evidence. | [doi:10.1186/s12864-020-6707-9](https://doi.org/10.1186/s12864-020-6707-9) |
-| BUSCO | Benchmarking Universal Single-Copy Orthologs; reports complete (C), duplicated (D), fragmented (F) and missing (M) conserved genes for a lineage. | [doi:10.1093/molbev/msab199](https://doi.org/10.1093/molbev/msab199) |
-| CDS | Coding sequence: the part of a transcript translated into protein. | [doi:10.1186/gb-2005-6-5-r44](https://doi.org/10.1186/gb-2005-6-5-r44) |
-| Chimeric gene model | Two or more adjacent genes wrongly fused into one model. | [doi:10.1186/s12864-025-11765-w](https://doi.org/10.1186/s12864-025-11765-w) |
-| EVM | EVidenceModeler: builds a weighted consensus gene set from several evidence sources. | [doi:10.1186/gb-2008-9-1-r7](https://doi.org/10.1186/gb-2008-9-1-r7) |
-| GFF3 | Tab-separated format for genomic features; feature types follow the Sequence Ontology. | [doi:10.1186/gb-2005-6-5-r44](https://doi.org/10.1186/gb-2005-6-5-r44) |
-| Haplotig | A contig that is a second copy of a region from the other haplotype. | [doi:10.1093/bioinformatics/btaa025](https://doi.org/10.1093/bioinformatics/btaa025) |
-| Isoform | One of several transcripts from the same gene that differ in exons or ends. | [doi:10.1038/nmeth.2714](https://doi.org/10.1038/nmeth.2714) |
-| Lift-over | Mapping gene models from an annotated assembly onto another assembly. | [doi:10.1093/bioinformatics/btaa1016](https://doi.org/10.1093/bioinformatics/btaa1016) |
-| Soft-masking | Writing repeat bases in lower case so predictors can down-weight them without deleting sequence. | `examples/plant_sim/01_vitis_s1_s7/plan.md` |
-| Sequence Ontology (SO) | Controlled vocabulary for the parts of a genomic annotation. | [doi:10.1186/gb-2005-6-5-r44](https://doi.org/10.1186/gb-2005-6-5-r44) |
-| TE | Transposable element; assemblies of large plant genomes now span TEs, which make up much of their repeats. | [doi:10.1186/s13059-019-1905-y](https://doi.org/10.1186/s13059-019-1905-y) |
-| UTR | Untranslated region at the 5 prime or 3 prime end of an mRNA. | [doi:10.1186/gb-2005-6-5-r44](https://doi.org/10.1186/gb-2005-6-5-r44) |
+| AED | Annotation edit distance, a 0 to 1 score used by MAKER to quantify how closely a gene model agrees with its evidence. | `README.md (MAKER2 entry and the AED idea entry in section 15)` |
+| Ab initio prediction | Gene prediction directly from the genome sequence using a statistical model, without aligned evidence. | [doi:10.1186/s12864-020-6707-9](https://doi.org/10.1186/s12864-020-6707-9) |
+| BUSCO | Benchmarking Universal Single-Copy Orthologs, which reports complete (C), duplicated (D), fragmented (F), and missing (M) conserved genes for a given lineage. | [doi:10.1093/molbev/msab199](https://doi.org/10.1093/molbev/msab199) |
+| CDS | Coding sequence, the portion of a transcript translated into protein. | [doi:10.1186/gb-2005-6-5-r44](https://doi.org/10.1186/gb-2005-6-5-r44) |
+| Chimeric gene model | A single gene model produced when two or more adjacent genes are erroneously fused. | [doi:10.1186/s12864-025-11765-w](https://doi.org/10.1186/s12864-025-11765-w) |
+| EVM | EVidenceModeler, which builds a weighted consensus gene set from several evidence sources. | [doi:10.1186/gb-2008-9-1-r7](https://doi.org/10.1186/gb-2008-9-1-r7) |
+| GFF3 | A tab-separated file format for genomic features whose feature types follow the Sequence Ontology. | [doi:10.1186/gb-2005-6-5-r44](https://doi.org/10.1186/gb-2005-6-5-r44) |
+| Haplotig | A contig representing a duplicate copy of a region from the other haplotype. | [doi:10.1093/bioinformatics/btaa025](https://doi.org/10.1093/bioinformatics/btaa025) |
+| Isoform | One of several transcripts produced from the same gene that differ in their exons or ends. | [doi:10.1038/nmeth.2714](https://doi.org/10.1038/nmeth.2714) |
+| Lift-over | Mapping gene models from one annotated assembly onto another assembly. | [doi:10.1093/bioinformatics/btaa1016](https://doi.org/10.1093/bioinformatics/btaa1016) |
+| Soft-masking | Representing repeat bases in lowercase so predictors can down-weight them without deleting sequence. | `examples/plant_sim/01_vitis_s1_s7/plan.md` |
+| Sequence Ontology (SO) | A controlled vocabulary for the component parts of a genomic annotation. | [doi:10.1186/gb-2005-6-5-r44](https://doi.org/10.1186/gb-2005-6-5-r44) |
+| TE | Transposable element. Assemblies of large plant genomes now span TEs, which make up much of their repetitive sequence. | [doi:10.1186/s13059-019-1905-y](https://doi.org/10.1186/s13059-019-1905-y) |
+| UTR | Untranslated region located at the 5' or 3' end of an mRNA. | [doi:10.1186/gb-2005-6-5-r44](https://doi.org/10.1186/gb-2005-6-5-r44) |
+
+The structural terms in the table can be read alongside the diagram below. It lays out the main components of a eukaryotic gene, showing the promoter, enhancers, 5' and 3' UTRs, exons, and introns, together with alternative splicing into distinct isoforms and the protein domains they encode. Seeing these elements in context clarifies how GFF3 records follow the Sequence Ontology (SO) to define CDS and UTR features.
 
 ![Eukaryotic gene structure](../figures/external/SCH_GSA_01_eukaryotic_gene_structure_annotated.png)
 
