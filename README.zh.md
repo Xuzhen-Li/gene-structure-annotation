@@ -1,9 +1,41 @@
 # gene-structure-annotation
-[English](README.md)
+[English](README.md) | 中文
 
 本仓库是关于植物基因组基因结构注释的知识库：基因模型是什么，每一步有哪些证据、软件和数据库，怎样检查一套基因集，以及一条带小型示例脚本的参考路线。以葡萄（*Vitis*）贯穿举例，内容同样适用于其他植物基因组。
 
 本页是英文首页 [`README.md`](README.md) 的平行译本，结构相同。
+
+## 使用方法
+
+下面的命令是书中各步的参考代码，在玩具数据上测试过，不是维护中的软件。步骤顺序以哪一页为准，见 [`docs/workflow/README.zh.md`](docs/workflow/README.zh.md)。
+
+中文教学入口为 [`docs/zh/`](docs/zh/)。
+如果基因组已经组装好，请把组装和组装质控步骤（Asm0/Asm1）当作检查清单，并设置 `ASSEMBLY_OK=yes`。在运行任何 `mkdir` 之前，修改 `local.env` 中的每一个 `/path/to`。
+如果使用高质量的参考 GFF，请在问答中设置 `close_curated_ref: true`（参考 `examples/plant_sim/03_solanum_s11`）。默认值 `false` 选择 S1 分支（有 RNA 和蛋白证据、没有近缘参考）；未完成的 Liftoff 运行仍保持 `false`。
+
+第一步：提供证据文件。
+```bash
+git clone https://github.com/Xuzhen-Li/gene-structure-annotation.git
+cd gene-structure-annotation
+cp pipeline/flow_tool/answers.example.yaml my_answers.yaml
+# edit yes/no: RNA? proteins? close reference? paper bar?
+python3 pipeline/flow_tool/flow.py --answers my_answers.yaml -o my_plan.md
+```
+打开 `my_plan.md`，其中包含所选分支及各个阶段的说明。
+
+第二步：配置路径。
+```bash
+cp config/example.env config/local.env
+# set GENOME_FA, BUSCO_LINEAGE, RNA_BAM / PROTEIN_DB, TE lib, WORK_DIR, THREADS
+```
+
+第三步：执行分析。
+完成 `my_plan.md`。阅读 [Wiki Concepts](https://github.com/Xuzhen-Li/gene-structure-annotation/wiki/Concepts) 或 [`docs/zh/05_softmask与A0.md`](docs/zh/05_softmask与A0.md)。把 `grade=` 和 `status=` 作为两个单独的字段填写：`grade` 取 L0、L1 或 L2，`status` 取 provisional 或 qualified（见 [`docs/EVALUATION.md`](docs/EVALUATION.md)）。不要填写 `status=L1`。
+仅在勾选完 [Done when](https://github.com/Xuzhen-Li/gene-structure-annotation/wiki/Start-tonight#done-when) 且 `python3 pipeline/print_qc_commands.py` 退出码为 0 并无 `[STOP]` 提示后，在集群上运行。否则不要设置 `RUN=1`。使用 `--env config/example.env` 浏览时会显示 `[STOP]`；这是正常现象。
+按照 `my_plan.md` 的阶段操作并对照 [`docs/EVALUATION_CHECKLIST.md`](docs/EVALUATION_CHECKLIST.md)。完整规则见 [`docs/EVALUATION.md`](docs/EVALUATION.md)。
+临时结果不等于 L1。L0 与 L1 的区别请看 [`docs/EVALUATION.md`](docs/EVALUATION.md)。
+包含 RNA 和蛋白质且无近缘参考序列的默认分支为 S1。
+移交至功能注释请参考 [`docs/HANDOFF_STRUCTURE_TO_FUNCTION.md`](docs/HANDOFF_STRUCTURE_TO_FUNCTION.md)，需包含 `RELEASE_TAG` 和 `PROTEINS_FA=…/release/<TAG>/proteins.faa`。
 
 ## 本仓库怎么组织
 
@@ -86,38 +118,6 @@ GO、KEGG 和易读名称位于相邻仓库 [`gene-function-annotation`](https:/
 
 
 完整方法目录见 [`catalog/METHODS_CATALOG.zh.md`](catalog/METHODS_CATALOG.zh.md)，概要见下文[方法目录](#方法目录)。
-
-## 使用方法
-
-下面的命令是书中各步的参考代码，在玩具数据上测试过，不是维护中的软件。步骤顺序以哪一页为准，见 [`docs/workflow/README.zh.md`](docs/workflow/README.zh.md)。
-
-中文教学入口为 [`docs/zh/`](docs/zh/)。
-如果基因组已经组装好，请把组装和组装质控步骤（Asm0/Asm1）当作检查清单，并设置 `ASSEMBLY_OK=yes`。在运行任何 `mkdir` 之前，修改 `local.env` 中的每一个 `/path/to`。
-如果使用高质量的参考 GFF，请在问答中设置 `close_curated_ref: true`（参考 `examples/plant_sim/03_solanum_s11`）。默认值 `false` 选择 S1 分支（有 RNA 和蛋白证据、没有近缘参考）；未完成的 Liftoff 运行仍保持 `false`。
-
-第一步：提供证据文件。
-```bash
-git clone https://github.com/Xuzhen-Li/gene-structure-annotation.git
-cd gene-structure-annotation
-cp pipeline/flow_tool/answers.example.yaml my_answers.yaml
-# edit yes/no: RNA? proteins? close reference? paper bar?
-python3 pipeline/flow_tool/flow.py --answers my_answers.yaml -o my_plan.md
-```
-打开 `my_plan.md`，其中包含所选分支及各个阶段的说明。
-
-第二步：配置路径。
-```bash
-cp config/example.env config/local.env
-# set GENOME_FA, BUSCO_LINEAGE, RNA_BAM / PROTEIN_DB, TE lib, WORK_DIR, THREADS
-```
-
-第三步：执行分析。
-完成 `my_plan.md`。阅读 [Wiki Concepts](https://github.com/Xuzhen-Li/gene-structure-annotation/wiki/Concepts) 或 [`docs/zh/05_softmask与A0.md`](docs/zh/05_softmask与A0.md)。把 `grade=` 和 `status=` 作为两个单独的字段填写：`grade` 取 L0、L1 或 L2，`status` 取 provisional 或 qualified（见 [`docs/EVALUATION.md`](docs/EVALUATION.md)）。不要填写 `status=L1`。
-仅在勾选完 [Done when](https://github.com/Xuzhen-Li/gene-structure-annotation/wiki/Start-tonight#done-when) 且 `python3 pipeline/print_qc_commands.py` 退出码为 0 并无 `[STOP]` 提示后，在集群上运行。否则不要设置 `RUN=1`。使用 `--env config/example.env` 浏览时会显示 `[STOP]`；这是正常现象。
-按照 `my_plan.md` 的阶段操作并对照 [`docs/EVALUATION_CHECKLIST.md`](docs/EVALUATION_CHECKLIST.md)。完整规则见 [`docs/EVALUATION.md`](docs/EVALUATION.md)。
-临时结果不等于 L1。L0 与 L1 的区别请看 [`docs/EVALUATION.md`](docs/EVALUATION.md)。
-包含 RNA 和蛋白质且无近缘参考序列的默认分支为 S1。
-移交至功能注释请参考 [`docs/HANDOFF_STRUCTURE_TO_FUNCTION.md`](docs/HANDOFF_STRUCTURE_TO_FUNCTION.md)，需包含 `RELEASE_TAG` 和 `PROTEINS_FA=…/release/<TAG>/proteins.faa`。
 
 ## 分支路线
 
