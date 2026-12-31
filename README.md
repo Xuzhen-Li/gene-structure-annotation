@@ -1,7 +1,39 @@
 # gene-structure-annotation
-[中文](README.zh.md)
+English | [中文](README.zh.md)
 
 A knowledge base on structural gene annotation of plant genomes: what a gene model is, which evidence, software and databases exist for each step, how to check a gene set, and one reference route with small example scripts. Grapevine (*Vitis*) is the running example; the material applies to other plant genomes.
+
+## Usage
+
+The commands below are reference code for the steps explained in the book. They are tested on toy data and are not a maintained software package. Which page is authoritative for the step order is stated in [`docs/workflow/README.md`](docs/workflow/README.md).
+
+Chinese teaching entry is [`docs/zh/`](docs/zh/).
+If the genome is already assembled, use the assembly and assembly-QC steps (Asm0/Asm1) as a checklist and set `ASSEMBLY_OK=yes`. Edit every `/path/to` in `local.env` before any `mkdir`.
+For a close curated reference GFF, set `close_curated_ref: true` in your answers (see `examples/plant_sim/03_solanum_s11`). The default `false` selects branch S1 (RNA and protein evidence, no close reference); an unfinished Liftoff run keeps it `false`.
+
+Step 1: Provide evidence.
+```bash
+git clone https://github.com/Xuzhen-Li/gene-structure-annotation.git
+cd gene-structure-annotation
+cp pipeline/flow_tool/answers.example.yaml my_answers.yaml
+# edit yes/no: RNA? proteins? close reference? paper bar?
+python3 pipeline/flow_tool/flow.py --answers my_answers.yaml -o my_plan.md
+```
+Open `my_plan.md` to see the selected branch and stage explanations.
+
+Step 2: Configure paths.
+```bash
+cp config/example.env config/local.env
+# set GENOME_FA, BUSCO_LINEAGE, RNA_BAM / PROTEIN_DB, TE lib, WORK_DIR, THREADS
+```
+
+Step 3: Execution.
+Finish `my_plan.md`. Read [Wiki Concepts](https://github.com/Xuzhen-Li/gene-structure-annotation/wiki/Concepts) or [`docs/zh/05_softmask与A0.md`](docs/zh/05_softmask与A0.md). Write `grade=` and `status=` as separate fields: `grade` is L0, L1 or L2, and `status` is provisional or qualified (see [`docs/EVALUATION.md`](docs/EVALUATION.md)). Do not write `status=L1`.
+Run on cluster only after [Done when](https://github.com/Xuzhen-Li/gene-structure-annotation/wiki/Start-tonight#done-when) is ticked and `python3 pipeline/print_qc_commands.py` exits 0 with no `[STOP]`. Otherwise no `RUN=1`. Browsing with `--env config/example.env` will show `[STOP]`; this is expected.
+Follow stages in `my_plan.md` and check [`docs/EVALUATION_CHECKLIST.md`](docs/EVALUATION_CHECKLIST.md). Read full rules in [`docs/EVALUATION.md`](docs/EVALUATION.md).
+Provisional results are not L1. Read [`docs/EVALUATION.md`](docs/EVALUATION.md) for L0 vs L1.
+The default branch is S1 for RNA and proteins with no close reference.
+Handoff to function uses [`docs/HANDOFF_STRUCTURE_TO_FUNCTION.md`](docs/HANDOFF_STRUCTURE_TO_FUNCTION.md) with `RELEASE_TAG` and `PROTEINS_FA=…/release/<TAG>/proteins.faa`.
 
 ## How this repository is organised
 
@@ -84,38 +116,6 @@ Start: [`docs/START_HERE.md`](docs/START_HERE.md) in English, or [`docs/zh/READM
 
 
 The full methods catalogue is in [`catalog/METHODS_CATALOG.md`](catalog/METHODS_CATALOG.md); a summary is under [Methods catalog](#methods-catalog) below.
-
-## Usage
-
-The commands below are reference code for the steps explained in the book. They are tested on toy data and are not a maintained software package. Which page is authoritative for the step order is stated in [`docs/workflow/README.md`](docs/workflow/README.md).
-
-Chinese teaching entry is [`docs/zh/`](docs/zh/).
-If the genome is already assembled, use the assembly and assembly-QC steps (Asm0/Asm1) as a checklist and set `ASSEMBLY_OK=yes`. Edit every `/path/to` in `local.env` before any `mkdir`.
-For a close curated reference GFF, set `close_curated_ref: true` in your answers (see `examples/plant_sim/03_solanum_s11`). The default `false` selects branch S1 (RNA and protein evidence, no close reference); an unfinished Liftoff run keeps it `false`.
-
-Step 1: Provide evidence.
-```bash
-git clone https://github.com/Xuzhen-Li/gene-structure-annotation.git
-cd gene-structure-annotation
-cp pipeline/flow_tool/answers.example.yaml my_answers.yaml
-# edit yes/no: RNA? proteins? close reference? paper bar?
-python3 pipeline/flow_tool/flow.py --answers my_answers.yaml -o my_plan.md
-```
-Open `my_plan.md` to see the selected branch and stage explanations.
-
-Step 2: Configure paths.
-```bash
-cp config/example.env config/local.env
-# set GENOME_FA, BUSCO_LINEAGE, RNA_BAM / PROTEIN_DB, TE lib, WORK_DIR, THREADS
-```
-
-Step 3: Execution.
-Finish `my_plan.md`. Read [Wiki Concepts](https://github.com/Xuzhen-Li/gene-structure-annotation/wiki/Concepts) or [`docs/zh/05_softmask与A0.md`](docs/zh/05_softmask与A0.md). Write `grade=` and `status=` as separate fields: `grade` is L0, L1 or L2, and `status` is provisional or qualified (see [`docs/EVALUATION.md`](docs/EVALUATION.md)). Do not write `status=L1`.
-Run on cluster only after [Done when](https://github.com/Xuzhen-Li/gene-structure-annotation/wiki/Start-tonight#done-when) is ticked and `python3 pipeline/print_qc_commands.py` exits 0 with no `[STOP]`. Otherwise no `RUN=1`. Browsing with `--env config/example.env` will show `[STOP]`; this is expected.
-Follow stages in `my_plan.md` and check [`docs/EVALUATION_CHECKLIST.md`](docs/EVALUATION_CHECKLIST.md). Read full rules in [`docs/EVALUATION.md`](docs/EVALUATION.md).
-Provisional results are not L1. Read [`docs/EVALUATION.md`](docs/EVALUATION.md) for L0 vs L1.
-The default branch is S1 for RNA and proteins with no close reference.
-Handoff to function uses [`docs/HANDOFF_STRUCTURE_TO_FUNCTION.md`](docs/HANDOFF_STRUCTURE_TO_FUNCTION.md) with `RELEASE_TAG` and `PROTEINS_FA=…/release/<TAG>/proteins.faa`.
 
 ## Branches
 
